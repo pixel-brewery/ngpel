@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: FilePreviewPipe
 
-Defined in: [libs/ui/src/pipes/files/FilePreviewPipe.ts:23](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/pipes/files/FilePreviewPipe.ts#L23)
+Defined in: [libs/ui/src/pipes/files/FilePreviewPipe.ts:19](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/pipes/files/FilePreviewPipe.ts#L19)
 
 Creates a lifecycle-safe Mosaik thumbnail preview for a browser file.
 
@@ -34,7 +34,7 @@ new FilePreviewPipe(): FilePreviewPipe;
 ngOnDestroy(): void;
 ```
 
-Defined in: [libs/ui/src/pipes/files/FilePreviewPipe.ts:81](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/pipes/files/FilePreviewPipe.ts#L81)
+Defined in: [libs/ui/src/pipes/files/FilePreviewPipe.ts:77](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/pipes/files/FilePreviewPipe.ts#L77)
 
 Releases the current browser object URL.
 
@@ -54,7 +54,7 @@ Releases the current browser object URL.
 transform(value): ThumbnailPreview;
 ```
 
-Defined in: [libs/ui/src/pipes/files/FilePreviewPipe.ts:47](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/pipes/files/FilePreviewPipe.ts#L47)
+Defined in: [libs/ui/src/pipes/files/FilePreviewPipe.ts:43](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/pipes/files/FilePreviewPipe.ts#L43)
 
 Converts a browser file into the Mosaik thumbnail contract.
 

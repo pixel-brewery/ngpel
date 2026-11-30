@@ -1,6 +1,6 @@
 // #region Imports
 
-import { ElementRef, type Signal } from '@angular/core';
+import { ElementRef, signal, type Signal, type WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { FieldState } from '@angular/forms/signals';
 import { DialogService, DrawerService } from '@pixel-brewery/mosaik-elements-angular';
@@ -17,8 +17,8 @@ import { isAdvancedFilterRule } from './filterConditions';
 // #endregion
 
 /** In-memory user preferences: ngpel composes the real storage, so a spec supplies its own. */
-function inMemoryUserPreferenceStorage(): IUserPreferenceStorage {
-    const entries = new Map<string, string>();
+function inMemoryUserPreferenceStorage(initial: Readonly<Record<string, unknown>> = {}): IUserPreferenceStorage {
+    const entries = new Map(Object.entries(initial).map(([key, value]) => [key, JSON.stringify(value)]));
 
     return {
         read: <T>(key: string, codec: IUserPreferenceCodec<T>): T | undefined => {
@@ -63,7 +63,13 @@ vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
     const outputs = ['changed', 'checked', 'click', 'input', 'cleared', 'connected'];
 
     function createComponent(selector: string, componentInputs = inputs, componentOutputs = outputs): unknown {
-        class StubComponent {}
+        class StubComponent {
+            public constructor() {
+                for (const event of componentOutputs) {
+                    Object.defineProperty(this, event, { value: new angular.EventEmitter<unknown>() });
+                }
+            }
+        }
 
         angular.Component({
             selector,
@@ -141,6 +147,7 @@ vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
         TextBoxComponent: createComponent('mosaik-textbox'),
         ToggleButtonComponent: createComponent('mosaik-toggle-button'),
         TooltipDirective: createDirective('[mosaikTooltip]'),
+        TranslateService: class TranslateService {},
         GlobalDomRef: class GlobalDomRef {},
         TypographyDirective: createDirective('[mosaikTypography]'),
     };
@@ -150,6 +157,18 @@ vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
 
 interface IFilterBarComponentTestApi {
     readonly isFilterActive: Signal<boolean>;
+
+    readonly advancedModeEnabled: WritableSignal<boolean>;
+
+    readonly mode: Signal<FilterBarModeValue>;
+
+    readonly value: WritableSignal<FilterValues | undefined>;
+
+    readonly persistenceKey: WritableSignal<string | undefined>;
+
+    readonly filterChange: FilterBarComponent['filterChange'];
+
+    ngOnChanges(): void;
 
     readonly advancedRows: Signal<ReadonlyArray<IAdvancedFilterRow>>;
 
@@ -193,8 +212,10 @@ describe('FilterBarComponent', () => {
         expect(api.normalizedValues()).toEqual({});
     });
 
-    it('should emit active advanced filter payloads', () => {
+    it('should emit active advanced filter payloads by default', () => {
         const api = createComponentApi();
+        const changed = vi.fn();
+        api.filterChange.subscribe(changed);
 
         api.onModeChanged(FilterBarMode.Advanced);
         addFirstRule(api);
@@ -202,8 +223,10 @@ describe('FilterBarComponent', () => {
         const rule = findFirstRule(api.advancedRows());
         api.advancedField(api.advancedRuleControlKey(rule, 'value'))().value.set('Max');
 
+        TestBed.tick();
         const payload = api.normalizedValues() as IAdvancedFilterValues;
 
+        expect(changed).toHaveBeenCalledExactlyOnceWith(payload);
         expect(api.isFilterActive()).toBe(true);
         expect(payload.mode).toBe(FilterBarMode.Advanced);
         expect(payload.root.children).toEqual([
@@ -215,6 +238,82 @@ describe('FilterBarComponent', () => {
                 value: 'Max',
             },
         ]);
+    });
+
+    it('keeps standard values when advanced mode is unavailable', () => {
+        const api = createComponentApi(undefined, undefined, { advancedModeEnabled: false });
+        api.field('status')().value.set('OPEN');
+
+        api.onModeChanged(FilterBarMode.Advanced);
+
+        expect(api.mode()).toBe(FilterBarMode.Standard);
+        expect(api.normalizedValues()).toEqual({ status: 'OPEN' });
+    });
+
+    it.each(['input', 'preference'] as const)('silently resets unsupported advanced %s values', (source) => {
+        const advanced = createAdvancedValues();
+        const api = createComponentApi(undefined, undefined, {
+            advancedModeEnabled: false,
+            preferences: { 'saved-filter': { version: 1, values: advanced } },
+        });
+        api.field('status')().value.set('OPEN');
+        TestBed.tick();
+        const changed = vi.fn();
+        api.filterChange.subscribe(changed);
+
+        if (source === 'input') {
+            api.value.set(advanced);
+        } else {
+            api.persistenceKey.set('saved-filter');
+        }
+        api.ngOnChanges();
+        TestBed.tick();
+
+        expect(api.mode()).toBe(FilterBarMode.Standard);
+        expect(api.normalizedValues()).toEqual({});
+        expect(changed).not.toHaveBeenCalled();
+
+        api.field('status')().value.set('DONE');
+        TestBed.tick();
+
+        expect(changed).toHaveBeenCalledExactlyOnceWith({ status: 'DONE' });
+    });
+
+    it('silently returns to standard mode when advanced mode is disabled', () => {
+        const api = createComponentApi();
+        api.onModeChanged(FilterBarMode.Advanced);
+        addFirstRule(api);
+        const rule = findFirstRule(api.advancedRows());
+        api.advancedField(api.advancedRuleControlKey(rule, 'value'))().value.set('Max');
+        TestBed.tick();
+        const changed = vi.fn();
+        api.filterChange.subscribe(changed);
+
+        api.advancedModeEnabled.set(false);
+        api.ngOnChanges();
+        TestBed.tick();
+
+        expect(api.mode()).toBe(FilterBarMode.Standard);
+        expect(api.normalizedValues()).toEqual({});
+        expect(changed).not.toHaveBeenCalled();
+    });
+
+    it('renders only standard filter controls when advanced mode is unavailable', () => {
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({
+            imports: [FilterBarComponent],
+            providers: [{ provide: USER_PREFERENCE_STORAGE, useValue: inMemoryUserPreferenceStorage() }],
+        });
+        const fixture = TestBed.createComponent(FilterBarComponent);
+        Object.defineProperty(fixture.componentInstance, 'filters', { value: signal(createFilters()) });
+        Object.defineProperty(fixture.componentInstance, 'advancedModeEnabled', { value: signal(false) });
+
+        fixture.detectChanges();
+
+        const host = fixture.nativeElement as HTMLElement;
+        expect(host.querySelector('[test-id="filter-mode"]')).toBeNull();
+        expect(host.querySelector('[test-id="filter-field-name"]')).not.toBeNull();
+        expect(host.querySelector('[test-id="filter-field-status"]')).not.toBeNull();
     });
 
     it('should reset advanced rules and values', () => {
@@ -280,6 +379,18 @@ describe('FilterBarComponent', () => {
     });
 });
 
+function createAdvancedValues(): IAdvancedFilterValues {
+    return {
+        mode: FilterBarMode.Advanced,
+        root: {
+            kind: 'group',
+            id: 'saved-root',
+            condition: 'or',
+            children: [{ kind: 'rule', id: 'saved-rule', fieldKey: 'name', operator: FilterOperator.Contains, value: 'Max' }],
+        },
+    };
+}
+
 function createFilters(): ReadonlyArray<IFilterDefinition> {
     return [
         {
@@ -299,7 +410,14 @@ function createFilters(): ReadonlyArray<IFilterDefinition> {
     ];
 }
 
-function createComponentApi(intl?: FilterBarComponentIntl, showDialog = vi.fn()): IFilterBarComponentTestApi {
+function createComponentApi(
+    intl?: FilterBarComponentIntl,
+    showDialog = vi.fn(),
+    options: {
+        readonly advancedModeEnabled?: boolean;
+        readonly preferences?: Readonly<Record<string, unknown>>;
+    } = {},
+): IFilterBarComponentTestApi {
     let component: FilterBarComponent | undefined;
 
     TestBed.resetTestingModule();
@@ -308,7 +426,7 @@ function createComponentApi(intl?: FilterBarComponentIntl, showDialog = vi.fn())
             { provide: ElementRef, useValue: new ElementRef(document.createElement('div')) },
             { provide: DrawerService, useValue: { show: vi.fn() } },
             { provide: DialogService, useValue: { show: showDialog } },
-            { provide: USER_PREFERENCE_STORAGE, useValue: inMemoryUserPreferenceStorage() },
+            { provide: USER_PREFERENCE_STORAGE, useValue: inMemoryUserPreferenceStorage(options.preferences) },
             ...(intl ? [{ provide: FilterBarComponentIntl, useValue: intl }] : []),
         ],
     });
@@ -324,7 +442,11 @@ function createComponentApi(intl?: FilterBarComponentIntl, showDialog = vi.fn())
     Object.defineProperty(component, 'filters', {
         value: () => createFilters(),
     });
+    Object.defineProperty(component, 'advancedModeEnabled', { value: signal(options.advancedModeEnabled ?? component.advancedModeEnabled()) });
+    Object.defineProperty(component, 'value', { value: signal<FilterValues | undefined>(undefined) });
+    Object.defineProperty(component, 'persistenceKey', { value: signal<string | undefined>(undefined) });
     component.ngOnInit();
+    TestBed.tick();
 
     return component as unknown as IFilterBarComponentTestApi;
 }

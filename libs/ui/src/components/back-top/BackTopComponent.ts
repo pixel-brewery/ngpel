@@ -18,7 +18,7 @@ import {
     signal,
 } from '@angular/core';
 import { FloatingActionButtonComponent, IconNameDirective } from '@pixel-brewery/mosaik-elements-angular';
-import { AnimationPlayer } from '@pixel-brewery/mosaik-elements-foundation/dist/animations/AnimationPlayer';
+import { AnimationPlayer } from '@pixel-brewery/mosaik-elements-foundation/animations';
 import { AnimationPreset } from '@pixel-brewery/mosaik-elements';
 
 // #endregion

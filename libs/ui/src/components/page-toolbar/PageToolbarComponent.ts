@@ -157,7 +157,9 @@ export class PageToolbarComponent {
             const view = toolbar.ownerDocument.defaultView;
             const defaultShortLabel = this._defaults?.compactPrimaryLabel;
             const shortLabel = this.compactPrimaryLabel() ?? (typeof defaultShortLabel === 'function' ? defaultShortLabel() : defaultShortLabel);
-            const restorePrimaryLabel = shortLabel ? this.applyPrimaryLabel(this.group(toolbar, actions, dividers).primary, shortLabel) : undefined;
+            const primary = this.group(toolbar, actions, dividers).primary;
+            const restorePrimarySize = this.applyPrimarySize(primary);
+            const restorePrimaryLabel = shortLabel ? this.applyPrimaryLabel(primary, shortLabel) : undefined;
             let frame: number | undefined;
             const measure = (): void => this.measure(toolbar, more, actions, dividers);
             const schedule = (): void => {
@@ -186,6 +188,7 @@ export class PageToolbarComponent {
                 resize?.disconnect();
                 mutations?.disconnect();
                 restorePrimaryLabel?.();
+                restorePrimarySize?.();
                 if (frame !== undefined) {
                     view?.cancelAnimationFrame(frame);
                 }
@@ -312,6 +315,22 @@ export class PageToolbarComponent {
             end: ordered.filter((action) => action.element.getAttribute('slot') === 'end' && canMove(action)),
             startDividers: dividers.filter((element) => element.parentElement === toolbar && element.getAttribute('slot') === 'start'),
             endDividers: dividers.filter((element) => element.parentElement === toolbar && element.getAttribute('slot') === 'end'),
+        };
+    }
+
+    private applyPrimarySize(primary: IToolbarAction | undefined): (() => void) | undefined {
+        if (!primary) {
+            return undefined;
+        }
+
+        const style = primary.element.style;
+        const value = style.getPropertyValue('flex-shrink');
+        const priority = style.getPropertyPriority('flex-shrink');
+        // Keep the primary label at its intrinsic width so pressure reaches the overflow measurement.
+        style.setProperty('flex-shrink', '0', 'important');
+
+        return () => {
+            style.setProperty('flex-shrink', value, priority);
         };
     }
 

@@ -1,6 +1,6 @@
 import { ElementRef, getDebugNode, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { AnimationPlayer } from '@pixel-brewery/mosaik-elements-foundation/dist/animations/AnimationPlayer';
+import { AnimationPlayer } from '@pixel-brewery/mosaik-elements-foundation/animations';
 import { AnimationPreset } from '@pixel-brewery/mosaik-elements';
 import { command } from '@pixel-brewery/ngpel-mvp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -29,7 +29,7 @@ vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
     };
 });
 
-vi.mock('@pixel-brewery/mosaik-elements-foundation/dist/animations/AnimationPlayer', () => ({
+vi.mock('@pixel-brewery/mosaik-elements-foundation/animations', () => ({
     AnimationPlayer: class AnimationPlayer {},
 }));
 
