@@ -19,9 +19,15 @@ vi.mock('@pixel-brewery/mosaik-elements-angular', () => ({
     TooltipDirective: class TooltipDirective {},
 }));
 
+const mountedToolbars = new Set<HTMLElement>();
+
 describe('PageToolbarComponent', () => {
     afterEach(() => {
         TestBed.resetTestingModule();
+        for (const toolbar of mountedToolbars) {
+            toolbar.remove();
+        }
+        mountedToolbars.clear();
         vi.restoreAllMocks();
     });
 
@@ -63,6 +69,41 @@ describe('PageToolbarComponent', () => {
         expect(component.moreActionsLabel()).toBe('List actions');
     });
 
+    it('moves an end action into overflow before the primary action is clipped', () => {
+        const { component, primary, secondary } = createConstrainedToolbar();
+        const click = vi.fn();
+        secondary.addEventListener('click', click);
+        const invoke = vi.fn();
+        const menu = { invoke } as unknown as DropDownButtonComponent;
+        const access = component as unknown as {
+            activate(element: HTMLElement, menu: DropDownButtonComponent): void;
+            overflowActions(): ReadonlyArray<{ readonly element: HTMLElement }>;
+        };
+
+        access.activate(secondary, menu);
+
+        expect(primary.clientWidth).toBe(primary.scrollWidth);
+        expect(primary.getAttribute('aria-label')).toBe('Create project');
+        expect(access.overflowActions().map((action) => action.element)).toEqual([secondary]);
+        expect(click).toHaveBeenCalledOnce();
+        expect(invoke).toHaveBeenCalledExactlyOnceWith('close');
+    });
+
+    it.each(['expanded', 'destroyed'] as const)('releases the primary sizing constraint when the toolbar is %s', (state) => {
+        const { compact, primary, render } = createConstrainedToolbar();
+        expect(primary.clientWidth).toBe(primary.scrollWidth);
+
+        if (state === 'expanded') {
+            compact.set(false);
+            render();
+        } else {
+            TestBed.resetTestingModule();
+        }
+
+        expect(primary.clientWidth).toBe(40);
+        expect(primary.getAttribute('aria-label')).toBeNull();
+    });
+
     it('activates the original enabled action and ignores disabled or removed actions', () => {
         const { component, primary, secondary, secondaryDisabled, removeSecondary, render } = createToolbar();
         const click = vi.fn();
@@ -90,7 +131,11 @@ describe('PageToolbarComponent', () => {
     });
 });
 
-function createToolbar(defaults: IPageToolbarDefaults = {}, accessibleLabel?: string) {
+function createToolbar(
+    defaults: IPageToolbarDefaults = {},
+    accessibleLabel?: string,
+    configureLayout?: (toolbar: HTMLElement, primary: HTMLElement, secondary: HTMLElement, more: HTMLElement) => void,
+) {
     TestBed.configureTestingModule({ providers: [providePageToolbarDefaults(defaults)] });
     let nextFrame = 0;
     const frames = new Map<number, FrameRequestCallback>();
@@ -113,6 +158,7 @@ function createToolbar(defaults: IPageToolbarDefaults = {}, accessibleLabel?: st
     secondary.slot = 'start';
     secondary.setAttribute('test-id', 'project-export');
     toolbar.append(primary, secondary, more);
+    configureLayout?.(toolbar, primary, secondary, more);
 
     const primaryLabel = signal('Create project');
     const secondaryDisabled = signal(false);
@@ -165,4 +211,26 @@ function createToolbar(defaults: IPageToolbarDefaults = {}, accessibleLabel?: st
             buttons.set([primaryButton]);
         },
     };
+}
+
+function createConstrainedToolbar() {
+    return createToolbar({ compactPrimaryLabel: 'New' }, undefined, (toolbar, primary, secondary, more) => {
+        document.body.append(toolbar);
+        mountedToolbars.add(toolbar);
+        secondary.slot = 'end';
+        primary.style.setProperty('flex-shrink', '2', 'important');
+        // JSDOM has no flex layout. Model a host that can conceal its clipped native button face.
+        const primaryWidth = (): number => (window.getComputedStyle(primary).flexShrink === '0' ? 120 : 40);
+        const visibleWidth = (element: HTMLElement, width: number): number => (element.style.display === 'none' ? 0 : width);
+        Object.defineProperties(primary, {
+            clientWidth: { get: primaryWidth },
+            scrollWidth: { value: 120 },
+        });
+        Object.defineProperties(toolbar, {
+            clientWidth: { value: 180 },
+            scrollWidth: {
+                get: () => Math.max(180, primaryWidth() + visibleWidth(secondary, 90) + visibleWidth(more, 40)),
+            },
+        });
+    });
 }

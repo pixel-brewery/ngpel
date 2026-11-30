@@ -175,20 +175,22 @@ const NO_VALUE_OPERATORS: ReadonlySet<FilterOperatorValue> = new Set<FilterOpera
                 <mosaik-card-title [mosaikTypography]="'caption'" [text]="intl.filterTitleLabel" />
             </mosaik-card-header>
             <mosaik-card-content class="min-h-0 flex-1 gap-2 overflow-hidden">
-                <mosaik-segment class="w-full shrink-0" [appearance]="'soft'" [attr.test-id]="'filter-mode'">
-                    <mosaik-segment-item
-                        [attr.test-id]="'filter-mode-standard'"
-                        [label]="intl.standardModeLabel"
-                        [isChecked]="mode() === filterBarMode.Standard"
-                        (checked)="onModeChanged(filterBarMode.Standard)"
-                    />
-                    <mosaik-segment-item
-                        [attr.test-id]="'filter-mode-advanced'"
-                        [label]="intl.advancedModeLabel"
-                        [isChecked]="mode() === filterBarMode.Advanced"
-                        (checked)="onModeChanged(filterBarMode.Advanced)"
-                    />
-                </mosaik-segment>
+                @if (advancedModeEnabled()) {
+                    <mosaik-segment class="w-full shrink-0" [appearance]="'soft'" [attr.test-id]="'filter-mode'">
+                        <mosaik-segment-item
+                            [attr.test-id]="'filter-mode-standard'"
+                            [label]="intl.standardModeLabel"
+                            [isChecked]="mode() === filterBarMode.Standard"
+                            (checked)="onModeChanged(filterBarMode.Standard)"
+                        />
+                        <mosaik-segment-item
+                            [attr.test-id]="'filter-mode-advanced'"
+                            [label]="intl.advancedModeLabel"
+                            [isChecked]="mode() === filterBarMode.Advanced"
+                            (checked)="onModeChanged(filterBarMode.Advanced)"
+                        />
+                    </mosaik-segment>
+                }
                 <div class="min-h-0 flex-1 overflow-y-auto" [attr.test-id]="'filter-fields'">
                     @if (mode() === filterBarMode.Standard) {
                         <div class="flex flex-col gap-2">
@@ -762,6 +764,15 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
     public readonly filters = input.required<ReadonlyArray<IFilterDefinition>>();
 
     /**
+     * Whether advanced filtering is available. Defaults to `true`.
+     * When disabled, only standard controls are rendered and advanced input or preference values are reset silently.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly advancedModeEnabled = input(true);
+
+    /**
      * Stable preference key used to persist active filter values.
      *
      * @public
@@ -828,7 +839,7 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
      * @protected
      * @readonly
      */
-    protected readonly mode: Signal<FilterBarModeValue> = this._mode.asReadonly();
+    protected readonly mode: Signal<FilterBarModeValue> = computed(() => (this.advancedModeEnabled() ? this._mode() : FilterBarMode.Standard));
 
     /**
      * Rows used by the advanced condition builder.
@@ -887,6 +898,11 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
 
         if (!this.applyInputValues()) {
             this.restorePersistedValues();
+        }
+
+        if (!this.advancedModeEnabled() && this._mode() === FilterBarMode.Advanced) {
+            this._mode.set(FilterBarMode.Standard);
+            this._emittedValueSignature = JSON.stringify(this.normalizedValues());
         }
     }
 
@@ -992,7 +1008,7 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
 
         this._filterResetVersion.update((version) => version + 1);
         this.removePersistedValues();
-        this._appliedValueSignature = JSON.stringify({});
+        this._appliedValueSignature = JSON.stringify([this.advancedModeEnabled(), {}]);
         for (const select of this._selectComponents()) {
             select.invoke('clear', true);
         }
@@ -1051,7 +1067,7 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
      * @protected
      */
     protected onModeChanged(mode: FilterBarModeValue): void {
-        if (this._mode() === mode) {
+        if (this.mode() === mode || (mode === FilterBarMode.Advanced && !this.advancedModeEnabled())) {
             return;
         }
 
@@ -1257,7 +1273,7 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
             return false;
         }
 
-        const signature = JSON.stringify(values);
+        const signature = JSON.stringify([this.advancedModeEnabled(), values]);
 
         if (this._appliedValueSignature === signature) {
             return true;
@@ -1300,7 +1316,9 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
     }
 
     private applyFilterValues(values: FilterValues): void {
-        if (this.isAdvancedFilterValues(values)) {
+        const isAdvanced = this.isAdvancedFilterValues(values);
+
+        if (isAdvanced && this.advancedModeEnabled()) {
             this._mode.set(FilterBarMode.Advanced);
             this._advancedRoot.set(values.root);
             this._advancedFormModel.set(this.createAdvancedFormModel(values.root, {}));
@@ -1309,8 +1327,12 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
         }
 
         this._mode.set(FilterBarMode.Standard);
-        this._formModel.set(this.createFormModel(this.filters(), values));
+        this._formModel.set(this.createFormModel(this.filters(), isAdvanced ? {} : values));
         this._filterResetVersion.update((version) => version + 1);
+
+        if (isAdvanced) {
+            this._emittedValueSignature = JSON.stringify({});
+        }
     }
 
     private ensureFilterFields(filters: ReadonlyArray<IFilterDefinition>): void {
@@ -1344,7 +1366,7 @@ export class FilterBarComponent implements AfterViewInit, OnChanges, OnInit {
     }
 
     private normalizedValues(): FilterValues {
-        if (this._mode() === FilterBarMode.Advanced) {
+        if (this.mode() === FilterBarMode.Advanced) {
             return this.normalizedAdvancedValues();
         }
 

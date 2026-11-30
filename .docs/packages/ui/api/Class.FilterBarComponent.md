@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: FilterBarComponent
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:702](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L702)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:704](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L704)
 
 A configurable, reusable filter bar for list views.
 Renders filter controls from [IFilterDefinition](Interface.IFilterDefinition) items and emits active filter values whenever the Signal Form changes.
@@ -32,7 +32,7 @@ Renders filter controls from [IFilterDefinition](Interface.IFilterDefinition) it
 new FilterBarComponent(): FilterBarComponent;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:731](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L731)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:733](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L733)
 
 #### Returns
 
@@ -40,13 +40,26 @@ Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:731](https:
 
 ## Properties
 
+### advancedModeEnabled
+
+```ts
+readonly advancedModeEnabled: InputSignal<boolean>;
+```
+
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:773](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L773)
+
+Whether advanced filtering is available. Defaults to `true`.
+When disabled, only standard controls are rendered and advanced input or preference values are reset silently.
+
+***
+
 ### advancedRows
 
 ```ts
 protected readonly advancedRows: Signal<readonly IAdvancedFilterRow[]>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:839](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L839)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:850](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L850)
 
 Rows used by the advanced condition builder.
 
@@ -58,7 +71,7 @@ Rows used by the advanced condition builder.
 readonly filterChange: OutputEmitterRef<FilterValues>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:789](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L789)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:800](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L800)
 
 Emitted whenever any active filter value changes.
 
@@ -70,7 +83,7 @@ Emitted whenever any active filter value changes.
 readonly filters: InputSignal<readonly IFilterDefinition[]>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:762](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L762)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:764](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L764)
 
 The filter definitions to render.
 
@@ -82,7 +95,7 @@ The filter definitions to render.
 readonly hasActiveFilters: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:813](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L813)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:824](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L824)
 
 Whether the filter bar has any active values.
 
@@ -94,7 +107,7 @@ Whether the filter bar has any active values.
 readonly isFilterActive: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:805](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L805)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:816](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L816)
 
 Whether the filter bar has any active values.
 
@@ -106,7 +119,7 @@ Whether the filter bar has any active values.
 protected readonly mode: Signal<FilterBarModeValue>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:831](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L831)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:842](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L842)
 
 The currently selected filter mode.
 
@@ -118,7 +131,7 @@ The currently selected filter mode.
 readonly persistenceKey: InputSignal<string | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:770](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L770)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:781](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L781)
 
 Stable preference key used to persist active filter values.
 
@@ -130,7 +143,7 @@ Stable preference key used to persist active filter values.
 readonly savedFilterCreate: OutputEmitterRef<ISavedFilterCreateRequest>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:797](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L797)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:808](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L808)
 
 Emitted after the save-filter drawer was confirmed.
 
@@ -142,7 +155,7 @@ Emitted after the save-filter drawer was confirmed.
 readonly saveFilterPresentation: InputSignal<"drawer" | "dialog">;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:773](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L773)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:784](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L784)
 
 Chooses the overlay used to name a saved filter.
 
@@ -154,7 +167,7 @@ Chooses the overlay used to name a saved filter.
 protected readonly sheetHeight: WritableSignal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:710](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L710)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:712](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L712)
 
 ***
 
@@ -164,7 +177,7 @@ Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:710](https:
 readonly value: InputSignal<FilterValues | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:781](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L781)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:792](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L792)
 
 Externally controlled filter values, for example when applying a saved filter.
 
@@ -181,7 +194,7 @@ get protected filterBarMode(): {
 };
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1228](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1228)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1244](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1244)
 
 Returns the current filter bar mode enum for template usage.
 
@@ -217,7 +230,7 @@ get protected filterType(): {
 };
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1218](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1218)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1234](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1234)
 
 Returns the current filter type enum for template usage.
 
@@ -255,7 +268,7 @@ Returns the current filter type enum for template usage.
 get intl(): FilterBarComponentIntl;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:821](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L821)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:832](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L832)
 
 Internationalized labels used by the filter bar.
 
@@ -271,7 +284,7 @@ Internationalized labels used by the filter bar.
 protected advancedField(key): () => FieldState<unknown>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:965](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L965)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:981](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L981)
 
 Returns the advanced form field accessor for a dynamic control key.
 
@@ -293,7 +306,7 @@ Returns the advanced form field accessor for a dynamic control key.
 protected advancedGroup(node): IAdvancedFilterGroup | undefined;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1155](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1155)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1171](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1171)
 
 Returns a typed group node when applicable.
 
@@ -315,7 +328,7 @@ Returns a typed group node when applicable.
 protected advancedRule(node): IAdvancedFilterRule | undefined;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1165](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1165)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1181](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1181)
 
 Returns a typed rule node when applicable.
 
@@ -337,7 +350,7 @@ Returns a typed rule node when applicable.
 protected advancedRuleControlKey(rule, kind): string;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1176](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1176)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1192](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1192)
 
 Returns an advanced rule control key.
 
@@ -360,7 +373,7 @@ Returns an advanced rule control key.
 protected advancedRuleFilter(rule): IFilterDefinition | undefined;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1198](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1198)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1214](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1214)
 
 Returns the selected filter definition for a rule.
 
@@ -382,7 +395,7 @@ Returns the selected filter definition for a rule.
 protected advancedRuleOperatorOptions(rule): readonly IFilterOperatorOption[];
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1186](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1186)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1202](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1202)
 
 Returns available operator options for a rule.
 
@@ -404,7 +417,7 @@ readonly `IFilterOperatorOption`[]
 protected advancedRuleRequiresValue(rule): boolean;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1208](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1208)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1224](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1224)
 
 Returns whether a rule needs a value control.
 
@@ -426,7 +439,7 @@ Returns whether a rule needs a value control.
 protected canRemoveAdvancedRow(row): boolean;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1145](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1145)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1161](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1161)
 
 Returns whether a flattened advanced row can be removed.
 
@@ -448,7 +461,7 @@ Returns whether a flattened advanced row can be removed.
 protected field(key): () => FieldState<unknown>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:913](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L913)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:929](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L929)
 
 Returns the field accessor for a dynamic filter key.
 
@@ -470,7 +483,7 @@ Returns the field accessor for a dynamic filter key.
 ngAfterViewInit(): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:845](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L845)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:856](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L856)
 
 A callback method that is invoked immediately after
 Angular has completed initialization of a component's view.
@@ -492,7 +505,7 @@ It is invoked only once when the view is instantiated.
 ngOnChanges(): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:884](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L884)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:895](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L895)
 
 Synchronizes dynamic form fields after input changes.
 
@@ -512,7 +525,7 @@ Synchronizes dynamic form fields after input changes.
 ngOnInit(): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:898](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L898)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:914](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L914)
 
 Synchronizes dynamic form fields before the first view render.
 
@@ -532,7 +545,7 @@ Synchronizes dynamic form fields before the first view render.
 protected numberValue(field): number | null;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:935](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L935)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:951](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L951)
 
 Reads a controlled numeric field without treating an empty value as zero.
 
@@ -554,7 +567,7 @@ Reads a controlled numeric field without treating an empty value as zero.
 protected onAddAdvancedGroup(groupId): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1085](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1085)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1101](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1101)
 
 Adds a nested group to an advanced group.
 
@@ -576,7 +589,7 @@ Adds a nested group to an advanced group.
 protected onAddAdvancedRule(groupId): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1068](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1068)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1084](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1084)
 
 Adds a rule to an advanced group.
 
@@ -598,7 +611,7 @@ Adds a rule to an advanced group.
 protected onAdvancedRuleFieldChanged(rule): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1125](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1125)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1141](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1141)
 
 Normalizes rule operator/value after the field select changes.
 
@@ -620,7 +633,7 @@ Normalizes rule operator/value after the field select changes.
 protected onModeChanged(mode): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1053](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1053)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1069](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1069)
 
 Switches between standard and advanced mode.
 
@@ -646,7 +659,7 @@ protected onNumberInput(
 ): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:953](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L953)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:969](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L969)
 
 Updates the controlled value only for a valid number or explicit clear.
 
@@ -670,7 +683,7 @@ Updates the controlled value only for a valid number or explicit clear.
 protected onRemoveAdvancedNode(nodeId): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1099](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1099)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1115](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1115)
 
 Removes a rule or group.
 
@@ -692,7 +705,7 @@ Removes a rule or group.
 protected onReset(): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:985](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L985)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1001](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1001)
 
 Resets all filter values.
 
@@ -708,7 +721,7 @@ Resets all filter values.
 protected onSaveFilter(): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1008](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1008)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1024](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1024)
 
 Opens the overlay used to save the current filter values.
 
@@ -724,7 +737,7 @@ Opens the overlay used to save the current filter values.
 protected onSetAdvancedGroupCondition(groupId, condition): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1115](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1115)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1131](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1131)
 
 Updates a group condition.
 
@@ -747,7 +760,7 @@ Updates a group condition.
 protected restoreEmptyNumber(numberBox, field): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:941](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L941)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:957](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L957)
 
 Restores an empty display after the initial Mosaik update.
 
@@ -770,7 +783,7 @@ Restores an empty display after the initial Mosaik update.
 protected selectionValue(key): string | null;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:929](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L929)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:945](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L945)
 
 Reads the controlled select value, keeping an empty selection separate from a filter option.
 
@@ -792,7 +805,7 @@ Reads the controlled select value, keeping an empty selection separate from a fi
 protected standardFilterTrackKey(filter): string;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1135](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1135)
+Defined in: [libs/ui/src/components/filter-bar/FilterBarComponent.ts:1151](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/FilterBarComponent.ts#L1151)
 
 Returns a standard filter track key.
 
