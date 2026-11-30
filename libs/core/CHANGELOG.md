@@ -1,3 +1,9 @@
+## 0.0.40 (2026-11-30)
+
+### 🩹 Fixes
+
+- **ui:** use Mosaik 0.1.227 public exports and allow turning off advanced filtering ([#47](https://github.com/pixel-brewery/ngpel/pull/47))
+
 ## 0.0.39 (2026-11-28)
 
 This was a version bump only for core to align it with other projects, there were no code changes.
