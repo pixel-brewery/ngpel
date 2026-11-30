@@ -1,3 +1,7 @@
+## 0.0.41 (2026-11-30)
+
+This was a version bump only, there were no code changes.
+
 ## 0.0.40 (2026-11-30)
 
 ### 🩹 Fixes
