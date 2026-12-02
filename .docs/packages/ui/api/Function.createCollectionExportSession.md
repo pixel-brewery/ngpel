@@ -9,7 +9,7 @@ editUrl: false
 function createCollectionExportSession<TFormat>(request): ICollectionExportSession<TFormat>;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/createCollectionExportSession.ts:136
+Defined in: [libs/ui/src/collection-view/exporting/createCollectionExportSession.ts:136](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/createCollectionExportSession.ts#L136)
 
 Creates the state of one export. Use it directly when a view already has a place for the export controls; otherwise
 open the export through `CollectionExportService`, which hands the session to the surface of the application.

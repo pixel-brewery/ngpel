@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Interface: ICollectionExportRequest\<TFormat\>
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:14
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:14](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts#L14)
 
 Describes what can be exported. A collection view supplies the columns.
 
@@ -23,7 +23,7 @@ Describes what can be exported. A collection view supplies the columns.
 readonly availableFormats?: readonly TFormat[];
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:29
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:29](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts#L29)
 
 Formats the user can choose from.
 
@@ -41,7 +41,7 @@ Formats the user can choose from.
 readonly columns: readonly ICollectionExportColumn[];
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:16
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:16](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts#L16)
 
 All exportable columns with their metadata.
 
@@ -53,7 +53,7 @@ All exportable columns with their metadata.
 readonly defaultFormat?: TFormat;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:32
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:32](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts#L32)
 
 Format selected at the start. The first available one without it.
 
@@ -65,7 +65,7 @@ Format selected at the start. The first available one without it.
 readonly recordCount?: number;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:22
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:22](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts#L22)
 
 Number of records that match the current filter, when known.
 
@@ -77,6 +77,6 @@ Number of records that match the current filter, when known.
 readonly selectedColumnKeys?: readonly string[];
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:19
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts:19](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportRequest.ts#L19)
 
 Keys of the columns selected at the start. All columns are selected without them.

@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: GlidingIndicatorDirective
 
-Defined in: libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts:22
+Defined in: [libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts:22](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts#L22)
 
 Measures the active descendant of the host, so one shared indicator can glide from the previous to the next one
 instead of every descendant painting its own.
@@ -23,7 +23,7 @@ nowhere. How the indicator looks and moves belongs to the stylesheet of the comp
 new GlidingIndicatorDirective(): GlidingIndicatorDirective;
 ```
 
-Defined in: libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts:38
+Defined in: [libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts:38](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts#L38)
 
 Measures again whenever the active descendant, the selector or a size changes.
 
@@ -39,7 +39,7 @@ Measures again whenever the active descendant, the selector or a size changes.
 readonly active: InputSignal<unknown>;
 ```
 
-Defined in: libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts:58
+Defined in: [libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts:58](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts#L58)
 
 Identity of the active descendant. The indicator moves when it changes.
 
@@ -51,6 +51,6 @@ Identity of the active descendant. The indicator moves when it changes.
 readonly target: InputSignal<string>;
 ```
 
-Defined in: libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts:61
+Defined in: [libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts:61](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/gliding-indicator/GlidingIndicatorDirective.ts#L61)
 
 CSS selector of the active descendant inside the host.

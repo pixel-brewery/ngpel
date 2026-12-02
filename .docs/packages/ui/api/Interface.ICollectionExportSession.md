@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Interface: ICollectionExportSession\<TFormat\>
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:19
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:19](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L19)
 
 The state of one export between its request and its outcome, without any user interface.
 
@@ -26,7 +26,7 @@ ends once, with [confirm](#confirm) or [cancel](#cancel); calls after that have 
 readonly canConfirm: Signal<boolean>;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:42
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:42](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L42)
 
 Whether the current choice can be exported: it has at least one column and the session has not ended.
 
@@ -38,7 +38,7 @@ Whether the current choice can be exported: it has at least one column and the s
 readonly canDeselectAll: Signal<boolean>;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:39
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:39](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L39)
 
 Whether at least one column is selected.
 
@@ -50,7 +50,7 @@ Whether at least one column is selected.
 readonly canSelectAll: Signal<boolean>;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:36
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:36](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L36)
 
 Whether at least one column is not selected yet.
 
@@ -62,7 +62,7 @@ Whether at least one column is not selected yet.
 readonly columns: readonly ICollectionExportColumn[];
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:21
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:21](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L21)
 
 All exportable columns in the order of the request.
 
@@ -74,7 +74,7 @@ All exportable columns in the order of the request.
 readonly formats: readonly TFormat[];
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:24
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:24](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L24)
 
 Formats the user can choose from.
 
@@ -86,7 +86,7 @@ Formats the user can choose from.
 readonly isSettled: Signal<boolean>;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:45
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:45](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L45)
 
 Whether the session has ended.
 
@@ -100,7 +100,7 @@ readonly outcome: Promise<
 | undefined>;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:48
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:48](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L48)
 
 Resolves with the confirmed choice, or with `undefined` when the export is cancelled.
 
@@ -112,7 +112,7 @@ Resolves with the confirmed choice, or with `undefined` when the export is cance
 readonly recordCount: number | null;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:27
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:27](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L27)
 
 Number of records that will be exported, or `null` when it is not known.
 
@@ -124,7 +124,7 @@ Number of records that will be exported, or `null` when it is not known.
 readonly selectedColumnKeys: Signal<readonly string[]>;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:30
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:30](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L30)
 
 Keys of the selected columns in the order of the request.
 
@@ -136,7 +136,7 @@ Keys of the selected columns in the order of the request.
 readonly selectedFormat: Signal<TFormat>;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:33
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:33](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L33)
 
 Selected format.
 
@@ -148,7 +148,7 @@ Selected format.
 cancel(): void;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:70
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:70](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L70)
 
 Ends the session without a choice.
 
@@ -164,7 +164,7 @@ Ends the session without a choice.
 confirm(): boolean;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:67
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:67](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L67)
 
 Ends the session with the current choice.
 
@@ -182,7 +182,7 @@ Whether the choice was confirmed. `false` keeps the session open, so the surface
 deselectAll(): void;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:57
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:57](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L57)
 
 Deselects every column.
 
@@ -198,7 +198,7 @@ Deselects every column.
 selectAll(): void;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:54
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:54](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L54)
 
 Selects every column.
 
@@ -214,7 +214,7 @@ Selects every column.
 selectFormat(format): void;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:60
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:60](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L60)
 
 Chooses a format. A format that is not offered is ignored.
 
@@ -236,7 +236,7 @@ Chooses a format. A format that is not offered is ignored.
 setColumnSelected(key, selected): void;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:51
+Defined in: [libs/ui/src/collection-view/exporting/ICollectionExportSession.ts:51](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/ICollectionExportSession.ts#L51)
 
 Selects or deselects a column. Unknown keys are ignored.
 

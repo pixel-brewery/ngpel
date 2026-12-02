@@ -9,7 +9,7 @@ editUrl: false
 function provideCollectionExport(surface): EnvironmentProviders;
 ```
 
-Defined in: libs/ui/src/collection-view/exporting/provideCollectionExport.ts:16
+Defined in: [libs/ui/src/collection-view/exporting/provideCollectionExport.ts:16](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/provideCollectionExport.ts#L16)
 
 Tells collection exports where to open.
 
