@@ -39,7 +39,31 @@ readonly animate: InputSignalWithTransform<boolean, unknown>;
 
 Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:152](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L152)
 
-Whether the floating action button fades in and out.
+Whether the floating action button moves in and out.
+
+***
+
+### enter
+
+```ts
+readonly enter: InputSignal<IAnimationReferenceMetadata>;
+```
+
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:155](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L155)
+
+Motion of the appearing button while [animate](#animate) is set.
+
+***
+
+### exit
+
+```ts
+readonly exit: InputSignal<IAnimationReferenceMetadata>;
+```
+
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:158](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L158)
+
+Motion of the disappearing button while [animate](#animate) is set.
 
 ***
 
@@ -73,7 +97,7 @@ The scroll offset before the button becomes visible.
 readonly options: InputSignal<ExtendedScrollToOptions | null | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:163](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L163)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:169](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L169)
 
 The scroll options applied when the button is clicked.
 
@@ -85,7 +109,7 @@ The scroll options applied when the button is clicked.
 readonly position: Signal<number>;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:187](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L187)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:193](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L193)
 
 Indicates the current scroll progress of the active container.
 
@@ -100,7 +124,7 @@ readonly restored: OutputEmitterRef<{
 }>;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:171](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L171)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:177](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L177)
 
 Emits when the scroll-to-top action completes.
 
@@ -136,7 +160,7 @@ Explicit scroll target when the component is outside the scrolling subtree.
 readonly size: InputSignal<Size | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:155](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L155)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:161](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L161)
 
 Size of the floating action button. Pass `undefined` to use the host theme default.
 
@@ -160,7 +184,7 @@ Stable automation identifier for the action.
 readonly visible: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:179](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L179)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:185](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L185)
 
 Indicates whether the button is currently visible.
 
@@ -174,7 +198,7 @@ Indicates whether the button is currently visible.
 get protected active(): boolean;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:196](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L196)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:202](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L202)
 
 Applies an active class when the button is visible.
 
@@ -210,7 +234,7 @@ Starts observing the scroll container once the view is mounted.
 protected onClick(): void;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:209](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L209)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:215](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L215)
 
 Scrolls the nearest scroll container back to the top.
 
@@ -226,7 +250,7 @@ Scrolls the nearest scroll container back to the top.
 protected onEnter(event): void;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:222](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L222)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:228](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L228)
 
 Fades in the button using the Mosaik preset.
 
@@ -248,7 +272,7 @@ Fades in the button using the Mosaik preset.
 protected onLeave(event): void;
 ```
 
-Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:234](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L234)
+Defined in: [libs/ui/src/components/back-top/BackTopComponent.ts:240](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/back-top/BackTopComponent.ts#L240)
 
 Keeps the button mounted until Mosaik's fade-out has finished.
 

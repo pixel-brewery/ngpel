@@ -4,8 +4,8 @@
     "sourceRoot": "libs/ui/src",
     "prefix": "ngp",
     "projectType": "library",
-    "tags": ["lib", "layer:2"],
-    "implicitDependencies": ["core", "mvp", "router"],
+    "tags": ["lib", "layer:1"],
+    "implicitDependencies": ["core", "mvp"],
     "targets": {
         "build-ng": {
             "executor": "@nx/angular:package",

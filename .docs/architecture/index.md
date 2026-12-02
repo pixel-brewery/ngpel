@@ -19,14 +19,9 @@ flowchart BT
     mvp
   end
   subgraph L1["Layer 1"]
-    forms
-    router
-  end
-  subgraph L2["Layer 2"]
     ui
   end
   L1 --> L0
-  L2 --> L1
 ```
 
 **Rule:** a package may import only packages of a _strictly lower_ layer. `core` and `mvp` import nothing
@@ -36,8 +31,7 @@ from ngpel. The rule is enforced by `@nx/enforce-module-boundaries` through the 
 
 A secondary entry point earns its place only when a consumer would import it on its own and would otherwise
 pay for code it never uses. Everything else belongs in the package's primary entry point: `ui` keeps its
-components, directives and pipes together and splits off only `./markdown` and `./widget`, `forms` publishes
-a single entry point.
+components, directives and pipes together and splits off only `./markdown`, `./widget` and `./google-maps`.
 
 | Subpath       | Meaning                                                                                |
 | ------------- | -------------------------------------------------------------------------------------- |

@@ -11,9 +11,6 @@
         },
         {
             "path": "./libs/ui"
-        },
-        {
-            "path": "./libs/router"
         }
     ],
     "exclude": ["node_modules", "tmp"]

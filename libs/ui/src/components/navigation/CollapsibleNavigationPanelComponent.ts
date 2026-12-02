@@ -55,6 +55,9 @@ import { compactViewportSignal } from './compactViewportSignal';
     `,
     styles: `
         :host {
+            --ngp-navigation-panel-transition-duration: var(--mosaik-duration-medium);
+            --ngp-navigation-panel-transition-easing: var(--mosaik-motion-effect, ease);
+
             position: relative;
             display: block;
             width: 100%;
@@ -127,6 +130,7 @@ import { compactViewportSignal } from './compactViewportSignal';
             z-index: var(--ngp-navigation-panel-overlay-layer, 10);
             width: min(var(--ngp-navigation-panel-collapsed-width, 4.5rem), 100vw);
             box-shadow: var(--mosaik-elevation-light);
+            transition: width var(--ngp-navigation-panel-transition-duration) var(--ngp-navigation-panel-transition-easing);
         }
         :host([data-ngp-overlay][data-ngp-expanded]) [part='root'] {
             width: min(var(--ngp-navigation-panel-expanded-width, 16.5rem), 100vw);
@@ -139,6 +143,29 @@ import { compactViewportSignal } from './compactViewportSignal';
             width: 100vw;
             background: var(--mosaik-scheme-semi-transparent);
             backdrop-filter: blur(4px);
+            animation: ngp-navigation-panel-enter var(--ngp-navigation-panel-transition-duration) var(--ngp-navigation-panel-transition-easing) backwards;
+        }
+        // The view that is shown comes in; the hidden one has no box, so it starts again the next time.
+        [part='expanded-header']:not([hidden]),
+        [part='expanded-content']:not([hidden]),
+        [part='collapsed-content']:not([hidden]) {
+            animation: ngp-navigation-panel-enter var(--ngp-navigation-panel-transition-duration) var(--ngp-navigation-panel-transition-easing) backwards;
+        }
+        @keyframes ngp-navigation-panel-enter {
+            from {
+                opacity: 0;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            :host([data-ngp-overlay]) [part='root'] {
+                transition: none;
+            }
+            [part='scrim'],
+            [part='expanded-header']:not([hidden]),
+            [part='expanded-content']:not([hidden]),
+            [part='collapsed-content']:not([hidden]) {
+                animation: none;
+            }
         }
     `,
     host: {

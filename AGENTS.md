@@ -41,17 +41,16 @@ ngpel is an Nx monorepo of published Angular libraries `@pixel-brewery/ngpel-<na
 
 ## Packages
 
-| Layer | Package  | Entry points                                                                                            |
-| ----- | -------- | ------------------------------------------------------------------------------------------------------- |
-| 0     | `core`   | `.`, `/rx`, `/storage`, `/browser`, `/notification`, `/update`, `/audio`, `/search`, `/operation-queue` |
-| 0     | `mvp`    | `.`                                                                                                     |
-| 1     | `router` | `.`, `/navigation`, `/shell`                                                                            |
-| 2     | `ui`     | `.`, `/markdown`, `/widget`, `/google-maps`, `/context-overlay`                                         |
+| Layer | Package | Entry points                                                                                            |
+| ----- | ------- | ------------------------------------------------------------------------------------------------------- |
+| 0     | `core`  | `.`, `/rx`, `/storage`, `/browser`, `/notification`, `/update`, `/audio`, `/search`, `/operation-queue` |
+| 0     | `mvp`   | `.`                                                                                                     |
+| 1     | `ui`    | `.`, `/markdown`, `/widget`, `/google-maps`                                                             |
 
 ## Invariants
 
 - Sibling product and library repositories are read-only references. Never modify them from this workspace.
-- Layering: a package imports only packages of a strictly lower layer (`layer:N` tags, enforced by ESLint). `core` and `mvp` import nothing from ngpel; `ui` sits above the platform services because its navigation components use `router`.
+- Layering: a package imports only packages of a strictly lower layer (`layer:N` tags, enforced by ESLint). `core` and `mvp` import nothing from ngpel; `ui` sits above both. Routing, context overlays and the application shell come from Mosaik (`@pixel-brewery/mosaik-elements-angular/cdk/routing`, `/cdk/context-overlay`, `/cdk/shell`).
 - Mosaik (`@pixel-brewery/mosaik-elements`, `-angular`, `-foundation`) and CodeMirror are optional peers of `ui` only; no other package may import them. `tools/postbuild-package.mjs` enforces it.
 - `@pixel-brewery/mosaik-themes` supplies SCSS only. It is a devDependency: `ui` sets `inlineStyleLanguage: 'scss'`, so the theme mixins are compiled into the published stylesheet.
 - A secondary entry point earns its place only when a consumer would import it on its own and would otherwise pay for code it never uses. Everything else lives in the package's primary entry point.

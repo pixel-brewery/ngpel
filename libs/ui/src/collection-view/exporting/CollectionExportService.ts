@@ -1,18 +1,18 @@
 // #region Imports
 
-import { inject, Injectable } from '@angular/core';
-import { DrawerService, type IDrawerRef } from '@pixel-brewery/mosaik-elements-angular';
-import { firstValueFrom } from 'rxjs';
-import { CollectionExportDrawerComponent } from './CollectionExportDrawerComponent';
-import type { ICollectionExportDrawerData } from './ICollectionExportDrawerData';
-import type { ICollectionExportDrawerResult } from './ICollectionExportDrawerResult';
+import { inject, Injectable, Injector, runInInjectionContext } from '@angular/core';
+import { COLLECTION_EXPORT_SURFACE } from './COLLECTION_EXPORT_SURFACE';
+import type { CollectionExportFormat } from './CollectionExportFormat';
+import { createCollectionExportSession } from './createCollectionExportSession';
+import type { ICollectionExportRequest } from './ICollectionExportRequest';
+import type { ICollectionExportResult } from './ICollectionExportResult';
+import type { ICollectionExportSession } from './ICollectionExportSession';
 
 // #endregion
 
 /**
- * Service that opens a configurable collection export drawer.
- * Feature presenters inject this service and call {@link open} instead
- * of wiring the drawer themselves.
+ * Lets the user configure an export in the user interface of the application. Features call {@link open} and do
+ * not know where the export opens; the application decides that with `provideCollectionExport()`.
  *
  * @public
  */
@@ -20,32 +20,38 @@ import type { ICollectionExportDrawerResult } from './ICollectionExportDrawerRes
 export class CollectionExportService {
     // #region Fields
 
-    private readonly _drawerService: DrawerService = inject(DrawerService);
+    private readonly _injector: Injector = inject(Injector);
 
     // #endregion
 
     // #region Methods
 
     /**
-     * Opens the export configuration drawer and returns the user's
-     * selection. Resolves to `undefined` when the user cancels.
+     * Opens an export and returns the choice of the user.
      *
-     * @param data - Column metadata and format options for the drawer.
-     * @returns The selected columns and format, or `undefined` on cancel.
-     *
+     * @typeParam TFormat - Formats the export offers.
+     * @param request - What can be exported.
+     * @returns The selected columns and format, or `undefined` when the user cancels.
+     * @throws When the application has no surface for exports.
      * @public
      */
-    public async open(data: ICollectionExportDrawerData): Promise<ICollectionExportDrawerResult | undefined> {
-        const ref: IDrawerRef<ICollectionExportDrawerData, ICollectionExportDrawerResult> = this._drawerService.show(CollectionExportDrawerComponent, {
-            data: data,
-        });
-
-        const cancel = await firstValueFrom(ref.closed);
-        if (cancel && cancel.reason === 'positive' && cancel.result) {
-            return cancel.result;
+    public async open<TFormat extends string = CollectionExportFormat>(
+        request: ICollectionExportRequest<TFormat>,
+    ): Promise<ICollectionExportResult<TFormat> | undefined> {
+        const surface = this._injector.get(COLLECTION_EXPORT_SURFACE, null);
+        if (!surface) {
+            throw new Error('No surface for collection exports. Add provideCollectionExport(...) to the providers of the application.');
         }
 
-        return undefined;
+        const session = createCollectionExportSession(request);
+        try {
+            // A surface only passes back formats the session offered, and the session ignores every other one.
+            await runInInjectionContext(this._injector, () => surface.open(session as unknown as ICollectionExportSession<string>));
+        } finally {
+            session.cancel();
+        }
+
+        return session.outcome;
     }
 
     // #endregion

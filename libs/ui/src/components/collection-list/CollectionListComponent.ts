@@ -139,6 +139,7 @@ import type { ICollectionListMenuSelection } from './ICollectionListMenuSelectio
                 [class.collection-view]="compact()"
                 [class.h-full]="compact()"
                 [class.min-h-0]="compact()"
+                [animateChanges]="animateChanges()"
                 [attr.aria-label]="listLabel()"
                 [attr.aria-busy]="(compact() && isLoading()) || null"
             >
@@ -301,6 +302,14 @@ export class CollectionListComponent<T> {
 
     /** Renders full-width Mosaik rows and holds the footer inside the list. */
     public readonly compact = input(false);
+
+    /**
+     * Whether rows glide to their new places when the list changes, as the theme allows.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly animateChanges = input(false);
 
     /** Prefix for test identifiers on managed rows and their actions. */
     public readonly itemTestIdPrefix = input('');

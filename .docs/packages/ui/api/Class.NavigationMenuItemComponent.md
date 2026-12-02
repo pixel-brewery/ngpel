@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: NavigationMenuItemComponent
 
-Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:71](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L71)
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:95](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L95)
 
 Application navigation item backed by a Mosaik menu item.
 
@@ -26,13 +26,59 @@ new NavigationMenuItemComponent(): NavigationMenuItemComponent;
 
 ## Properties
 
+### badge
+
+```ts
+readonly badge: InputSignal<string | number | null>;
+```
+
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:144](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L144)
+
+Number or short text shown at the end of the item. Nothing is shown without it.
+
+***
+
+### badgeEffect
+
+```ts
+readonly badgeEffect: InputSignal<ChangeEffect>;
+```
+
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:160](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L160)
+
+How the badge moves from one value to the next. Digits roll by default, as the theme allows.
+
+***
+
+### badgeLabel
+
+```ts
+protected readonly badgeLabel: Signal<string | null>;
+```
+
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:178](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L178)
+
+***
+
+### badgeVariant
+
+```ts
+readonly badgeVariant: InputSignal<Variant>;
+```
+
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:152](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L152)
+
+Color of the badge.
+
+***
+
 ### compact
 
 ```ts
 readonly compact: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:96](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L96)
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:120](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L120)
 
 Whether the item is displayed without a visual label.
 
@@ -44,7 +90,7 @@ Whether the item is displayed without a visual label.
 readonly item: InputSignal<INavItem>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:104](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L104)
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:128](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L128)
 
 Navigation item executed by the underlying navigation directive.
 
@@ -56,7 +102,7 @@ Navigation item executed by the underlying navigation directive.
 readonly label: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:112](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L112)
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:136](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L136)
 
 Already translated visual and accessible label.
 
@@ -68,9 +114,21 @@ Already translated visual and accessible label.
 readonly menuMode: InputSignal<"inline" | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:120](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L120)
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:176](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L176)
 
 Enables Mosaik's inline submenu behavior for expanded parent items.
+
+***
+
+### progress
+
+```ts
+readonly progress: InputSignal<number | null>;
+```
+
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:168](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L168)
+
+Progress of the item from 0 to 1, shown as a fill behind its content. No fill is shown without it.
 
 ## Accessors
 
@@ -82,7 +140,7 @@ Enables Mosaik's inline submenu behavior for expanded parent items.
 get elementRef(): ElementRef<HTMLElement>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:86](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L86)
+Defined in: [libs/ui/src/components/navigation/NavigationMenuItemComponent.ts:110](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationMenuItemComponent.ts#L110)
 
 Element reference used by contextual hover actions.
 

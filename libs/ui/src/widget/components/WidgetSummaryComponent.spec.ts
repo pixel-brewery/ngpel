@@ -2,10 +2,19 @@
 
 import { type Signal, signal } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { afterEach, describe, expect, it } from 'vitest';
+import type { ChangeEffect } from '@pixel-brewery/mosaik-elements-foundation';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WidgetSummaryComponent } from './WidgetSummaryComponent';
 
 // #endregion
+
+vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
+    const angular = await import('@angular/core');
+    class TextComponent {}
+    angular.Component({ selector: 'mosaik-text', inputs: ['text', 'changeEffect'], template: '{{ text }}' })(TextComponent);
+
+    return { TextComponent };
+});
 
 /**
  * Replaces the signal inputs of a directive or component instance with signals the spec owns.
@@ -44,6 +53,17 @@ describe('WidgetSummaryComponent', () => {
         expect(host.querySelector('.ngp-widget-summary__unit')?.textContent?.trim()).toBe('today');
         expect(host.querySelector('.ngp-widget-summary__label')?.textContent?.trim()).toBe('Open tickets');
         expect(host.querySelector('dd.ngp-widget-summary__hint')?.textContent?.trim()).toBe('Out of 70');
+    });
+
+    it('lets the value move from one figure to the next', () => {
+        // Arrange
+        const fixture = createFixture({ label: 'Open tickets', value: '42', unit: undefined, compact: false, valueEffect: 'roll' });
+
+        // Act
+        fixture.detectChanges();
+
+        // Assert
+        expect((fixture.nativeElement as HTMLElement).querySelector('mosaik-text.ngp-widget-summary__number')).not.toBeNull();
     });
 
     it('omits the unit and hint elements when those values are absent', () => {
@@ -86,6 +106,7 @@ function createFixture(inputs: {
     readonly unit: string | undefined;
     readonly hint?: string;
     readonly compact: boolean;
+    readonly valueEffect?: ChangeEffect;
 }): ComponentFixture<WidgetSummaryComponent> {
     TestBed.configureTestingModule({ imports: [WidgetSummaryComponent] });
 
@@ -96,6 +117,7 @@ function createFixture(inputs: {
         unit: signal(inputs.unit),
         hint: signal(inputs.hint),
         compact: signal(inputs.compact),
+        valueEffect: signal(inputs.valueEffect ?? 'none'),
     });
 
     return fixture;

@@ -7,9 +7,8 @@ editUrl: false
 
 Defined in: [libs/ui/src/collection-view/exporting/CollectionExportService.ts:20](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/CollectionExportService.ts#L20)
 
-Service that opens a configurable collection export drawer.
-Feature presenters inject this service and call [open](#open) instead
-of wiring the drawer themselves.
+Lets the user configure an export in the user interface of the application. Features call [open](#open) and do
+not know where the export opens; the application decides that with `provideCollectionExport()`.
 
 ## Constructors
 
@@ -28,26 +27,35 @@ new CollectionExportService(): CollectionExportService;
 ### open()
 
 ```ts
-open(data): Promise<
-  | ICollectionExportDrawerResult
+open<TFormat>(request): Promise<
+  | ICollectionExportResult<TFormat>
 | undefined>;
 ```
 
 Defined in: [libs/ui/src/collection-view/exporting/CollectionExportService.ts:38](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/collection-view/exporting/CollectionExportService.ts#L38)
 
-Opens the export configuration drawer and returns the user's
-selection. Resolves to `undefined` when the user cancels.
+Opens an export and returns the choice of the user.
+
+#### Type Parameters
+
+| Type Parameter | Default type | Description |
+| ------ | ------ | ------ |
+| <a id="type-parameter-tformat"></a> `TFormat` *extends* `string` | [`CollectionExportFormat`](TypeAlias.CollectionExportFormat) | Formats the export offers. |
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `data` | [`ICollectionExportDrawerData`](Interface.ICollectionExportDrawerData) | Column metadata and format options for the drawer. |
+| `request` | [`ICollectionExportRequest`](Interface.ICollectionExportRequest)\<`TFormat`\> | What can be exported. |
 
 #### Returns
 
 `Promise`\<
-  \| [`ICollectionExportDrawerResult`](Interface.ICollectionExportDrawerResult)
+  \| [`ICollectionExportResult`](Interface.ICollectionExportResult)\<`TFormat`\>
   \| `undefined`\>
 
-The selected columns and format, or `undefined` on cancel.
+The selected columns and format, or `undefined` when the user cancels.
+
+#### Throws
+
+When the application has no surface for exports.

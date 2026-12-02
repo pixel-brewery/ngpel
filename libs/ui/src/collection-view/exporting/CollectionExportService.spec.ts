@@ -1,59 +1,101 @@
 // #region Imports
 
+import { inject, InjectionToken } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { DrawerService } from '@pixel-brewery/mosaik-elements-angular';
-import { of } from 'rxjs';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CollectionExportDrawerComponent } from './CollectionExportDrawerComponent';
+import { afterEach, describe, expect, it } from 'vitest';
 import { CollectionExportService } from './CollectionExportService';
-import type { ICollectionExportDrawerData } from './ICollectionExportDrawerData';
+import type { ICollectionExportSurface } from './ICollectionExportSurface';
+import { provideCollectionExport } from './provideCollectionExport';
 
 // #endregion
 
-vi.mock('@pixel-brewery/mosaik-elements-angular', () => ({
-    DrawerService: class DrawerService {},
-}));
+/** Shows nothing and confirms the export with the first column as CSV. */
+const confirming: ICollectionExportSurface = {
+    open: (session) => {
+        session.deselectAll();
+        session.setColumnSelected('id', true);
+        session.selectFormat('csv');
+        session.confirm();
+        return Promise.resolve();
+    },
+};
 
-vi.mock('./CollectionExportDrawerComponent', () => ({
-    CollectionExportDrawerComponent: class CollectionExportDrawerComponent {},
-}));
+/** Closes without a decision. */
+const closing: ICollectionExportSurface = { open: () => Promise.resolve() };
+
+/** Fails to open. */
+const failing: ICollectionExportSurface = { open: () => Promise.reject(new Error('no surface')) };
 
 describe('CollectionExportService', () => {
-    afterEach(() => {
-        TestBed.resetTestingModule();
-        vi.restoreAllMocks();
+    const request = {
+        columns: [
+            { key: 'id', header: 'ID' },
+            { key: 'name', header: 'Name' },
+        ],
+    };
+
+    afterEach(() => TestBed.resetTestingModule());
+
+    it('returns what the user confirms in the registered user interface', async () => {
+        // arrange
+        TestBed.configureTestingModule({ providers: [provideCollectionExport(confirming)] });
+
+        // act
+        const result = await TestBed.inject(CollectionExportService).open(request);
+
+        // assert
+        expect(result).toEqual({ columns: [request.columns[0]], format: 'csv' });
     });
 
-    it('should open the export configuration as a drawer', async () => {
-        const data: ICollectionExportDrawerData = { columns: [{ key: 'id', header: 'ID' }] };
-        const result = { columns: data.columns, format: 'xlsx' as const };
-        const drawerService = {
-            show: vi.fn(() => ({ closed: of({ reason: 'positive', result }) })),
-        };
-        TestBed.configureTestingModule({
-            providers: [CollectionExportService, { provide: DrawerService, useValue: drawerService }],
-        });
-        const service = TestBed.inject(CollectionExportService);
+    it('counts a surface that closes without a decision as cancelled', async () => {
+        // arrange
+        TestBed.configureTestingModule({ providers: [provideCollectionExport(closing)] });
 
-        const actual = await service.open(data);
+        // act
+        const result = await TestBed.inject(CollectionExportService).open(request);
 
-        expect(drawerService.show).toHaveBeenCalledWith(CollectionExportDrawerComponent, {
-            data,
-        });
-        expect(actual).toEqual(result);
+        // assert
+        expect(result).toBeUndefined();
     });
 
-    it('should return undefined when the export drawer is cancelled', async () => {
-        const drawerService = {
-            show: vi.fn(() => ({ closed: of({ reason: 'negative' }) })),
+    it('passes on the error of a user interface that fails', async () => {
+        // arrange
+        TestBed.configureTestingModule({ providers: [provideCollectionExport(failing)] });
+
+        // act
+        const result = TestBed.inject(CollectionExportService).open(request);
+
+        // assert
+        await expect(result).rejects.toThrow('no surface');
+    });
+
+    it('lets a surface inject what it needs', async () => {
+        // arrange
+        const token = new InjectionToken<string>('FORMAT');
+        const injecting: ICollectionExportSurface = {
+            open: (session) => {
+                session.selectFormat(inject(token));
+                session.confirm();
+                return Promise.resolve();
+            },
         };
-        TestBed.configureTestingModule({
-            providers: [CollectionExportService, { provide: DrawerService, useValue: drawerService }],
-        });
+        TestBed.configureTestingModule({ providers: [provideCollectionExport(injecting), { provide: token, useValue: 'ods' }] });
+
+        // act
+        const result = await TestBed.inject(CollectionExportService).open(request);
+
+        // assert
+        expect(result?.format).toBe('ods');
+    });
+
+    it('explains a missing user interface', async () => {
+        // arrange
         const service = TestBed.inject(CollectionExportService);
 
-        const actual = await service.open({ columns: [{ key: 'id', header: 'ID' }] });
+        // act
+        const result = service.open(request);
 
-        expect(actual).toBeUndefined();
+        // assert
+        await expect(result).rejects.toThrow('provideCollectionExport');
     });
 });

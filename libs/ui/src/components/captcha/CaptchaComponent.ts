@@ -1,6 +1,19 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, inject, input, model, OnInit, output, signal } from '@angular/core';
+import {
+    booleanAttribute,
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    effect,
+    forwardRef,
+    inject,
+    input,
+    model,
+    OnInit,
+    output,
+    signal,
+} from '@angular/core';
 import type { ControlValueAccessor } from '@angular/forms';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { AnimateDirective, ButtonComponent, ErrorStateComponent, SuccessStateComponent, TextComponent } from '@pixel-brewery/mosaik-elements-angular';
@@ -65,7 +78,7 @@ import type { ICaptchaVerifiedEvent } from './ICaptchaVerifiedEvent';
             }
             @case ('verified') {
                 <div part="verified" class="text-(--mosaik-success-500)" [mosaikAnimate]="'fadeIn'" [mosaikAnimateOptions]="{ duration: 200 }">
-                    <mosaik-success-state [header]="intl.verifiedMessage" [iconSize]="'small'" />
+                    <mosaik-success-state [header]="intl.verifiedMessage" [iconSize]="'small'" [celebrate]="celebrate()" />
                 </div>
             }
             @case ('invalid') {
@@ -213,6 +226,14 @@ export class CaptchaComponent implements OnInit, ControlValueAccessor {
      * @readonly
      */
     public readonly readonly = input(false);
+
+    /**
+     * Whether the verified state celebrates with a burst, as the theme allows.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly celebrate = input(false, { transform: booleanAttribute });
 
     /**
      * Minimum number for challenge operands.

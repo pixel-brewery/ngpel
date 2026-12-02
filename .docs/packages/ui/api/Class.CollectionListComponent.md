@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: CollectionListComponent\<T\>
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:233](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L233)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:234](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L234)
 
 Renders a collection heading and menus above caller-templated rows in one scrolling region.
 
@@ -29,13 +29,25 @@ new CollectionListComponent<T>(): CollectionListComponent<T>;
 
 ## Properties
 
+### animateChanges
+
+```ts
+readonly animateChanges: InputSignal<boolean>;
+```
+
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:312](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L312)
+
+Whether rows glide to their new places when the list changes, as the theme allows.
+
+***
+
 ### compact
 
 ```ts
 readonly compact: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:303](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L303)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:304](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L304)
 
 Renders full-width Mosaik rows and holds the footer inside the list.
 
@@ -49,7 +61,7 @@ readonly contextMenu: InputSignal<
 | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:312](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L312)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:321](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L321)
 
 Adds an actions button and right-click handling to each managed row.
 
@@ -61,7 +73,7 @@ Adds an actions button and right-click handling to each managed row.
 readonly contextMenuLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:315](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L315)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:324](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L324)
 
 Label for each visible context-menu trigger.
 
@@ -73,7 +85,7 @@ Label for each visible context-menu trigger.
 protected readonly emptyTemplate: Signal<TemplateRef<unknown> | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:348](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L348)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:357](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L357)
 
 Caller-provided empty-state template.
 
@@ -85,7 +97,7 @@ Caller-provided empty-state template.
 readonly heading: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:265](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L265)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:266](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L266)
 
 Summary heading displayed above the collection.
 
@@ -97,7 +109,7 @@ Summary heading displayed above the collection.
 readonly headingIcon: InputSignal<string | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:273](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L273)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:274](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L274)
 
 Optional resolved Mosaik icon data displayed before the heading.
 
@@ -109,7 +121,7 @@ Optional resolved Mosaik icon data displayed before the heading.
 readonly headingIconVariant: InputSignal<Variant>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:281](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L281)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:282](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L282)
 
 Visual variant of the optional heading icon.
 
@@ -121,7 +133,7 @@ Visual variant of the optional heading icon.
 readonly isLoading: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:300](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L300)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:301](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L301)
 
 Replaces rows with loading placeholders and marks the list as busy.
 
@@ -133,7 +145,7 @@ Replaces rows with loading placeholders and marks the list as busy.
 readonly itemActivated: OutputEmitterRef<T>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:318](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L318)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:327](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L327)
 
 Emits the item activated in managed-row mode.
 
@@ -145,7 +157,7 @@ Emits the item activated in managed-row mode.
 readonly itemKey: InputSignal<(item) => string | number>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:257](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L257)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:258](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L258)
 
 Resolves the stable key used to track each item.
 
@@ -157,7 +169,7 @@ Resolves the stable key used to track each item.
 readonly items: InputSignal<readonly T[]>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:249](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L249)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:250](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L250)
 
 Ordered collection items.
 
@@ -171,7 +183,7 @@ protected readonly itemTemplate: Signal<
 | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:337](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L337)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:346](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L346)
 
 Caller-provided row template.
 
@@ -183,7 +195,7 @@ Caller-provided row template.
 readonly itemTestIdPrefix: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:306](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L306)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:315](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L315)
 
 Prefix for test identifiers on managed rows and their actions.
 
@@ -195,7 +207,7 @@ Prefix for test identifiers on managed rows and their actions.
 readonly listLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:297](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L297)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:298](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L298)
 
 Accessible name of the scrolling result list.
 
@@ -207,7 +219,7 @@ Accessible name of the scrolling result list.
 protected readonly managedRows: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:321](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L321)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:330](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L330)
 
 Supplying a context menu opts into the managed Mosaik row contract.
 
@@ -219,7 +231,7 @@ Supplying a context menu opts into the managed Mosaik row contract.
 readonly menuOptionActivated: OutputEmitterRef<ICollectionListMenuSelection>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:329](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L329)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:338](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L338)
 
 Emits the menu and option identifiers activated by the user.
 
@@ -231,7 +243,7 @@ Emits the menu and option identifiers activated by the user.
 readonly menus: InputSignal<readonly ICollectionListMenu[]>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:289](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L289)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:290](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L290)
 
 Menus displayed beside the collection heading.
 
@@ -243,7 +255,7 @@ Menus displayed beside the collection heading.
 protected readonly placeholders: Signal<number[]>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:235](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L235)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:236](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L236)
 
 ***
 
@@ -253,7 +265,7 @@ Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:2
 readonly useManagedRows: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:309](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L309)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:318](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L318)
 
 Gives each item a Mosaik row. Project its contents rather than a list item when enabled.
 
@@ -269,7 +281,7 @@ protected onMenuOptionActivated(
 ): void;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:362](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L362)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:371](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L371)
 
 Emits one menu selection and closes its dropdown.
 

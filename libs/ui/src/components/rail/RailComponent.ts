@@ -136,6 +136,10 @@ import { RAIL_HOST } from './RailHostToken';
         </ng-template>
     `,
     styles: `
+        :host {
+            --ngp-rail-sheet-duration: var(--mosaik-duration-medium);
+            --ngp-rail-sheet-easing: var(--mosaik-motion-effect, ease-out);
+        }
         .rail-floating-actions {
             position: absolute;
             inset-inline-end: calc(var(--mosaik-layout-space) * 3);
@@ -150,13 +154,13 @@ import { RAIL_HOST } from './RailHostToken';
             -webkit-backdrop-filter: blur(var(--backdrop-blur));
         }
         .rail-in-drawer-sheet.rail-sheet-enter {
-            animation: ngp-rail-sheet-fade var(--mosaik-duration-short) ease-out both;
+            animation: ngp-rail-sheet-fade var(--ngp-rail-sheet-duration) var(--ngp-rail-sheet-easing) both;
         }
         .rail-in-drawer-sheet.rail-sheet-exit {
             animation: ngp-rail-sheet-fade var(--mosaik-duration-short) ease-in both reverse;
         }
         .rail-in-drawer-sheet.rail-sheet-enter::part(root) {
-            animation: ngp-rail-sheet-slide var(--mosaik-duration-short) ease-out both;
+            animation: ngp-rail-sheet-slide var(--ngp-rail-sheet-duration) var(--ngp-rail-sheet-easing) both;
         }
         .rail-in-drawer-sheet.rail-sheet-exit::part(root) {
             animation: ngp-rail-sheet-slide var(--mosaik-duration-short) ease-in both reverse;

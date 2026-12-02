@@ -84,11 +84,13 @@ export class OrderListView extends View<OrderListViewPresenter> {}`,
         features: [
             '**AI surfaces** — the AI beam that marks AI-produced content (one shared frame-rate-capped loop for the whole page), the AI rail with its choice, configuration and result sections, the AI presentation directive and the typewriter.',
             '**Voice and audio** — a live waveform, an activity orb, a signal-quality indicator, the session controls, the immersive session shell with separate preparation and session content and optional idle controls, and the voice-recorder bridge onto the recorder of `ngpel-core`.',
-            '**Collections** — table, flow, gallery and calendar views, persisted table column widths and visibility, managed list rows with loading and contextual actions, numeric and named filters, and CSV/Excel export.',
+            '**Collections** — table, flow, gallery and calendar views, persisted table column widths and visibility, managed list rows with loading and contextual actions, numeric and named filters, and a headless export: ngpel owns the columns, formats, selection and outcome, the application owns the user interface.',
             '**Forms and decisions** — configurable entity and color pickers, asynchronous input suggestions and dynamic radio and multiple-choice fields.',
             '**Media and files** — an Angular file preview pipe, image crop, markup and preview, and an image editor.',
-            '**Shell and navigation** — a composable navigation bar with an accessible collapse control, a separate collapsible navigation panel with a narrow-screen overlay, responsive toolbar actions, registered page paths, rails, content navigation and the floating host. Connect `NavigationCollapseToggleComponent` to `createSideNavigationController` from `ngpel-router/shell` for a persisted desktop preference.',
-            '**Context drawers** — compose `provideContextOverlayRouting` with `provideContextDrawerTarget` and the application’s Mosaik drawer provider. The feature supplies its allowed modes, lazy content and how to turn the ID and context into drawer data. `resolveDetailData` can restore that data from a direct link.',
+            '**Shell and navigation** — a composable navigation bar with an accessible collapse control, a separate collapsible navigation panel with a narrow-screen overlay, responsive toolbar actions, registered page paths, rails, content navigation and the floating host. Connect `NavigationCollapseToggleComponent` to a panel of `createShell` from the Mosaik Angular CDK for a persisted desktop preference.',
+            '**Motion** — components take their durations and curves from the Mosaik theme (`--mosaik-duration-*`, `--mosaik-motion-*`), so they move like the Mosaik elements around them. Applications adjust single components through their `--ngp-*-duration` and `--ngp-*-easing` properties and through inputs such as `badgeEffect`, `animateChanges`, `celebrate`, `enter` and `exit`.',
+            '**Routing and shell from Mosaik** — route paths, URL signals, the navigation registry, context overlays and the application shell come from `@pixel-brewery/mosaik-elements-angular` (`/cdk/routing`, `/cdk/context-overlay`, `/cdk/shell`). `ngpNav` and `ngp-navigation-menu-item` take the `INavItem` of `/cdk/routing`.',
+            '**Collection export** — call `CollectionExportService.open(request)` with the columns of a collection view; it resolves with the chosen columns and format, or with `undefined`. The application decides once where exports open: `provideCollectionExport(surface)`. An `ICollectionExportSurface` has one method, `open(session)`: it binds its controls to the `ICollectionExportSession` and resolves when it has closed; a drawer, a dialog or a page work alike. A view that already has room for the controls can create a session with `createCollectionExportSession` instead.',
             '**Server-backed tables** — `CollectionTableRows` connects a feature-owned paged query to the Mosaik row provider. It coordinates the responsive view, refresh and stale requests. The source returns counts for every group path and receives the complete path when loading a leaf page. When the source supports grouping by one field, bind `mosaikDataTableSingleGroup` with `mosaikDataTablePreferences` from the Mosaik Angular CDK.',
             '**Context menus** — `ngp-context-menu` renders a caller-owned Mosaik menu for one item. Use `ngpContextMenuTriggerFor` on an item with `ngpContextMenuValue`, or directly on a Mosaik data table to resolve the row under the pointer. Right-click, the context-menu key and Shift+F10 open the menu. Set `ngpContextMenuOpenOnClick` on a visible action button for touch and pointer use.',
             '**Activity** — a paged timeline with projected entries and optional read markers, long-text comparisons, and themed chart options with escaped tooltips.',
@@ -111,11 +113,21 @@ import { BytesPipe, InitialsPipe, PseudoLinkDirective } from '@pixel-brewery/ngp
     \`,
 })
 export class FileRowComponent {}`,
-        productSide: `Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.208 or later and import the providers from their Angular component entry points, for example \`provideCalendarIntl\` from \`@pixel-brewery/mosaik-elements-angular/components/calendar\`. Import Signal Forms validators and status classes from \`@pixel-brewery/mosaik-elements-angular\`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
+        productSide: `Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.231 or later and import the providers from their Angular component entry points, for example \`provideCalendarIntl\` from \`@pixel-brewery/mosaik-elements-angular/components/calendar\`. Import Signal Forms validators and status classes from \`@pixel-brewery/mosaik-elements-angular\`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
 
 ## Standard-only filtering
 
 Bind \`FilterBarComponent\` with \`[advancedModeEnabled]="false"\` when a consumer supports only standard key/value filters. The default is \`true\`, preserving the Standard/Advanced mode selector. Standard-only bars keep the shared card, header, fields and footer, hide the mode selector and reject attempts to activate Advanced mode. Advanced values supplied through \`value\` or the active-filter preference reset the bar to empty Standard fields without emitting \`filterChange\`; they are not converted into a partial standard query. A later standard field edit or explicit reset emits normal standard values. Restricting a currently advanced bar also changes its displayed mode silently. Applications remain responsible for validating the filter shapes accepted by their query and saved-filter adapters.
+
+## Migrating from ngpel-router
+
+\`@pixel-brewery/ngpel-router\` and \`@pixel-brewery/ngpel-ui/context-overlay\` have moved to Mosaik Angular 0.1.231.
+
+- Import route paths, URL signals, titles, the navigator, the navigation registry and the context overlay service from \`@pixel-brewery/mosaik-elements-angular/cdk/routing\`.
+- Navigation features are \`INavigationFeature\`; they no longer use \`IFeature\` of ngpel-core.
+- Replace \`provideContextDrawerTarget\` with \`provideContextOverlayTarget\` and the surface \`inDrawer()\` from \`/cdk/context-overlay\`. \`inDialog()\` and \`inSheet()\` open the same target elsewhere.
+- Replace \`createSideNavigationController\` with \`createShell\` from \`/cdk/shell\`. Pass the previous storage keys as \`storageKeys\` so people keep their preferences.
+- \`presentationRoutes\` has no replacement: the route table belongs to the application.
 
 ## Migrating to Mosaik controls
 
@@ -124,32 +136,5 @@ Bind \`FilterBarComponent\` with \`[advancedModeEnabled]="false"\` when a consum
 - Compose \`mosaik-files\` with keyed \`mosaik-file\` children and put each \`mosaik-file-source\` in the \`sources\` slot. File actions expose the file key as \`$event.key\`; selected and rejected source events expose \`$event.files\`.
 - Bind Dynamic Form with \`[definition]\`, \`[value]\` and \`(valueChanged)\`. Read \`valid\` and \`canSubmit\` as booleans on the native element. Provide initial answers in the model if the caller needs them before the first edit. Use the field template API when a field needs a custom editor.
 - Condition Group reports \`(removeGroupRequested)\` for removal. \`FilePreviewPipe\` remains available from ngPEL for converting browser files into thumbnail previews with automatic object URL cleanup. \`resolveDynamicFormLayoutClasses\` remains available for caller-owned Tailwind layouts.`,
-    },
-    router: {
-        tagline:
-            'Route path construction and URL-backed signals, the navigation item registry with its handle scheme, and the responsive application shell controller.',
-        features: [
-            '**Route paths** — `RoutePath` builds and parses paths without pulling the router, so unauthenticated route files stay light.',
-            '**URL state** — `routeParamSignal` and `queryParamSignal` back a signal with the URL, using the codecs from `ngpel-core/storage`.',
-            '**Context overlays** — `provideContextOverlayRouting` coordinates lazy targets and browser history on application-selected paths. The URL uses `overlay`, `overlayId` and `overlayContext`, with numeric suffixes for further layers. Inject `ContextOverlayUrl` to build a shareable link with `add` or a return link with `remove`. `ContextOverlayService.closed` emits the address after an interactive close, and `closedOutcome` includes the result.',
-            '**Titles and journal** — a route-data title strategy with an injected text resolver, plus a navigator that records where the user came from.',
-            '**Navigation registry** — items, guards and a handle scheme (`route:`, `ext:`, `cmd:`) with a dispatcher whose window access is a port.',
-            '**Resource links** — features register canonical URLs for named resources with `provideResourceNavigationTarget`. Use `ResourceNavigationRegistry` from `/navigation` to resolve a target key or a source alias and build links to pages or drawers.',
-            '**Shell** — a side-navigation controller driven by media queries and persisted through the storage port, and a presentation routes factory.',
-        ],
-        quickStart: `import { provideRouter } from '@angular/router';
-import { RoutePath } from '@pixel-brewery/ngpel-router';
-import { provideNavigation, withNavigationItems } from '@pixel-brewery/ngpel-router/navigation';
-import { presentationRoutes } from '@pixel-brewery/ngpel-router/shell';
-
-export const ORDERS = RoutePath.create('orders');
-
-export const appConfig = {
-    providers: [
-        provideRouter(presentationRoutes([orderRoutes], { main: 'orders' })),
-        provideNavigation(withNavigationItems([{ id: 'orders', label: 'Orders', handle: \`route:\${ORDERS.path}\`, order: 10 }])),
-    ],
-};`,
-        productSide: 'Route tables, labels, icons, ordering values and the branded system pages stay in the application.',
     },
 };

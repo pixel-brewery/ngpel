@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: CaptchaComponent
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:108](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L108)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:121](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L121)
 
 Captcha component rendering a generated question with three answer options.
 
@@ -22,7 +22,7 @@ Captcha component rendering a generated question with three answer options.
 new CaptchaComponent(): CaptchaComponent;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:129](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L129)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:142](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L142)
 
 Constructs a new instance of the `CaptchaComponent` class.
 
@@ -32,13 +32,25 @@ Constructs a new instance of the `CaptchaComponent` class.
 
 ## Properties
 
+### celebrate
+
+```ts
+readonly celebrate: InputSignalWithTransform<boolean, unknown>;
+```
+
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:236](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L236)
+
+Whether the verified state celebrates with a burst, as the theme allows.
+
+***
+
 ### challengeChange
 
 ```ts
 readonly challengeChange: OutputEmitterRef<ICaptchaChallenge>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:167](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L167)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:180](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L180)
 
 Emitted when a new challenge is generated.
 
@@ -50,7 +62,7 @@ Emitted when a new challenge is generated.
 readonly disabled: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:207](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L207)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:220](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L220)
 
 Disables answer selection.
 
@@ -62,7 +74,7 @@ Disables answer selection.
 readonly id: InputSignal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:191](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L191)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:204](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L204)
 
 Unique identifier for the component.
 
@@ -74,7 +86,7 @@ Unique identifier for the component.
 readonly invalidEvent: OutputEmitterRef<ICaptchaInvalidEvent>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:156](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L156)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:169](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L169)
 
 Emitted when verification fails.
 
@@ -86,7 +98,7 @@ Emitted when verification fails.
 readonly label: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:199](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L199)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:212](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L212)
 
 Optional label text displayed above the captcha.
 
@@ -98,7 +110,7 @@ Optional label text displayed above the captcha.
 readonly maxValue: InputSignal<number>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:231](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L231)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:252](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L252)
 
 Maximum number for challenge operands.
 
@@ -110,7 +122,7 @@ Maximum number for challenge operands.
 readonly minValue: InputSignal<number>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:223](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L223)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:244](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L244)
 
 Minimum number for challenge operands.
 
@@ -122,7 +134,7 @@ Minimum number for challenge operands.
 readonly operators: InputSignal<readonly CaptchaOperator[]>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:239](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L239)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:260](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L260)
 
 Operators to use for challenges.
 
@@ -134,7 +146,7 @@ Operators to use for challenges.
 readonly readonly: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:215](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L215)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:228](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L228)
 
 Marks control as readonly.
 
@@ -146,7 +158,7 @@ Marks control as readonly.
 protected readonly resolvedId: Signal<string>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:247](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L247)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:268](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L268)
 
 Resolved unique identifier.
 
@@ -158,7 +170,7 @@ Resolved unique identifier.
 readonly retryEvent: OutputEmitterRef<void>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:159](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L159)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:172](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L172)
 
 Emitted after the user requests a fresh security question.
 
@@ -170,7 +182,7 @@ Emitted after the user requests a fresh security question.
 readonly value: ModelSignal<number | null>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:183](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L183)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:196](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L196)
 
 Selected answer value for Signal Forms integration.
 
@@ -182,7 +194,7 @@ Selected answer value for Signal Forms integration.
 readonly verifiedChange: OutputEmitterRef<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:175](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L175)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:188](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L188)
 
 Emitted when verified state changes.
 
@@ -194,7 +206,7 @@ Emitted when verified state changes.
 readonly verifiedEvent: OutputEmitterRef<ICaptchaVerifiedEvent>;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:148](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L148)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:161](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L161)
 
 Emitted when verification succeeds.
 
@@ -208,7 +220,7 @@ Emitted when verification succeeds.
 get challenge(): ICaptchaChallenge | null;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:258](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L258)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:279](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L279)
 
 Current captcha challenge.
 
@@ -226,7 +238,7 @@ Current captcha challenge.
 get intl(): CaptchaComponentIntl;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:298](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L298)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:319](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L319)
 
 Internationalization labels used by the captcha.
 
@@ -244,7 +256,7 @@ Internationalization labels used by the captcha.
 get isInvalidAnswer(): boolean;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:288](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L288)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:309](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L309)
 
 Indicates whether the last answer was invalid.
 
@@ -262,7 +274,7 @@ Indicates whether the last answer was invalid.
 get state(): CaptchaState;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:268](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L268)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:289](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L289)
 
 Current component state.
 
@@ -280,7 +292,7 @@ Current component state.
 get verified(): boolean;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:278](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L278)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:299](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L299)
 
 Indicates whether the captcha has been verified.
 
@@ -296,7 +308,7 @@ Indicates whether the captcha has been verified.
 registerOnChange(fn): void;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:467](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L467)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:488](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L488)
 
 Registers a callback for value changes.
 
@@ -322,7 +334,7 @@ Registers a callback for value changes.
 registerOnTouched(fn): void;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:477](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L477)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:498](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L498)
 
 Registers a callback for touch events.
 
@@ -348,7 +360,7 @@ Registers a callback for touch events.
 retry(): void;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:350](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L350)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:371](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L371)
 
 Generates a new challenge and resets the state.
 
@@ -364,7 +376,7 @@ Generates a new challenge and resets the state.
 validate(answer): void;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:312](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L312)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:333](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L333)
 
 Validates selected answer and emits result.
 
@@ -386,7 +398,7 @@ Validates selected answer and emits result.
 writeValue(value): void;
 ```
 
-Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:452](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L452)
+Defined in: [libs/ui/src/components/captcha/CaptchaComponent.ts:473](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/captcha/CaptchaComponent.ts#L473)
 
 Writes a new value from the form model.
 

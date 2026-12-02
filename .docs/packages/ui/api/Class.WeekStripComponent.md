@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: WeekStripComponent
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:135](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L135)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:194](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L194)
 
 Displays one controlled calendar-week row inside a week panel.
 
@@ -29,7 +29,7 @@ new WeekStripComponent(): WeekStripComponent;
 readonly compactDays: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:161](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L161)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:220](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L220)
 
 Uses a compact day cell with fixed rows for month, date and event marker.
 
@@ -41,7 +41,7 @@ Uses a compact day cell with fixed rows for month, date and event marker.
 protected readonly dateKey: (value) => string | undefined = toCalendarDate;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:163](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L163)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:222](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L222)
 
 Formats the local calendar day shown by a date control as `YYYY-MM-DD`.
 
@@ -65,7 +65,7 @@ The calendar day or `undefined` for an invalid date.
 readonly dateSelected: OutputEmitterRef<Date>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:219](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L219)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:278](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L278)
 
 Emits the selected calendar date.
 
@@ -77,7 +77,7 @@ Emits the selected calendar date.
 readonly disabled: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:211](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L211)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:270](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L270)
 
 Whether day selection is disabled.
 
@@ -89,7 +89,7 @@ Whether day selection is disabled.
 readonly displayDate: InputSignal<Date>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:171](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L171)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:230](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L230)
 
 Date contained by the represented week.
 
@@ -101,7 +101,7 @@ Date contained by the represented week.
 readonly events: InputSignal<readonly Date[]>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:195](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L195)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:254](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L254)
 
 Calendar dates carrying an event marker.
 
@@ -113,7 +113,7 @@ Calendar dates carrying an event marker.
 readonly firstDayOfWeek: InputSignal<DayOfWeek>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:187](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L187)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:246](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L246)
 
 First day of the represented week.
 
@@ -125,7 +125,7 @@ First day of the represented week.
 readonly locale: InputSignal<string | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:158](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L158)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:217](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L217)
 
 Overrides the locale used for day and month names.
 
@@ -137,9 +137,21 @@ Overrides the locale used for day and month names.
 readonly selectedDate: InputSignal<Date | null>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:179](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L179)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:238](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L238)
 
 Currently selected calendar date.
+
+***
+
+### selectedKey
+
+```ts
+protected readonly selectedKey: Signal<string | null | undefined>;
+```
+
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:287](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L287)
+
+Identity of the selected day while this week shows it.
 
 ***
 
@@ -149,7 +161,7 @@ Currently selected calendar date.
 readonly showWeekNumber: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:203](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L203)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:262](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L262)
 
 Indicates whether the week-number column is visible.
 
@@ -161,9 +173,7 @@ Indicates whether the week-number column is visible.
 protected readonly weekDates: Signal<readonly Date[]>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:227](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L227)
-
-Dates contained by the represented week.
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:292](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L292)
 
 ***
 
@@ -173,7 +183,7 @@ Dates contained by the represented week.
 protected readonly weekNumber: Signal<number>;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:235](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L235)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:300](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L300)
 
 ISO week number for the represented week.
 
@@ -185,7 +195,7 @@ ISO week number for the represented week.
 protected formatDateLabel(date): string;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:248](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L248)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:313](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L313)
 
 Formats a complete accessible date label.
 
@@ -209,7 +219,7 @@ Localized accessible label.
 protected formatMonthLabel(date): string;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:259](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L259)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:324](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L324)
 
 Formats the month label shown at a month boundary.
 
@@ -233,7 +243,7 @@ Localized short month or an empty label.
 protected isEventDate(date): boolean;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:274](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L274)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:339](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L339)
 
 Indicates whether the provided date carries an event marker.
 
@@ -257,7 +267,7 @@ Whether the exact calendar day is marked.
 protected isSelectedDate(date): boolean;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:285](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L285)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:350](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L350)
 
 Indicates whether the provided date is selected.
 
@@ -281,7 +291,7 @@ Whether the date is selected.
 protected isToday(date): boolean;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:296](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L296)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:361](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L361)
 
 Indicates whether the provided date is today.
 
@@ -305,7 +315,7 @@ Whether the date is today.
 protected onDateSelected(date): void;
 ```
 
-Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:306](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L306)
+Defined in: [libs/ui/src/components/week-strip/WeekStripComponent.ts:371](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/week-strip/WeekStripComponent.ts#L371)
 
 Emits a defensive copy of the selected date.
 

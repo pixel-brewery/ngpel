@@ -14,7 +14,7 @@ import { MenuComponent } from '@pixel-brewery/mosaik-elements-angular';
     selector: 'ngp-navigation-menu',
     imports: [MenuComponent],
     template: `
-        <mosaik-menu part="menu" class="w-full p-2">
+        <mosaik-menu part="menu" class="w-full p-2" [attr.is-compact]="compact() ? '' : null">
             <ng-content />
         </mosaik-menu>
     `,

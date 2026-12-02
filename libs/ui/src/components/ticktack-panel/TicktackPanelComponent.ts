@@ -102,8 +102,8 @@ export interface ITicktackPanelChange {
     styles: `
         :host {
             --ngp-ticktack-panel-gap: 0.5rem;
-            --ngp-ticktack-panel-transition-duration: 250ms;
-            --ngp-ticktack-panel-transition-easing: ease;
+            --ngp-ticktack-panel-transition-duration: var(--mosaik-duration-medium, 250ms);
+            --ngp-ticktack-panel-transition-easing: var(--mosaik-motion-effect, ease);
 
             display: block;
             inline-size: 100%;
