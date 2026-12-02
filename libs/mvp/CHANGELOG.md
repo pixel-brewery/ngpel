@@ -1,3 +1,9 @@
+## 0.0.42 (2026-12-02)
+
+### 🚀 Features
+
+- **ui:** move routing to Mosaik 0.1.231 and make motion and export adjustable ([#51](https://github.com/pixel-brewery/ngpel/pull/51))
+
 ## 0.0.41 (2026-11-30)
 
 This was a version bump only for mvp to align it with other projects, there were no code changes.
