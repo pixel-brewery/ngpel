@@ -2,6 +2,7 @@
 
 import { ChangeDetectionStrategy, Component, inject, input, type Signal } from '@angular/core';
 import { TextComponent, TypographyDirective } from '@pixel-brewery/mosaik-elements-angular';
+import { GlidingIndicatorDirective } from '../../directives/gliding-indicator/GlidingIndicatorDirective';
 import { ContentTableOfContentsComponentIntl, provideContentTableOfContentsComponentIntl } from './ContentTableOfContentsComponentIntl';
 import { ContentFragmentLinkDirective } from './ContentFragmentLinkDirective';
 import { ContentNavigationContext } from './ContentNavigationContext';
@@ -16,13 +17,15 @@ import type { IContentNavigationItem } from './IContentNavigationItem';
  */
 @Component({
     selector: 'ngp-content-table-of-contents',
-    imports: [ContentFragmentLinkDirective, TextComponent, TypographyDirective],
+    imports: [ContentFragmentLinkDirective, GlidingIndicatorDirective, TextComponent, TypographyDirective],
     template: `
         @if (items().length > 0) {
             <nav part="navigation" [attr.aria-label]="label()" class="min-w-0">
                 <mosaik-text part="title" class="mb-3" [mosaikTypography]="'overline'" [text]="label()" [wrap]="true" [readonly]="true" />
                 <ol
                     part="items"
+                    [ngpGlidingIndicator]="activeItemId()"
+                    [ngpGlidingIndicatorTarget]="'[data-active]'"
                     class="m-0 flex min-w-0 gap-2 p-0"
                     [class.flex-col]="orientation() === 'vertical'"
                     [class.flex-row]="orientation() === 'horizontal'"
@@ -65,7 +68,47 @@ import type { IContentNavigationItem } from './IContentNavigationItem';
         }
 
         [part='items'] {
+            --ngp-content-navigation-transition-duration: var(--mosaik-duration-medium);
+            --ngp-content-navigation-transition-easing: var(--mosaik-motion-spring-snap, ease);
+
+            position: relative;
+            isolation: isolate;
             list-style: none;
+        }
+
+        // One marker glides to the active link; the link paints its own only until the marker is placed.
+        [part='items']::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            box-sizing: border-box;
+            width: var(--ngp-indicator-width, 0);
+            height: var(--ngp-indicator-height, 0);
+            translate: var(--ngp-indicator-x, 0) var(--ngp-indicator-y, 0);
+            border-inline-start: calc(var(--mosaik-layout-thickness) * 2) solid var(--mosaik-color-highlight-500);
+            border-radius: var(--mosaik-layout-radius);
+            background-color: var(--mosaik-color-highlight-100);
+            opacity: 0;
+            pointer-events: none;
+            transition-duration: var(--ngp-content-navigation-transition-duration);
+            transition-property: translate, width, height;
+            transition-timing-function: var(--ngp-content-navigation-transition-easing);
+        }
+
+        [part='items'][data-ngp-indicator]::before {
+            opacity: 1;
+        }
+
+        [part='items'][data-ngp-indicator-instant]::before {
+            transition-property: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [part='items']::before {
+                transition-property: none;
+            }
         }
 
         [part='link'] {
@@ -88,7 +131,7 @@ import type { IContentNavigationItem } from './IContentNavigationItem';
             outline-offset: var(--mosaik-layout-thickness);
         }
 
-        [part='link'][data-active='true'] {
+        [part='items']:not([data-ngp-indicator]) [part='link'][data-active='true'] {
             background-color: var(--mosaik-color-highlight-100);
             border-inline-start-color: var(--mosaik-color-highlight-500);
         }

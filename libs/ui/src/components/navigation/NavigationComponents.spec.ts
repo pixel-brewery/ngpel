@@ -36,6 +36,29 @@ describe('navigation components', () => {
         expect(template).toContain('<span slot="label" class="sr-only">{{ label() }}</span>');
     });
 
+    it('offers the Mosaik motion of a navigation item as inputs', async () => {
+        // arrange
+        const template = inlineTemplateOf('NavigationMenuItemComponent.ts');
+
+        // act
+        const badge = template.match(/<mosaik-badge[\s\S]*?\/>/)?.[0] ?? '';
+
+        // assert
+        expect(badge).toContain('[changeEffect]="badgeEffect()"');
+        expect(template).toContain('[progress]="progress()"');
+    });
+
+    it('tells the Mosaik menu that it is a rail of icons', async () => {
+        // arrange
+        const template = inlineTemplateOf('NavigationMenuComponent.ts');
+
+        // act
+        const menu = template.match(/<mosaik-menu[^>]*>/)?.[0] ?? '';
+
+        // assert
+        expect(menu).toContain('[attr.is-compact]="compact() ? \'\' : null"');
+    });
+
     it('wraps Mosaik menu and group controls instead of replacing their semantics', async () => {
         // arrange
         const [menuTemplate, groupTemplate] = [inlineTemplateOf('NavigationMenuComponent.ts'), inlineTemplateOf('NavigationMenuGroupComponent.ts')];

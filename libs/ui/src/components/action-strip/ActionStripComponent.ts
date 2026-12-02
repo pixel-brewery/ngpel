@@ -4,16 +4,18 @@ import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
-    ElementRef,
     contentChild,
+    ElementRef,
     inject,
-    signal,
-    viewChild,
+    input,
     type OnDestroy,
+    signal,
     type Signal,
+    viewChild,
     type WritableSignal,
 } from '@angular/core';
 import { MenuComponent, PopupComponent } from '@pixel-brewery/mosaik-elements-angular';
+import type { PopupElement } from '@pixel-brewery/mosaik-elements-foundation';
 import { ActionStripContentDirective } from './ActionStripContentDirective';
 import type { IActionStripShowRequest } from './IActionStripShowRequest';
 
@@ -50,6 +52,8 @@ const ACTION_STRIP_HIDE_DELAY = 100;
             [hasBackdrop]="false"
             [pressEscapeToClose]="true"
             [clickOutsideToClose]="false"
+            [enter]="enter()"
+            [exit]="exit()"
             (closed)="onClosed()"
         >
             <div
@@ -103,6 +107,22 @@ export class ActionStripComponent<T = unknown> implements OnDestroy {
     // #endregion
 
     // #region Properties
+
+    /**
+     * Motion of the opening surface. Without a value the theme decides.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly enter = input<PopupElement['enter']>(null);
+
+    /**
+     * Motion of the closing surface. Without a value the theme decides.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly exit = input<PopupElement['exit']>(null);
 
     /** Active item exposed to the declarative content template. */
     protected readonly activeRequest = this._activeRequest.asReadonly();

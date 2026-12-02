@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: NavigationCollapseToggleComponent
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:96](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L96)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:100](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L100)
 
 Switches the application navigation between its labelled and icon-only forms.
 The shell owns the persisted state and positions the control through its inline and block offsets.
@@ -18,7 +18,7 @@ The shell owns the persisted state and positions the control through its inline 
 new NavigationCollapseToggleComponent(): NavigationCollapseToggleComponent;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:109](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L109)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:113](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L113)
 
 Connects the navigation hover group and optional platform shortcut to the toggle lifetime.
 
@@ -34,7 +34,7 @@ Connects the navigation hover group and optional platform shortcut to the toggle
 protected readonly ariaShortcut: Signal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:162](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L162)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:166](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L166)
 
 ***
 
@@ -44,7 +44,7 @@ Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent
 readonly collapsed: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:143](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L143)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:147](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L147)
 
 Whether the shell currently renders icon-only navigation.
 
@@ -56,7 +56,7 @@ Whether the shell currently renders icon-only navigation.
 readonly collapsedChange: OutputEmitterRef<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:157](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L157)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:161](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L161)
 
 Requested state. The shell applies and persists it.
 
@@ -68,7 +68,7 @@ Requested state. The shell applies and persists it.
 readonly controlKeyLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:149](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L149)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:153](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L153)
 
 Localized name of Ctrl displayed in the shortcut tooltip.
 
@@ -80,7 +80,7 @@ Localized name of Ctrl displayed in the shortcut tooltip.
 readonly disabled: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:151](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L151)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:155](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L155)
 
 Whether pointer and keyboard activation are unavailable.
 
@@ -92,7 +92,7 @@ Whether pointer and keyboard activation are unavailable.
 readonly edgeButton: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:153](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L153)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:157](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L157)
 
 Uses a larger pointer target around the floating button when it straddles a panel edge.
 
@@ -104,7 +104,7 @@ Uses a larger pointer target around the floating button when it straddles a pane
 readonly label: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:145](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L145)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:149](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L149)
 
 Accessible name of the current action, supplied by the shell.
 
@@ -116,7 +116,7 @@ Accessible name of the current action, supplied by the shell.
 readonly navigation: InputSignal<IHasElementRef | null>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:141](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L141)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:145](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L145)
 
 Navigation host providing the hover region and accessible controls ID.
 
@@ -128,7 +128,7 @@ Navigation host providing the hover region and accessible controls ID.
 protected readonly navigationId: Signal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:161](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L161)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:165](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L165)
 
 ***
 
@@ -138,7 +138,7 @@ Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent
 readonly revealed: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:159](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L159)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:163](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L163)
 
 Whether navigation hover or keyboard focus reveals the toggle.
 
@@ -150,7 +150,7 @@ Whether navigation hover or keyboard focus reveals the toggle.
 readonly shortcutKey: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:147](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L147)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:151](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L151)
 
 Optional key to combine with Ctrl or Command.
 
@@ -162,7 +162,7 @@ Optional key to combine with Ctrl or Command.
 readonly testId: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:155](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L155)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:159](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L159)
 
 Optional automation identifier for the action.
 
@@ -174,7 +174,7 @@ Optional automation identifier for the action.
 protected readonly tooltip: Signal<string>;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:166](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L166)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:170](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L170)
 
 ## Methods
 
@@ -184,7 +184,7 @@ Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent
 protected activate(): void;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:178](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L178)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:182](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L182)
 
 #### Returns
 
@@ -198,7 +198,7 @@ Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent
 protected focusEntered(event): void;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:184](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L184)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:188](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L188)
 
 #### Parameters
 
@@ -218,7 +218,7 @@ Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent
 protected focusLeft(): void;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:193](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L193)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:197](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L197)
 
 #### Returns
 
@@ -232,7 +232,7 @@ Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent
 protected keyboardFocused(): void;
 ```
 
-Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:197](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L197)
+Defined in: [libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts:201](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/navigation/NavigationCollapseToggleComponent.ts#L201)
 
 #### Returns
 

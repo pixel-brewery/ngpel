@@ -93,8 +93,8 @@ export interface IDetailPanelChange {
             --ngp-detail-panel-z-index: 20;
             --ngp-detail-panel-backdrop-z-index: 1;
             --ngp-detail-panel-panel-z-index: 2;
-            --ngp-detail-panel-transition-duration: 250ms;
-            --ngp-detail-panel-transition-easing: ease;
+            --ngp-detail-panel-transition-duration: var(--mosaik-duration-medium, 250ms);
+            --ngp-detail-panel-transition-easing: var(--mosaik-motion-effect, ease);
             --ngp-detail-panel-background: var(--mosaik-scheme-surface, #ffffff);
             --ngp-detail-panel-foreground: var(--mosaik-scheme-foreground, #1d1d1f);
             --ngp-detail-panel-border-color: var(--drawer-border-color, var(--mosaik-scheme-highlight, rgba(0, 0, 0, 0.12)));

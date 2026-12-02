@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: ContentTableOfContentsComponent
 
-Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:103](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L103)
+Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:146](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L146)
 
 Renders an accessible fragment-link navigation for registered page content.
 
@@ -29,7 +29,7 @@ new ContentTableOfContentsComponent(): ContentTableOfContentsComponent;
 readonly label: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:115](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L115)
+Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:158](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L158)
 
 Accessible label and visible heading for the navigation.
 
@@ -41,7 +41,7 @@ Accessible label and visible heading for the navigation.
 readonly orientation: InputSignal<"horizontal" | "vertical">;
 ```
 
-Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:123](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L123)
+Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:166](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L166)
 
 Layout direction used by the surrounding shell.
 
@@ -55,7 +55,7 @@ Layout direction used by the surrounding shell.
 get protected activeItemId(): Signal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:151](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L151)
+Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:194](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L194)
 
 Destination currently represented by the viewport.
 
@@ -73,7 +73,7 @@ Destination currently represented by the viewport.
 get protected items(): Signal<readonly IContentNavigationItem[]>;
 ```
 
-Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:141](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L141)
+Defined in: [libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts:184](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/content-navigation/ContentTableOfContentsComponent.ts#L184)
 
 Registered destinations visible to the template.
 

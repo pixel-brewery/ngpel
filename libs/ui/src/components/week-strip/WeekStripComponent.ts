@@ -4,6 +4,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, LOCALE_ID,
 import { toCalendarDate } from '@pixel-brewery/ngpel-core';
 import { ClickableComponent, TextComponent, TypographyDirective } from '@pixel-brewery/mosaik-elements-angular';
 import type { DayOfWeek } from '@pixel-brewery/mosaik-elements-foundation';
+import { GlidingIndicatorDirective } from '../../directives/gliding-indicator/GlidingIndicatorDirective';
 
 // #endregion
 
@@ -16,7 +17,14 @@ import type { DayOfWeek } from '@pixel-brewery/mosaik-elements-foundation';
     selector: 'ngp-week-strip',
     template: `
         @let compact = compactDays();
-        <div part="root" class="grid gap-1" [class.grid-cols-8]="showWeekNumber()" [class.grid-cols-7]="!showWeekNumber()">
+        <div
+            part="root"
+            class="grid gap-1"
+            [ngpGlidingIndicator]="selectedKey()"
+            [ngpGlidingIndicatorTarget]="'.selected'"
+            [class.grid-cols-8]="showWeekNumber()"
+            [class.grid-cols-7]="!showWeekNumber()"
+        >
             @if (showWeekNumber()) {
                 <div part="week-number" class="flex min-w-0 items-center justify-center">
                     <mosaik-text [text]="weekNumber().toString()" [mosaikTypography]="'supporting'" />
@@ -62,7 +70,54 @@ import type { DayOfWeek } from '@pixel-brewery/mosaik-elements-foundation';
         :host {
             @include themes.joy-style();
 
+            --ngp-week-strip-transition-duration: var(--mosaik-duration-medium);
+            --ngp-week-strip-transition-easing: var(--mosaik-motion-spring-snap, ease);
+
             display: block;
+
+            [part='root'] {
+                position: relative;
+                isolation: isolate;
+            }
+
+            // One surface glides to the selected day; the day paints its own only until the surface is placed.
+            [part='root']::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: -1;
+                width: var(--ngp-indicator-width, 0);
+                height: var(--ngp-indicator-height, 0);
+                translate: var(--ngp-indicator-x, 0) var(--ngp-indicator-y, 0);
+                border-radius: var(--mosaik-layout-radius);
+                background-color: var(--mosaik-color-primary-500);
+                opacity: 0;
+                pointer-events: none;
+                transition-duration: var(--ngp-week-strip-transition-duration);
+                transition-property: translate, width, height;
+                transition-timing-function: var(--ngp-week-strip-transition-easing);
+            }
+
+            [part='root'][data-ngp-indicator]::before {
+                opacity: 1;
+            }
+
+            [part='root'][data-ngp-indicator-instant]::before {
+                transition-property: none;
+            }
+
+            [part='root'][data-ngp-indicator] [part='day-cell'].selected:not(:hover) {
+                --clickable-background-color: transparent;
+
+                background-color: transparent;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                [part='root']::before {
+                    transition-property: none;
+                }
+            }
 
             &:not(.ngp-compact-days) [part='day-cell']:hover {
                 background-color: var(--mosaik-scheme-surface-subtle);
@@ -83,6 +138,10 @@ import type { DayOfWeek } from '@pixel-brewery/mosaik-elements-foundation';
         }
 
         :host(.ngp-compact-days) {
+            [part='root']::before {
+                background-color: var(--mosaik-scheme-selection);
+            }
+
             [part='day-cell'] {
                 --clickable-background-color: transparent;
                 --clickable-padding-block: 0.125rem;
@@ -91,7 +150,7 @@ import type { DayOfWeek } from '@pixel-brewery/mosaik-elements-foundation';
                 --clickable-padding-right: 0.125rem;
                 --clickable-padding-top: var(--clickable-padding-block);
 
-                transition: color var(--mosaik-duration-short) ease;
+                transition: color var(--mosaik-duration-short) var(--mosaik-motion-effect, ease);
             }
 
             [part='day-cell']:not(.selected):hover {
@@ -130,7 +189,7 @@ import type { DayOfWeek } from '@pixel-brewery/mosaik-elements-foundation';
     `,
     host: { '[class.ngp-compact-days]': 'compactDays()' },
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [ClickableComponent, TextComponent, TypographyDirective],
+    imports: [ClickableComponent, GlidingIndicatorDirective, TextComponent, TypographyDirective],
 })
 export class WeekStripComponent {
     // #region Fields
@@ -224,6 +283,12 @@ export class WeekStripComponent {
      * @protected
      * @readonly
      */
+    /** Identity of the selected day while this week shows it. */
+    protected readonly selectedKey = computed(() => {
+        const selected = this.weekDates().find((date) => this.isSelectedDate(date));
+        return selected ? this.dateKey(selected) : null;
+    });
+
     protected readonly weekDates = computed(() => this.getWeekDates(this.displayDate(), this.firstDayOfWeek()));
 
     /**

@@ -19,7 +19,7 @@ import {
 } from '@angular/core';
 import { FloatingActionButtonComponent, IconNameDirective } from '@pixel-brewery/mosaik-elements-angular';
 import { AnimationPlayer } from '@pixel-brewery/mosaik-elements-foundation/animations';
-import { AnimationPreset } from '@pixel-brewery/mosaik-elements';
+import { AnimationPreset, type IAnimationReferenceMetadata } from '@pixel-brewery/mosaik-elements';
 
 // #endregion
 
@@ -148,8 +148,14 @@ export class BackTopComponent implements AfterViewInit {
     /** Stable automation identifier for the action. */
     public readonly testId = input<string>('back-top');
 
-    /** Whether the floating action button fades in and out. */
+    /** Whether the floating action button moves in and out. */
     public readonly animate = input(false, { transform: booleanAttribute });
+
+    /** Motion of the appearing button while {@link animate} is set. */
+    public readonly enter = input<IAnimationReferenceMetadata>(AnimationPreset.popIn);
+
+    /** Motion of the disappearing button while {@link animate} is set. */
+    public readonly exit = input<IAnimationReferenceMetadata>(AnimationPreset.popOut);
 
     /** Size of the floating action button. Pass `undefined` to use the host theme default. */
     public readonly size = input<ReturnType<FloatingActionButtonComponent['size']>>('large');
@@ -227,7 +233,7 @@ export class BackTopComponent implements AfterViewInit {
 
         const element = event.target as HTMLElement;
         element.style.opacity = '0';
-        void this._animationPlayer.playToFinal(element, AnimationPreset.fadeIn).finally(() => event.animationComplete());
+        void this._animationPlayer.playToFinal(element, this.enter()).finally(() => event.animationComplete());
     }
 
     /** Keeps the button mounted until Mosaik's fade-out has finished. */
@@ -245,7 +251,7 @@ export class BackTopComponent implements AfterViewInit {
             .then(() => {
                 // Preserve the current fade-in frame if scrolling reverses direction mid-animation.
                 element.style.opacity = opacity;
-                return this._animationPlayer.playToFinal(element, AnimationPreset.fadeOut);
+                return this._animationPlayer.playToFinal(element, this.exit());
             })
             .finally(() => event.animationComplete());
     }

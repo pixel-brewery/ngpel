@@ -40,9 +40,7 @@ editUrl: false
 | [CodeEditorComponent](Class.CodeEditorComponent) | A consolidated code editor component built on CodeMirror 6. Follows the Mosaik code-editor pattern with compartment-based extension management. Supports placeholder autocompletion for template variables (e.g. <code v-pre>{{firstName}}</code>). |
 | [CodeEditorComponentIntl](Class.CodeEditorComponentIntl) | Internationalization labels for the code editor component. |
 | [CollapsibleNavigationPanelComponent](Class.CollapsibleNavigationPanelComponent) | A page-level navigation panel with independent scrolling and a compact rail. Both navigation views stay mounted. On narrow viewports the expanded panel overlays adjacent content. |
-| [CollectionExportDrawerComponent](Class.CollectionExportDrawerComponent) | A configurable drawer component for collection data export. Allows the user to select which columns to include and which format to export in before triggering the actual download. |
-| [CollectionExportDrawerComponentIntl](Class.CollectionExportDrawerComponentIntl) | Internationalization labels for the collection export dialog component. |
-| [CollectionExportService](Class.CollectionExportService) | Service that opens a configurable collection export drawer. Feature presenters inject this service and call [open](Class.CollectionExportService#open) instead of wiring the drawer themselves. |
+| [CollectionExportService](Class.CollectionExportService) | Lets the user configure an export in the user interface of the application. Features call [open](Class.CollectionExportService#open) and do not know where the export opens; the application decides that with `provideCollectionExport()`. |
 | [CollectionListComponent](Class.CollectionListComponent) | Renders a collection heading and menus above caller-templated rows in one scrolling region. |
 | [CollectionListEmptyDirective](Class.CollectionListEmptyDirective) | Marks content rendered when a collection list is empty. |
 | [CollectionListItemDirective](Class.CollectionListItemDirective) | Marks the caller-provided row template of a collection list. |
@@ -73,6 +71,7 @@ editUrl: false
 | [FilterBarComponentIntl](Class.FilterBarComponentIntl) | Internationalization labels for the filter bar component. |
 | [FloatingHostComponent](Class.FloatingHostComponent) | Generic floating host container that can be positioned anywhere on screen. Supports drag-to-move and resize functionality. Use content projection for header and body content. |
 | [FocusTargetDirective](Class.FocusTargetDirective) | Scrolls to and focuses a descendant of the host whenever a focus key is requested. |
+| [GlidingIndicatorDirective](Class.GlidingIndicatorDirective) | Measures the active descendant of the host, so one shared indicator can glide from the previous to the next one instead of every descendant painting its own. |
 | [HashBrushBackgroundPipe](Class.HashBrushBackgroundPipe) | Derives a stable background colour from a value, which gives avatars, tags and legend swatches a recognisable tint without storing one: `[style.background-color]="tag.name \| ngpHashBrushBackground"`. |
 | [HashBrushForegroundPipe](Class.HashBrushForegroundPipe) | Picks the readable text colour for a background colour, and pairs with [HashBrushBackgroundPipe](Class.HashBrushBackgroundPipe): `[style.color]="(tag.name \| ngpHashBrushBackground) \| ngpHashBrushForeground"`. |
 | [HoverRevealForDirective](Class.HoverRevealForDirective) | Reveals its host element when the specified area is hovered or receives focus. |
@@ -195,10 +194,12 @@ editUrl: false
 | [ICollectionCalendarView](Interface.ICollectionCalendarView) | Runtime calendar projection for a collection view. |
 | [ICollectionCalendarViewConfig](Interface.ICollectionCalendarViewConfig) | Configuration for the calendar projection of a collection view. |
 | [ICollectionExportColumn](Interface.ICollectionExportColumn) | Export column metadata derived from a collection field. |
-| [ICollectionExportDrawerData](Interface.ICollectionExportDrawerData) | Input data for the collection export dialog. |
-| [ICollectionExportDrawerResult](Interface.ICollectionExportDrawerResult) | Result returned by the collection export drawer on confirmation. |
 | [ICollectionExportFieldConfig](Interface.ICollectionExportFieldConfig) | Export behavior for a collection field. |
 | [ICollectionExportFilter](Interface.ICollectionExportFilter) | Export filter metadata derived from active collection filters. |
+| [ICollectionExportRequest](Interface.ICollectionExportRequest) | Describes what can be exported. A collection view supplies the columns. |
+| [ICollectionExportResult](Interface.ICollectionExportResult) | The confirmed choice of a collection export. |
+| [ICollectionExportSession](Interface.ICollectionExportSession) | The state of one export between its request and its outcome, without any user interface. |
+| [ICollectionExportSurface](Interface.ICollectionExportSurface) | Where the export opens, supplied by the application: a drawer, a dialog, a page or anything else. |
 | [ICollectionField](Interface.ICollectionField) | Field metadata used as the source for table columns, filters, and exports. |
 | [ICollectionFlowView](Interface.ICollectionFlowView) | Runtime flow projection for a collection view. |
 | [ICollectionFlowViewConfig](Interface.ICollectionFlowViewConfig) | Configuration for the flow projection of a collection view. |
@@ -219,7 +220,6 @@ editUrl: false
 | [IColorSelectedEvent](Interface.IColorSelectedEvent) | Event emitted when a color is selected. |
 | [IContentNavigationItem](Interface.IContentNavigationItem) | Describes a stable in-page destination exposed by a content navigation. |
 | [IContentNavigationViewportState](Interface.IContentNavigationViewportState) | - |
-| [IContextDrawerTarget](Interface.IContextDrawerTarget) | A feature-owned contextual overlay presented through Mosaik drawers. |
 | [IContextMenuContentContext](Interface.IContextMenuContentContext) | Template context supplied to declarative context-menu content. |
 | [IContextMenuOpenRequest](Interface.IContextMenuOpenRequest) | Describes one request to open a context menu at a viewport position. |
 | [IDateFilterRange](Interface.IDateFilterRange) | Date range resolved from a filter value. |
@@ -325,7 +325,7 @@ editUrl: false
 | [AuditLogFieldLabelResolverFn](TypeAlias.AuditLogFieldLabelResolverFn) | Resolves the display label for an audit log field change. |
 | [CaptchaOperator](TypeAlias.CaptchaOperator) | Supported mathematical operations for captcha challenges. |
 | [CaptchaState](TypeAlias.CaptchaState) | Captcha component state. |
-| [CollectionExportFormat](TypeAlias.CollectionExportFormat) | Supported export document formats. |
+| [CollectionExportFormat](TypeAlias.CollectionExportFormat) | Document formats a collection export offers by default. An application may offer formats of its own. |
 | [CollectionViewKindValue](TypeAlias.CollectionViewKindValue) | Union of all collection-view projection kinds. |
 | [CollectionViewTypeValue](TypeAlias.CollectionViewTypeValue) | Union of all built-in collection view types. |
 | [ContentNavigationScrollDirection](TypeAlias.ContentNavigationScrollDirection) | - |
@@ -405,6 +405,7 @@ editUrl: false
 | [createActivityLogController](Function.createActivityLogController) | Owns paging and cancellation for one activity view. Create in the host's injection context. |
 | [createAdvancedFilterGroup](Function.createAdvancedFilterGroup) | Creates an advanced filter group. |
 | [createAdvancedFilterRule](Function.createAdvancedFilterRule) | Creates an advanced filter rule. |
+| [createCollectionExportSession](Function.createCollectionExportSession) | Creates the state of one export. Use it directly when a view already has a place for the export controls; otherwise open the export through `CollectionExportService`, which hands the session to the surface of the application. |
 | [createCollectionView](Function.createCollectionView) | Creates a signal-based collection-view model from a declarative configuration. |
 | [createDefaultWidgetGridLayout](Function.createDefaultWidgetGridLayout) | Creates the layout a user starts with, purely from what the zones and items contribute. |
 | [createFilterController](Function.createFilterController) | Creates the shared controller for list filter interactions. |
@@ -444,9 +445,8 @@ editUrl: false
 | [provideAiRailComponentIntl](Function.provideAiRailComponentIntl) | Provides application-specific internationalization labels for the AI rail component. |
 | [provideCaptchaComponentIntl](Function.provideCaptchaComponentIntl) | Provides application-specific internationalization labels for the captcha component. |
 | [provideCodeEditorComponentIntl](Function.provideCodeEditorComponentIntl) | Provides application-specific internationalization labels for the code editor component. |
-| [provideCollectionExportDrawerComponentIntl](Function.provideCollectionExportDrawerComponentIntl) | Provides application-specific internationalization labels for the collection export drawer component. |
+| [provideCollectionExport](Function.provideCollectionExport) | Tells collection exports where to open. |
 | [provideColorSelectorComponentIntl](Function.provideColorSelectorComponentIntl) | Provides application-specific internationalization labels for the color selector component. |
-| [provideContextDrawerTarget](Function.provideContextDrawerTarget) | Registers a contextual target using the application's existing Mosaik drawer provider. The router owns URL-driven closing, while Mosaik retains the shell's presentation defaults. |
 | [provideDetailPanelComponentIntl](Function.provideDetailPanelComponentIntl) | Provides application-specific internationalization labels for the detail panel component. |
 | [provideFilterBarComponentIntl](Function.provideFilterBarComponentIntl) | Provides application-specific internationalization labels for the filter bar component. |
 | [provideMap](Function.provideMap) | Registers application-owned Maps configuration without loading Google's SDK. |

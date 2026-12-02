@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: DayStripComponent
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:44](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L44)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:45](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L45)
 
 Displays a horizontally scrollable day selector.
 
@@ -23,13 +23,25 @@ new DayStripComponent(): DayStripComponent;
 
 ## Properties
 
+### changeEffect
+
+```ts
+readonly changeEffect: InputSignal<ChangeEffect>;
+```
+
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:93](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L93)
+
+How the displayed date moves from one day to the next, as the theme allows.
+
+***
+
 ### displayDate
 
 ```ts
 readonly displayDate: InputSignal<Date | "today" | null | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:60](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L60)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:61](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L61)
 
 The date that is currently displayed in the strip.
 
@@ -41,7 +53,7 @@ The date that is currently displayed in the strip.
 readonly selectedDate: InputSignal<Date | null>;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:68](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L68)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:69](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L69)
 
 The currently selected date.
 
@@ -56,7 +68,7 @@ readonly selectedDateChanged: OutputEmitterRef<{
 }>;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:92](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L92)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:101](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L101)
 
 Emits when a day is selected.
 
@@ -68,7 +80,7 @@ Emits when a day is selected.
 readonly showNavigation: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:76](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L76)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:77](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L77)
 
 Enables the previous and next navigation buttons.
 
@@ -80,7 +92,7 @@ Enables the previous and next navigation buttons.
 readonly showToday: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:84](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L84)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:85](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L85)
 
 Enables the button that jumps back to today.
 
@@ -94,7 +106,7 @@ Enables the button that jumps back to today.
 get protected currentDisplayDate(): Date;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:100](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L100)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:109](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L109)
 
 Returns the current date shown by the component.
 
@@ -112,7 +124,7 @@ Returns the current date shown by the component.
 get protected selectedDateValue(): Date | null;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:116](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L116)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:125](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L125)
 
 Returns the current selected date.
 
@@ -130,7 +142,7 @@ Returns the current selected date.
 get protected today(): Date;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:126](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L126)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:135](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L135)
 
 Returns today's date.
 
@@ -146,7 +158,7 @@ Returns today's date.
 protected formatDisplayDate(date): string;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:156](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L156)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:165](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L165)
 
 Formats the display date using the configured application locale.
 
@@ -168,7 +180,7 @@ Formats the display date using the configured application locale.
 protected isSameDay(firstDate, secondDate): boolean;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:139](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L139)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:148](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L148)
 
 Compares two dates by day only.
 
@@ -191,7 +203,7 @@ Compares two dates by day only.
 protected onDateSelected(date): void;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:165](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L165)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:174](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L174)
 
 Selects the provided date and emits the change event.
 
@@ -213,7 +225,7 @@ Selects the provided date and emits the change event.
 protected onDayChanged(direction): void;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:175](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L175)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:184](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L184)
 
 Changes the visible day in the strip.
 
@@ -235,7 +247,7 @@ Changes the visible day in the strip.
 protected onSwipeLeft(): void;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:208](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L208)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:217](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L217)
 
 Navigates one day forward.
 
@@ -251,7 +263,7 @@ Navigates one day forward.
 protected onSwipeRight(): void;
 ```
 
-Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:199](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L199)
+Defined in: [libs/ui/src/components/day-strip/DayStripComponent.ts:208](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/day-strip/DayStripComponent.ts#L208)
 
 Navigates one day backward.
 

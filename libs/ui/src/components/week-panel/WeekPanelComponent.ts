@@ -192,8 +192,8 @@ function resolveFirstDayOfWeek(locale: string): DayOfWeek {
         :host {
             @include themes.joy-style();
 
-            --week-panel-transition-duration: 250ms;
-            --week-panel-transition-easing: ease;
+            --week-panel-transition-duration: var(--mosaik-duration-medium, 250ms);
+            --week-panel-transition-easing: var(--mosaik-motion-effect, ease);
 
             display: block;
             min-inline-size: 0;

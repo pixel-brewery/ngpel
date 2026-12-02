@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: ActionStripComponent\<T\>
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:85](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L85)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:89](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L89)
 
 Hosts one item-anchored action strip whose actions are declared as projected HTML.
 
@@ -44,7 +44,7 @@ protected readonly activeRequest: Signal<
 | null>;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:108](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L108)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:128](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L128)
 
 Active item exposed to the declarative content template.
 
@@ -58,9 +58,33 @@ protected readonly content: Signal<
 | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:111](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L111)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:131](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L131)
 
 Caller-provided declarative action template.
+
+***
+
+### enter
+
+```ts
+readonly enter: InputSignal<IAnimationReferenceMetadata | null>;
+```
+
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:117](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L117)
+
+Motion of the opening surface. Without a value the theme decides.
+
+***
+
+### exit
+
+```ts
+readonly exit: InputSignal<IAnimationReferenceMetadata | null>;
+```
+
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:125](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L125)
+
+Motion of the closing surface. Without a value the theme decides.
 
 ## Methods
 
@@ -70,7 +94,7 @@ Caller-provided declarative action template.
 cancelScheduledHide(): void;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:163](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L163)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:183](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L183)
 
 Cancels a pending hide while pointer or focus is inside the floating action surface.
 
@@ -86,7 +110,7 @@ Cancels a pending hide while pointer or focus is inside the floating action surf
 hide(origin?): Promise<void>;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:178](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L178)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:198](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L198)
 
 Hides the strip and clears its active item context.
 
@@ -108,7 +132,7 @@ Hides the strip and clears its active item context.
 ngOnDestroy(): void;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:118](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L118)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:138](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L138)
 
 Cancels deferred interaction work before Angular destroys the strip.
 
@@ -128,7 +152,7 @@ Cancels deferred interaction work before Angular destroys the strip.
 protected onActionInteraction(event): void;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:207](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L207)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:227](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L227)
 
 Stops item activation and hides the strip after an action has handled its event.
 
@@ -150,7 +174,7 @@ Stops item activation and hides the strip after an action has handled its event.
 protected onClosed(): void;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:225](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L225)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:245](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L245)
 
 Clears transient item context after Mosaik closes the popup.
 
@@ -166,7 +190,7 @@ Clears transient item context after Mosaik closes the popup.
 protected onInteraction(event): void;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:202](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L202)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:222](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L222)
 
 Stops pointer and keyboard events from activating the item beneath the strip.
 
@@ -188,7 +212,7 @@ Stops pointer and keyboard events from activating the item beneath the strip.
 protected onSurfaceEnter(): void;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:189](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L189)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:209](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L209)
 
 Keeps the strip open while its surface contains pointer or keyboard focus.
 
@@ -204,7 +228,7 @@ Keeps the strip open while its surface contains pointer or keyboard focus.
 protected onSurfaceLeave(event): void;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:194](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L194)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:214](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L214)
 
 Starts the hide bridge after pointer or keyboard focus leaves the action surface.
 
@@ -226,7 +250,7 @@ Starts the hide bridge after pointer or keyboard focus leaves the action surface
 scheduleHide(origin?): void;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:148](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L148)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:168](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L168)
 
 Schedules hiding after a short pointer bridge between an item and its floating strip.
 
@@ -248,7 +272,7 @@ Schedules hiding after a short pointer bridge between an item and its floating s
 show(request): Promise<void>;
 ```
 
-Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:130](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L130)
+Defined in: [libs/ui/src/components/action-strip/ActionStripComponent.ts:150](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/action-strip/ActionStripComponent.ts#L150)
 
 Shows this strip at the top end of an item and exposes that item's value to the template.
 

@@ -1,6 +1,8 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component, input, type InputSignal } from '@angular/core';
+import { TextComponent } from '@pixel-brewery/mosaik-elements-angular';
+import type { ChangeEffect } from '@pixel-brewery/mosaik-elements-foundation';
 
 // #endregion
 
@@ -23,6 +25,7 @@ import { ChangeDetectionStrategy, Component, input, type InputSignal } from '@an
  */
 @Component({
     selector: 'ngp-widget-summary',
+    imports: [TextComponent],
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         '[class.ngp-widget-summary--compact]': 'compact()',
@@ -32,7 +35,11 @@ import { ChangeDetectionStrategy, Component, input, type InputSignal } from '@an
             <div class="ngp-widget-summary__content">
                 <dt class="ngp-widget-summary__label">{{ label() }}</dt>
                 <dd class="ngp-widget-summary__value">
-                    <span class="ngp-widget-summary__number">{{ value() }}</span>
+                    @if (valueEffect() === 'none') {
+                        <span class="ngp-widget-summary__number">{{ value() }}</span>
+                    } @else {
+                        <mosaik-text class="ngp-widget-summary__number" [text]="value()" [changeEffect]="valueEffect()" />
+                    }
                     @if (unit(); as resolvedUnit) {
                         <span class="ngp-widget-summary__unit">{{ resolvedUnit }}</span>
                     }
@@ -118,6 +125,15 @@ import { ChangeDetectionStrategy, Component, input, type InputSignal } from '@an
             font-variant-numeric: tabular-nums;
         }
 
+        mosaik-text.ngp-widget-summary__number {
+            --text-font-family: inherit;
+            --text-font-size: var(--ngp-widget-summary-number-size);
+            --text-font-weight: 600;
+            --text-font-line-height: 1;
+            --text-font-letter-spacing: -0.025em;
+            --text-foreground-color: var(--ngp-widget-summary-color, currentColor);
+        }
+
         .ngp-widget-summary__unit {
             margin-inline-start: var(--ngp-widget-summary-unit-gap);
             color: var(--ngp-widget-summary-muted-color, color-mix(in srgb, currentColor 65%, transparent));
@@ -156,6 +172,14 @@ export class WidgetSummaryComponent {
      * @readonly
      */
     public readonly value: InputSignal<string> = input.required<string>();
+
+    /**
+     * How the value moves from one figure to the next, as the theme allows. It changes at once by default.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly valueEffect: InputSignal<ChangeEffect> = input<ChangeEffect>('none');
 
     /**
      * The unit shown next to the value.

@@ -8,7 +8,7 @@ import { OperationQueue } from '@pixel-brewery/ngpel-core/operation-queue';
 import { View, VIEW_PRESENTER } from '@pixel-brewery/ngpel-mvp';
 import { renderPlainMarkdown } from '@pixel-brewery/ngpel-ui/markdown';
 import { NG_STATUS_CLASSES, trimmedMaxLength } from '@pixel-brewery/mosaik-elements-angular';
-import { RoutePath } from '@pixel-brewery/ngpel-router';
+import { RoutePath } from '@pixel-brewery/mosaik-elements-angular/cdk/routing';
 import { filter, firstValueFrom, timeout } from 'rxjs';
 import { ContextMenuFixture } from './ContextMenuFixture';
 import { FixturePresenter } from './FixturePresenter';
@@ -37,6 +37,7 @@ import { SessionFixture } from './SessionFixture';
         <button type="button" [disabled]="imageForm().invalid()" (click)="enqueueLabel()">Queue label</button>
         <p data-test="queued">{{ queue.pendingEntries().length }}</p>
         <button type="button" (click)="openExport()">Export sample</button>
+        <p data-test="export">{{ exportStatus() }}</p>
         <button type="button" (click)="measureTone()">Measure sample audio</button>
         <p data-test="audio">{{ audioStatus() }}</p>
         <button type="button" data-test="increment" (click)="presenter.increment.execute()">clicks: {{ presenter.clicks() }}</button>
@@ -59,6 +60,7 @@ export class AppComponent extends View<FixturePresenter> {
     protected readonly queue = inject(OperationQueue);
     protected readonly imageStatus = signal('');
     protected readonly audioStatus = signal('');
+    protected readonly exportStatus = signal('');
     private readonly _imagePreparation = inject(ImageUploadPreparationService);
     private readonly _audioMonitor = inject(AudioLevelMonitor);
     private readonly _export = inject(CollectionExportService);
@@ -87,7 +89,8 @@ export class AppComponent extends View<FixturePresenter> {
     }
 
     protected async openExport(): Promise<void> {
-        await this._export.open({ columns: [{ key: 'label', header: 'Label' }], recordCount: 12 });
+        const result = await this._export.open({ columns: [{ key: 'label', header: 'Label' }], recordCount: 12 });
+        this.exportStatus.set(result ? `Exported ${result.columns.length} column(s) as ${result.format}` : 'Export cancelled');
     }
 
     protected async measureTone(): Promise<void> {

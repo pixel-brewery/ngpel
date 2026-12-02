@@ -5,7 +5,7 @@ description: Protected dependency updates, immutable package releases and docume
 
 # Releases and public handover
 
-The four libraries share one Nx release group. Public package names remain in the
+The three libraries share one Nx release group. Public package names remain in the
 `@pixel-brewery` scope on GitHub Packages; the workspace and repository tooling stay
 private packages. A normal authorized source merge starts the existing automatic
 release. Manual release dispatch, package publication and visibility changes retain

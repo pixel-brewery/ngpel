@@ -6,15 +6,17 @@ import {
     ChangeDetectorRef,
     Component,
     computed,
+    contentChild,
     DestroyRef,
     ElementRef,
     ErrorHandler,
-    contentChild,
     inject,
+    input,
     signal,
     viewChild,
 } from '@angular/core';
 import { PopupComponent } from '@pixel-brewery/mosaik-elements-angular';
+import type { PopupElement } from '@pixel-brewery/mosaik-elements-foundation';
 import { ContextMenuContentDirective } from './ContextMenuContentDirective';
 import type { IContextMenuOpenRequest } from './IContextMenuOpenRequest';
 
@@ -45,6 +47,8 @@ import type { IContextMenuOpenRequest } from './IContextMenuOpenRequest';
             [pressEscapeToClose]="true"
             [clickOutsideToClose]="false"
             (opened)="onOpened()"
+            [enter]="enter()"
+            [exit]="exit()"
             (closed)="onClosed()"
         >
             <div #actions slot="content">
@@ -85,6 +89,22 @@ export class ContextMenuComponent<T = unknown> {
     // #endregion
 
     // #region Properties
+
+    /**
+     * Motion of the opening surface. Without a value the theme decides.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly enter = input<PopupElement['enter']>(null);
+
+    /**
+     * Motion of the closing surface. Without a value the theme decides.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly exit = input<PopupElement['exit']>(null);
 
     /** Whether a request is active, including while the popup opens. */
     public readonly isOpen = computed(() => this._activeRequest() !== null);

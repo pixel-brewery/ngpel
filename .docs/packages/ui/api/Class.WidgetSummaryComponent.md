@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: WidgetSummaryComponent
 
-Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:141](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L141)
+Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:157](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L157)
 
 Presents one prominent widget value with a descriptive label, an optional unit and a hint.
 
@@ -42,7 +42,7 @@ new WidgetSummaryComponent(): WidgetSummaryComponent;
 readonly compact: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:178](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L178)
+Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:202](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L202)
 
 Whether the summary is rendered at the smaller scale used when a widget shows several of
 them next to each other.
@@ -55,7 +55,7 @@ them next to each other.
 readonly hint: InputSignal<string | undefined>;
 ```
 
-Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:169](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L169)
+Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:193](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L193)
 
 Optional secondary text below the label, such as a comparison or denominator.
 
@@ -67,7 +67,7 @@ Optional secondary text below the label, such as a comparison or denominator.
 readonly label: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:150](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L150)
+Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:166](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L166)
 
 The descriptive label of the value.
 
@@ -79,7 +79,7 @@ The descriptive label of the value.
 readonly unit: InputSignal<string | undefined>;
 ```
 
-Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:166](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L166)
+Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:190](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L190)
 
 The unit shown next to the value.
 
@@ -91,6 +91,18 @@ The unit shown next to the value.
 readonly value: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:158](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L158)
+Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:174](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L174)
 
 The value, already formatted for display.
+
+***
+
+### valueEffect
+
+```ts
+readonly valueEffect: InputSignal<ChangeEffect>;
+```
+
+Defined in: [libs/ui/src/widget/components/WidgetSummaryComponent.ts:182](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/widget/components/WidgetSummaryComponent.ts#L182)
+
+How the value moves from one figure to the next, as the theme allows. It changes at once by default.

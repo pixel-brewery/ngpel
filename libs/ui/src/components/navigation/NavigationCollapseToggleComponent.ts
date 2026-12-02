@@ -33,6 +33,10 @@ import type { IHasElementRef } from '../../directives/hover-reveal-for/IHasEleme
     `,
     styles: `
         :host {
+            // The toggle sits on the edge of the navigation, so it moves with the drawer of the application shell.
+            --ngp-navigation-collapse-toggle-duration: var(--mosaik-duration-long);
+            --ngp-navigation-collapse-toggle-easing: var(--mosaik-motion-spring-soft, ease);
+
             position: absolute;
             inset-inline-start: var(--ngp-navigation-collapse-toggle-x, var(--app-nav-width, 0px));
             inset-block-start: var(--ngp-navigation-collapse-toggle-y, 50%);
@@ -61,19 +65,19 @@ import type { IHasElementRef } from '../../directives/hover-reveal-for/IHasEleme
                 opacity: 0;
             }
             :host {
-                transition: opacity var(--mosaik-duration-short) ease;
+                transition: opacity var(--mosaik-duration-short) var(--mosaik-motion-effect, ease);
             }
         }
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
             :host([data-ngp-edge-button]) {
                 transition:
-                    opacity 160ms ease-in 80ms,
-                    inset-inline-start var(--mosaik-duration-short) ease;
+                    opacity var(--mosaik-duration-short) var(--mosaik-motion-effect, ease-in) 80ms,
+                    inset-inline-start var(--ngp-navigation-collapse-toggle-duration) var(--ngp-navigation-collapse-toggle-easing);
             }
             :host([data-ngp-edge-button]:is(:hover, [data-ngp-revealed])) {
                 transition:
-                    opacity 120ms ease-out,
-                    inset-inline-start var(--mosaik-duration-short) ease;
+                    opacity var(--mosaik-duration-short) var(--mosaik-motion-effect, ease-out),
+                    inset-inline-start var(--ngp-navigation-collapse-toggle-duration) var(--ngp-navigation-collapse-toggle-easing);
             }
         }
         @media (prefers-reduced-motion: reduce) {

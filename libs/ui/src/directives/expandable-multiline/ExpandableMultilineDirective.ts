@@ -136,7 +136,7 @@ export class ExpandableMultilineDirective implements AfterViewInit {
         this._renderer.setStyle(actionElement, 'inset-inline-end', '4px');
         this._renderer.setStyle(actionElement, 'top', '4px');
         this._renderer.setStyle(actionElement, 'z-index', '1');
-        this._renderer.setStyle(actionElement, 'transition', 'opacity 120ms ease');
+        this._renderer.setStyle(actionElement, 'transition', 'opacity var(--mosaik-duration-short) var(--mosaik-motion-effect, ease)');
         this._renderer.appendChild(hostElement, actionElement);
         this._renderer.appendChild(hostElement, tooltipElement);
         tooltipElement.attach?.(actionElement);

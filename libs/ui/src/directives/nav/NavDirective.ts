@@ -3,8 +3,7 @@
 import { DestroyRef, Directive, ElementRef, HostListener, inject, input, computed, effect } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationSkipped, NavigationStart, Router, UrlTree } from '@angular/router';
-import type { INavItem, NavHandle } from '@pixel-brewery/ngpel-router/navigation';
-import { type IParsedHandle, NavigationManager, parseHandle } from '@pixel-brewery/ngpel-router/navigation';
+import { type INavItem, type IParsedHandle, type NavHandle, NavigationManager, parseHandle } from '@pixel-brewery/mosaik-elements-angular/cdk/routing';
 
 // #endregion
 

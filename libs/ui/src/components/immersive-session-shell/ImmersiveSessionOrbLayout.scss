@@ -13,7 +13,7 @@
 
 .shell.shell--orb {
     --ngp-immersive-session-rail-width: 384px;
-    --ngp-immersive-session-easing: ease;
+    --ngp-immersive-session-easing: var(--mosaik-motion-effect, ease);
     --ngp-immersive-session-glow-accent: var(--mosaik-color-highlight-500);
     --ngp-immersive-session-glow-secondary: var(--mosaik-color-info-500);
     // The full-screen surface starts behind the iPhone status bar. Grow the grid row by its

@@ -53,12 +53,11 @@
         "@googlemaps/markerclusterer": ">=2.6.2 <3",
         "@lezer/highlight": ">=1.2.0",
         "@pixel-brewery/markdowner-core": ">=0.1.204",
-        "@pixel-brewery/mosaik-elements": ">=0.1.217",
-        "@pixel-brewery/mosaik-elements-angular": ">=0.1.217",
-        "@pixel-brewery/mosaik-elements-foundation": ">=0.1.226",
+        "@pixel-brewery/mosaik-elements": ">=0.1.231",
+        "@pixel-brewery/mosaik-elements-angular": ">=0.1.231",
+        "@pixel-brewery/mosaik-elements-foundation": ">=0.1.231",
         "@pixel-brewery/ngpel-core": "0.0.41",
         "@pixel-brewery/ngpel-mvp": "0.0.41",
-        "@pixel-brewery/ngpel-router": "0.0.41",
         "marked": ">=18.0.0",
         "rxjs": ">=7.8.0 <8.0.0"
     },
@@ -111,7 +110,7 @@
     },
     "ngpel": {
         "category": "UI",
-        "layer": 2,
+        "layer": 1,
         "featured": true
     }
 }

@@ -133,8 +133,8 @@ export interface IColorSelectedEvent {
 
             .color-swatch-button {
                 transition:
-                    transform 0.1s ease-in-out,
-                    box-shadow 0.1s ease-in-out;
+                    transform var(--mosaik-duration-medium) var(--mosaik-motion-spring-snap, ease-in-out),
+                    box-shadow var(--mosaik-duration-short) var(--mosaik-motion-effect, ease-in-out);
                 outline: none;
 
                 &:hover:not(.disabled) {

@@ -2,6 +2,7 @@
 
 import { ChangeDetectionStrategy, Component, inject, input, LOCALE_ID, output, signal } from '@angular/core';
 import { ButtonComponent, ClickableComponent, IconNameDirective, TextComponent } from '@pixel-brewery/mosaik-elements-angular';
+import type { ChangeEffect } from '@pixel-brewery/mosaik-elements-foundation';
 
 // #endregion
 
@@ -32,7 +33,7 @@ type ScrollDirection = 'before' | 'after' | 'today';
                 [class.today]="isSameDay(currentDisplayDate, today)"
                 (click)="onDateSelected(currentDisplayDate)"
             >
-                <mosaik-text part="label" [text]="formatDisplayDate(currentDisplayDate)" [wrap]="true" />
+                <mosaik-text part="label" [text]="formatDisplayDate(currentDisplayDate)" [wrap]="true" [changeEffect]="changeEffect()" />
             </mosaik-clickable>
         </div>
     `,
@@ -82,6 +83,14 @@ export class DayStripComponent {
      * @readonly
      */
     public readonly showToday = input<boolean>(false);
+
+    /**
+     * How the displayed date moves from one day to the next, as the theme allows.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly changeEffect = input<ChangeEffect>('fade');
 
     /**
      * Emits when a day is selected.

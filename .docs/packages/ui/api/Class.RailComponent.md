@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: RailComponent
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:204](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L204)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:208](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L208)
 
 Coordinates a compact action list with one independently declared drawer rail at a time.
 
@@ -22,7 +22,7 @@ Coordinates a compact action list with one independently declared drawer rail at
 new RailComponent(): RailComponent;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:242](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L242)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:246](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L246)
 
 Constructs a rail coordinator and restores its drawer when the local rail is destroyed.
 
@@ -38,7 +38,7 @@ Constructs a rail coordinator and restores its drawer when the local rail is des
 readonly activeContentKey: Signal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:341](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L341)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:345](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L345)
 
 Key of the independently declared content currently visible in the rail.
 
@@ -54,7 +54,7 @@ Key of the independently declared content currently visible in the rail.
 readonly backLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:305](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L305)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:309](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L309)
 
 Accessible label and tooltip of the generic return action.
 
@@ -66,7 +66,7 @@ Accessible label and tooltip of the generic return action.
 readonly backTestId: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:313](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L313)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:317](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L317)
 
 Stable automation contract for the generic return action.
 
@@ -78,7 +78,7 @@ Stable automation contract for the generic return action.
 readonly closeLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:330](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L330)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:334](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L334)
 
 Accessible label of the sheet's close action.
 
@@ -90,7 +90,7 @@ Accessible label of the sheet's close action.
 readonly closeTestId: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:333](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L333)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:337](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L337)
 
 Optional automation identifier for the sheet's close action.
 
@@ -102,7 +102,7 @@ Optional automation identifier for the sheet's close action.
 protected readonly contents: QueryList<RailContentDirective>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:350](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L350)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:354](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L354)
 
 Rail contents registered below this local coordinator.
 
@@ -114,7 +114,7 @@ Rail contents registered below this local coordinator.
 readonly floating: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:316](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L316)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:320](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L320)
 
 Presents activated content in a sheet, leaving the host drawer width intact.
 
@@ -126,7 +126,7 @@ Presents activated content in a sheet, leaving the host drawer width intact.
 protected readonly isAdaptiveDrawer: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:321](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L321)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:325](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L325)
 
 ***
 
@@ -136,7 +136,7 @@ Defined in: [libs/ui/src/components/rail/RailComponent.ts:321](https://github.co
 readonly isFloating: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:324](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L324)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:328](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L328)
 
 Current presentation mode, available to participating rail actions.
 
@@ -152,7 +152,7 @@ Current presentation mode, available to participating rail actions.
 readonly layout: InputSignal<"standard" | "adaptive-drawer">;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:319](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L319)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:323](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L323)
 
 Uses an adaptive drawer rail with floating actions below the Mosaik medium breakpoint.
 
@@ -164,7 +164,7 @@ Uses an adaptive drawer rail with floating actions below the Mosaik medium break
 readonly usesFloatingActions: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:327](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L327)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:331](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L331)
 
 Whether the rail gives its column back to the drawer and shows floating action buttons.
 
@@ -182,7 +182,7 @@ Whether the rail gives its column back to the drawer and shows floating action b
 get protected backCommand(): Command<void>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:358](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L358)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:362](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L362)
 
 Command that restores the compact action overview.
 
@@ -198,7 +198,7 @@ Command that restores the compact action overview.
 activateContent(target): void;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:388](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L388)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:392](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L392)
 
 Activates registered content and expands the surrounding drawer rail.
 
@@ -224,7 +224,7 @@ Activates registered content and expands the surrounding drawer rail.
 hasContent(target): boolean;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:406](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L406)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:410](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L410)
 
 Indicates whether content is currently registered for a key.
 
@@ -252,7 +252,7 @@ Whether matching content exists.
 ngAfterContentInit(): void;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:371](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L371)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:375](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L375)
 
 Keeps the coordinator consistent when conditionally declared rail content disappears.
 
@@ -272,7 +272,7 @@ Keeps the coordinator consistent when conditionally declared rail content disapp
 protected onSheetCloseAttempted(): void;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:415](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L415)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:419](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L419)
 
 #### Returns
 
@@ -286,7 +286,7 @@ Defined in: [libs/ui/src/components/rail/RailComponent.ts:415](https://github.co
 protected onSheetClosed(): void;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailComponent.ts:411](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L411)
+Defined in: [libs/ui/src/components/rail/RailComponent.ts:415](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailComponent.ts#L415)
 
 #### Returns
 
