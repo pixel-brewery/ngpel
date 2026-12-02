@@ -91,8 +91,8 @@ import {
 | `@pixel-brewery/mosaik-elements`            | `>=0.1.231` _(optional)_        |
 | `@pixel-brewery/mosaik-elements-angular`    | `>=0.1.231` _(optional)_        |
 | `@pixel-brewery/mosaik-elements-foundation` | `>=0.1.231` _(optional)_        |
-| `@pixel-brewery/ngpel-core`                 | `0.0.41`                        |
-| `@pixel-brewery/ngpel-mvp`                  | `0.0.41`                        |
+| `@pixel-brewery/ngpel-core`                 | `0.0.42`                        |
+| `@pixel-brewery/ngpel-mvp`                  | `0.0.42`                        |
 | `marked`                                    | `>=18.0.0`                      |
 | `rxjs`                                      | `>=7.8.0 <8.0.0`                |
 
