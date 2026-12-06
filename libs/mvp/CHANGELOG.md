@@ -1,3 +1,9 @@
+## 0.0.43 (2026-12-06)
+
+### 🚀 Features
+
+- **ui:** move to Mosaik 0.1.242 and hand components over to Mosaik and [private] ([#53](https://github.com/pixel-brewery/ngpel/pull/53))
+
 ## 0.0.42 (2026-12-02)
 
 ### 🚀 Features
