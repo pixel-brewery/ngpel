@@ -14,7 +14,7 @@ The presentation layer: every component, directive and pipe the products share â
 
 | Entry point                           | Public symbols | Peer dependencies                                                                                                                                                                                                                             |
 | ------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@pixel-brewery/ngpel-ui`             | 314            | `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/cdk`, `@angular/platform-browser`, `@pixel-brewery/mosaik-elements`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation` |
+| `@pixel-brewery/ngpel-ui`             | 312            | `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/cdk`, `@angular/platform-browser`, `@pixel-brewery/mosaik-elements`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation` |
 | `@pixel-brewery/ngpel-ui/markdown`    | 9              | `marked`, `@pixel-brewery/markdowner-core`                                                                                                                                                                                                    |
 | `@pixel-brewery/ngpel-ui/google-maps` | 8              | `@angular/core`, `@angular/common`, `@angular/google-maps`, `@googlemaps/markerclusterer`, `@pixel-brewery/mosaik-elements-angular`, `rxjs`                                                                                                   |
 | `@pixel-brewery/ngpel-ui/widget`      | 53             | `@angular/core`, `@angular/common`, `@angular/cdk`, `rxjs`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation`                                                                                             |
@@ -41,7 +41,7 @@ export class FileRowComponent {}
 
 ## What stays in the application
 
-Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.242 or later and import the providers from their Angular component entry points, for example `provideCalendarIntl` from `@pixel-brewery/mosaik-elements-angular/components/calendar`. Import Signal Forms validators and status classes from `@pixel-brewery/mosaik-elements-angular`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
+Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.243 or later and import the providers from their Angular component entry points, for example `provideCalendarIntl` from `@pixel-brewery/mosaik-elements-angular/components/calendar`. Import Signal Forms validators and status classes from `@pixel-brewery/mosaik-elements-angular`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
 
 ## Standard-only filtering
 

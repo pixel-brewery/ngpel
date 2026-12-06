@@ -22,7 +22,6 @@ editUrl: false
 | [AiRailChoiceComponent](Class.AiRailChoiceComponent) | Declares one headless interaction choice consumed and rendered by an AI rail. |
 | [AiRailComponent](Class.AiRailComponent) | Renders a declaratively configured, inline AI interaction inside a drawer rail. |
 | [AiRailComponentIntl](Class.AiRailComponentIntl) | Internationalization labels for the AI rail component. |
-| [AppointmentItemComponent](Class.AppointmentItemComponent) | The `AppointmentItemComponent` component. |
 | [AudioActivityOrbComponent](Class.AudioActivityOrbComponent) | Renders the central audio activity surface for listening and speaking experiences. |
 | [AudioSignalQualityIndicatorComponent](Class.AudioSignalQualityIndicatorComponent) | Displays an accessible, business-agnostic audio signal quality state. |
 | [AuditLogComponent](Class.AuditLogComponent) | Renders the inner content of a single audit log timeline entry. |
@@ -49,7 +48,6 @@ editUrl: false
 | [ContextMenuComponent](Class.ContextMenuComponent) | Displays caller-provided Mosaik menu actions for the item that opened it. Place one host beside a list or table and connect it using `ngpContextMenuTriggerFor`. |
 | [ContextMenuContentDirective](Class.ContextMenuContentDirective) | Marks the declarative HTML template rendered inside a context menu. |
 | [ContextMenuTriggerDirective](Class.ContextMenuTriggerDirective) | Connects a host to a context menu. Supply a value for explicit triggers, or omit it on a Mosaik data table to read the row value from the event's composed path. |
-| [DayStripComponent](Class.DayStripComponent) | Displays a horizontally scrollable day selector. |
 | [DrawerExteriorPlacementDirective](Class.DrawerExteriorPlacementDirective) | Places contextual drawer content outside the drawer on its leading backdrop edge. |
 | [DynamicSizeVirtualScrollDirective](Class.DynamicSizeVirtualScrollDirective) | Provides dynamic-size virtualization to a CDK viewport. |
 | [DynamicSizeVirtualScrollItemDirective](Class.DynamicSizeVirtualScrollItemDirective) | Marks one rendered item so the dynamic virtual-scroll strategy can measure it by stable key. |
