@@ -59,7 +59,6 @@ export { AiRailSection } from './components/ai-rail/AiRailSection';
 export type { IAiRailChoiceConfigurationField } from './components/ai-rail/IAiRailChoiceConfigurationField';
 export { mapAiRailPromptSubmittedEvent } from './components/ai-rail/mapAiRailPromptSubmittedEvent';
 export { provideAiRailComponentIntl } from './components/ai-rail/AiRailComponentIntl';
-export { AppointmentItemComponent } from './components/appointment-item/AppointmentItemComponent';
 export { AudioActivityOrbComponent } from './components/audio-activity-orb/AudioActivityOrbComponent';
 export type { AudioActivityState } from './components/audio-activity-orb/AudioActivityState';
 export type { AudioSignalQuality } from './components/audio-signal-quality-indicator/AudioSignalQuality';
@@ -93,7 +92,6 @@ export type { ContentNavigationScrollDirection } from './components/content-navi
 export { ContentTableOfContentsComponent } from './components/content-navigation/ContentTableOfContentsComponent';
 export type { IContentNavigationItem } from './components/content-navigation/IContentNavigationItem';
 export type { IContentNavigationViewportState } from './components/content-navigation/ContentNavigationContext';
-export { DayStripComponent } from './components/day-strip/DayStripComponent';
 export { resolveDynamicFormLayoutClasses } from './layout/resolveDynamicFormLayoutClasses';
 export { FilePreviewPipe } from './pipes/files/FilePreviewPipe';
 export { addAdvancedFilterNode } from './components/filter-bar/filterConditions';

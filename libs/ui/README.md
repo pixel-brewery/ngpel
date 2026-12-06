@@ -25,7 +25,7 @@ The presentation layer: every component, directive and pipe the products share �
 ## Import Options
 
 ```typescript
-// @pixel-brewery/ngpel-ui — 314 exports
+// @pixel-brewery/ngpel-ui — 312 exports
 import {
     ActionStripComponent,
     ActionStripContentDirective,
@@ -79,9 +79,9 @@ import {
 | `@angular/router`                           | `>=22.0.0 <23.0.0`              |
 | `@googlemaps/markerclusterer`               | `>=2.6.2 <3` _(optional)_       |
 | `@pixel-brewery/markdowner-core`            | `>=0.1.204`                     |
-| `@pixel-brewery/mosaik-elements`            | `>=0.1.242` _(optional)_        |
-| `@pixel-brewery/mosaik-elements-angular`    | `>=0.1.242` _(optional)_        |
-| `@pixel-brewery/mosaik-elements-foundation` | `>=0.1.242` _(optional)_        |
+| `@pixel-brewery/mosaik-elements`            | `>=0.1.243` _(optional)_        |
+| `@pixel-brewery/mosaik-elements-angular`    | `>=0.1.243` _(optional)_        |
+| `@pixel-brewery/mosaik-elements-foundation` | `>=0.1.243` _(optional)_        |
 | `@pixel-brewery/ngpel-core`                 | `0.0.43`                        |
 | `@pixel-brewery/ngpel-mvp`                  | `0.0.43`                        |
 | `marked`                                    | `>=18.0.0`                      |
@@ -111,7 +111,7 @@ Layer 1 — depends on `@pixel-brewery/ngpel-core`, `@pixel-brewery/ngpel-mvp`. 
 
 ## What stays in the application
 
-Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.242 or later and import the providers from their Angular component entry points, for example `provideCalendarIntl` from `@pixel-brewery/mosaik-elements-angular/components/calendar`. Import Signal Forms validators and status classes from `@pixel-brewery/mosaik-elements-angular`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
+Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.243 or later and import the providers from their Angular component entry points, for example `provideCalendarIntl` from `@pixel-brewery/mosaik-elements-angular/components/calendar`. Import Signal Forms validators and status classes from `@pixel-brewery/mosaik-elements-angular`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
 
 ## Standard-only filtering
 
