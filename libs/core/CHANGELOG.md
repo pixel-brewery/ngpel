@@ -1,3 +1,9 @@
+## 0.0.44 (2026-12-06)
+
+### 🚀 Features
+
+- **ui:** move to Mosaik 0.1.243 and hand the day strip and appointment item over ([#56](https://github.com/pixel-brewery/ngpel/pull/56))
+
 ## 0.0.43 (2026-12-06)
 
 ### 🚀 Features
