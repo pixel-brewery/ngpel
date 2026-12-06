@@ -96,11 +96,13 @@
         },
         "changelog": {
             "workspaceChangelog": {
+                "renderer": "{workspaceRoot}/.github/scripts/changelogRenderer.mjs",
                 "renderOptions": {
                     "authors": false
                 }
             },
             "projectChangelogs": {
+                "renderer": "{workspaceRoot}/.github/scripts/changelogRenderer.mjs",
                 "renderOptions": {
                     "authors": false
                 }

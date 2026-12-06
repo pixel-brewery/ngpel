@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 
 // Keep excluded project identifiers out of the public tree, including this check.
-const excluded = ['666c616d6f78', '7374726976696f', '73796d70686f6e79', '727565646572656e6e6573'].map((hex) => Buffer.from(hex, 'hex').toString('utf8'));
+export const excluded = ['666c616d6f78', '7374726976696f', '73796d70686f6e79', '727565646572656e6e6573'].map((hex) => Buffer.from(hex, 'hex').toString('utf8'));
 
 /** Returns redacted paths containing internal identifiers, including in decoded gzip content. */
 export function findPrivateReferences(root, identifiers = excluded) {
