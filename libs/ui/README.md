@@ -25,7 +25,7 @@ The presentation layer: every component, directive and pipe the products share �
 ## Import Options
 
 ```typescript
-// @pixel-brewery/ngpel-ui — 374 exports
+// @pixel-brewery/ngpel-ui — 314 exports
 import {
     ActionStripComponent,
     ActionStripContentDirective,
@@ -77,20 +77,11 @@ import {
 | `@angular/google-maps`                      | `>=22.0.0 <23.0.0` _(optional)_ |
 | `@angular/platform-browser`                 | `>=22.0.0 <23.0.0`              |
 | `@angular/router`                           | `>=22.0.0 <23.0.0`              |
-| `@codemirror/autocomplete`                  | `>=6.0.0` _(optional)_          |
-| `@codemirror/commands`                      | `>=6.0.0` _(optional)_          |
-| `@codemirror/lang-html`                     | `>=6.0.0` _(optional)_          |
-| `@codemirror/lang-markdown`                 | `>=6.0.0` _(optional)_          |
-| `@codemirror/language`                      | `>=6.0.0` _(optional)_          |
-| `@codemirror/search`                        | `>=6.0.0` _(optional)_          |
-| `@codemirror/state`                         | `>=6.0.0` _(optional)_          |
-| `@codemirror/view`                          | `>=6.0.0` _(optional)_          |
 | `@googlemaps/markerclusterer`               | `>=2.6.2 <3` _(optional)_       |
-| `@lezer/highlight`                          | `>=1.2.0` _(optional)_          |
 | `@pixel-brewery/markdowner-core`            | `>=0.1.204`                     |
-| `@pixel-brewery/mosaik-elements`            | `>=0.1.231` _(optional)_        |
-| `@pixel-brewery/mosaik-elements-angular`    | `>=0.1.231` _(optional)_        |
-| `@pixel-brewery/mosaik-elements-foundation` | `>=0.1.231` _(optional)_        |
+| `@pixel-brewery/mosaik-elements`            | `>=0.1.242` _(optional)_        |
+| `@pixel-brewery/mosaik-elements-angular`    | `>=0.1.242` _(optional)_        |
+| `@pixel-brewery/mosaik-elements-foundation` | `>=0.1.242` _(optional)_        |
 | `@pixel-brewery/ngpel-core`                 | `0.0.42`                        |
 | `@pixel-brewery/ngpel-mvp`                  | `0.0.42`                        |
 | `marked`                                    | `>=18.0.0`                      |
@@ -120,7 +111,7 @@ Layer 1 — depends on `@pixel-brewery/ngpel-core`, `@pixel-brewery/ngpel-mvp`. 
 
 ## What stays in the application
 
-Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.231 or later and import the providers from their Angular component entry points, for example `provideCalendarIntl` from `@pixel-brewery/mosaik-elements-angular/components/calendar`. Import Signal Forms validators and status classes from `@pixel-brewery/mosaik-elements-angular`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
+Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.242 or later and import the providers from their Angular component entry points, for example `provideCalendarIntl` from `@pixel-brewery/mosaik-elements-angular/components/calendar`. Import Signal Forms validators and status classes from `@pixel-brewery/mosaik-elements-angular`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
 
 ## Standard-only filtering
 

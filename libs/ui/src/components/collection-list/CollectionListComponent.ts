@@ -27,7 +27,6 @@ import {
 } from '@pixel-brewery/mosaik-elements-angular';
 import type { Variant } from '@pixel-brewery/mosaik-elements-foundation';
 import { StopEventPropagationDirective } from '../../directives/stop-event-propagation/StopEventPropagationDirective';
-import { CellComponent } from '../cell/CellComponent';
 import type { ContextMenuComponent } from '../context-menu/ContextMenuComponent';
 import { ContextMenuTriggerDirective } from '../context-menu/ContextMenuTriggerDirective';
 import { CollectionListEmptyDirective } from './CollectionListEmptyDirective';
@@ -56,7 +55,6 @@ import type { ICollectionListMenuSelection } from './ICollectionListMenuSelectio
     },
     imports: [
         ButtonComponent,
-        CellComponent,
         ContextMenuTriggerDirective,
         DividerComponent,
         DropDownButtonComponent,
@@ -147,22 +145,20 @@ import type { ICollectionListMenuSelection } from './ICollectionListMenuSelectio
                     @for (placeholder of placeholders(); track placeholder; let last = $last) {
                         <mosaik-list-item part="placeholder" [disabled]="true" aria-hidden="true">
                             @if (compact()) {
-                                <ngp-cell>
+                                <div part="placeholder-content" class="flex w-full min-w-0 flex-col gap-1">
                                     <mosaik-skeleton
-                                        ngpCellTitle
                                         [width]="'64%'"
                                         [height]="'16px'"
                                         [shimmer]="true"
                                         style="--skeleton-background-color: var(--mosaik-scheme-highlight)"
                                     />
                                     <mosaik-skeleton
-                                        ngpCellHints
                                         [width]="'40%'"
                                         [height]="'12px'"
                                         [shimmer]="true"
                                         style="--skeleton-background-color: var(--mosaik-scheme-highlight)"
                                     />
-                                </ngp-cell>
+                                </div>
                             } @else {
                                 <mosaik-skeleton width="65%" height="1rem" [shimmer]="true" />
                             }
