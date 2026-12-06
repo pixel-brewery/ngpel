@@ -42,6 +42,9 @@ does not modify either of them or grant new registry credentials.
 2. The read-only preparation job resolves the next version once through Nx,
    updates internal peer ranges, changelogs and the lockfile, and runs full
    `verify:ci`. Its Angular consumer exercises the actual package tarballs.
+   The changelogs come from `.github/scripts/changelogRenderer.mjs`, the default
+   Nx renderer with the identifiers of `public:check` replaced by `[private]`, so
+   a commit subject that names one cannot stop the release.
 3. The release owner permits only the existing metadata paths: root changelog and
    lockfile, plus package manifests, changelogs and READMEs. It creates one candidate
    whose sole parent is the source and records that source, candidate, version and
