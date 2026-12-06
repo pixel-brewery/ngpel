@@ -29,16 +29,8 @@ editUrl: false
 | [BackTopComponent](Class.BackTopComponent) | Displays a floating back-to-top button that scrolls the nearest scroll container to the top. |
 | [BooleanPipe](Class.BooleanPipe) | Chooses between two values by a condition, which keeps the two-branch decisions a template makes over and over out of the component: `[icon]="task.isDone \| ngpBoolean: 'check' : 'clock'"`, `[variant]="isCritical \| ngpBoolean: 'danger' : 'default'"`. |
 | [BytesPipe](Class.BytesPipe) | Renders a byte count as a human readable size: <code v-pre>{{ file.size \&#124; ngpBytes }}</code>. |
-| [CaptchaComponent](Class.CaptchaComponent) | Captcha component rendering a generated question with three answer options. |
-| [CaptchaComponentIntl](Class.CaptchaComponentIntl) | Internationalization labels for the captcha component. |
-| [CardAccordion](Class.CardAccordion) | Coordinates the expansion of cards within one owning view. |
-| [CardComponent](Class.CardComponent) | Preserves Mosaik card slots while allowing its body to collapse. |
-| [CardHeaderComponent](Class.CardHeaderComponent) | Adds the card's expansion control to the Mosaik header suffix. |
-| [CellComponent](Class.CellComponent) | Presents up to four semantic tracks inside an owning list item: title, description, hints and chips. The list item remains responsible for click, focus and selection behavior. Use named projection attributes for rich content and leading/trailing elements. A track can alternatively use its text input; do not supply both forms for the same track. |
 | [ChunkPipe](Class.ChunkPipe) | Splits a list into rows of a fixed length, which is what a template needs to lay a flat collection out as a grid: `@for (row of items() \| ngpChunk: 3; track $index)`. |
 | [CloseDescendantMenusDirective](Class.CloseDescendantMenusDirective) | Closes contextual menus before a collection row executes its primary action. |
-| [CodeEditorComponent](Class.CodeEditorComponent) | A consolidated code editor component built on CodeMirror 6. Follows the Mosaik code-editor pattern with compartment-based extension management. Supports placeholder autocompletion for template variables (e.g. <code v-pre>{{firstName}}</code>). |
-| [CodeEditorComponentIntl](Class.CodeEditorComponentIntl) | Internationalization labels for the code editor component. |
 | [CollapsibleNavigationPanelComponent](Class.CollapsibleNavigationPanelComponent) | A page-level navigation panel with independent scrolling and a compact rail. Both navigation views stay mounted. On narrow viewports the expanded panel overlays adjacent content. |
 | [CollectionExportService](Class.CollectionExportService) | Lets the user configure an export in the user interface of the application. Features call [open](Class.CollectionExportService#open) and do not know where the export opens; the application decides that with `provideCollectionExport()`. |
 | [CollectionListComponent](Class.CollectionListComponent) | Renders a collection heading and menus above caller-templated rows in one scrolling region. |
@@ -58,8 +50,6 @@ editUrl: false
 | [ContextMenuContentDirective](Class.ContextMenuContentDirective) | Marks the declarative HTML template rendered inside a context menu. |
 | [ContextMenuTriggerDirective](Class.ContextMenuTriggerDirective) | Connects a host to a context menu. Supply a value for explicit triggers, or omit it on a Mosaik data table to read the row value from the event's composed path. |
 | [DayStripComponent](Class.DayStripComponent) | Displays a horizontally scrollable day selector. |
-| [DetailPanelComponent](Class.DetailPanelComponent) | - |
-| [DetailPanelComponentIntl](Class.DetailPanelComponentIntl) | Internationalization labels for the detail panel component. |
 | [DrawerExteriorPlacementDirective](Class.DrawerExteriorPlacementDirective) | Places contextual drawer content outside the drawer on its leading backdrop edge. |
 | [DynamicSizeVirtualScrollDirective](Class.DynamicSizeVirtualScrollDirective) | Provides dynamic-size virtualization to a CDK viewport. |
 | [DynamicSizeVirtualScrollItemDirective](Class.DynamicSizeVirtualScrollItemDirective) | Marks one rendered item so the dynamic virtual-scroll strategy can measure it by stable key. |
@@ -75,14 +65,6 @@ editUrl: false
 | [HashBrushBackgroundPipe](Class.HashBrushBackgroundPipe) | Derives a stable background colour from a value, which gives avatars, tags and legend swatches a recognisable tint without storing one: `[style.background-color]="tag.name \| ngpHashBrushBackground"`. |
 | [HashBrushForegroundPipe](Class.HashBrushForegroundPipe) | Picks the readable text colour for a background colour, and pairs with [HashBrushBackgroundPipe](Class.HashBrushBackgroundPipe): `[style.color]="(tag.name \| ngpHashBrushBackground) \| ngpHashBrushForeground"`. |
 | [HoverRevealForDirective](Class.HoverRevealForDirective) | Reveals its host element when the specified area is hovered or receives focus. |
-| [ImageCropDialogComponent](Class.ImageCropDialogComponent) | Renders a localized dialog for selecting and encoding an image region. |
-| [ImageCropSelectionDirective](Class.ImageCropSelectionDirective) | Coordinates pointer selection and renders a selected image region to a PNG file. |
-| [ImageCropService](Class.ImageCropService) | Opens image files in the reusable crop dialog and manages temporary browser resources. |
-| [ImageEditorComponent](Class.ImageEditorComponent) | A reusable image editor component with avatar display, file picker, and remove button. Implements ControlValueAccessor for Reactive Forms integration. |
-| [ImageMarkupCanvasDirective](Class.ImageMarkupCanvasDirective) | Owns pointer interaction, history rendering, and PNG encoding for one markup canvas. |
-| [ImageMarkupDocument](Class.ImageMarkupDocument) | Framework-neutral immutable history for raster image markup operations. |
-| [ImageMarkupEditorDialogComponent](Class.ImageMarkupEditorDialogComponent) | Renders the localized, feature-neutral image markup editor dialog. |
-| [ImageMarkupEditorService](Class.ImageMarkupEditorService) | Opens image files in the framework-neutral raster markup editor. |
 | [ImagePreviewComponent](Class.ImagePreviewComponent) | Renders a keyboard-accessible overlay for zoomable images and playable videos. |
 | [ImagePreviewDialogSurfaceDirective](Class.ImagePreviewDialogSurfaceDirective) | Makes the owning Mosaik dialog an invisible interaction host for the full-screen preview. |
 | [ImagePreviewDirective](Class.ImagePreviewDirective) | Opens image-bearing controls and elements in the shared image preview. |
@@ -141,20 +123,14 @@ editUrl: false
 | [SubmitOnEnterDirective](Class.SubmitOnEnterDirective) | Submits the containing form when Enter is pressed on a marked input. |
 | [TelPipe](Class.TelPipe) | Turns a phone number into a `tel:` link target: `[href]="contact.phone \| ngpTel"`. |
 | [TextOnlyHtmlTokenizer](Class.TextOnlyHtmlTokenizer) | Drops raw HTML tokens so embedded markup falls back to plain text. The pipeline renders content that nobody in the consuming application authored, and the elements the default renderer emits put their `text` on screen through `unsafeHTML`. Refusing the tokens is what keeps that path inert; escaping the Markdown source instead would corrupt code fences, where the escapes are literal content. |
-| [TicktackPanelComponent](Class.TicktackPanelComponent) | Horizontally switches between a primary and secondary content surface. |
-| [TicktackPanelComponentIntl](Class.TicktackPanelComponentIntl) | Internationalization labels for the ticktack panel component. |
 | [TruncateStartPipe](Class.TruncateStartPipe) | Shortens text from the front, keeping its end readable: <code v-pre>{{ path \&#124; ngpTruncateStart: 30 }}</code>. |
 | [TypewriterDirective](Class.TypewriterDirective) | Types one or more text values into its host, character by character, and optionally rotates through them. |
 | [UserSelectDirective](Class.UserSelectDirective) | Ignores initial and bound-value selections emitted while Mosaik reconciles items. |
 | [ValueMagnitudeDirective](Class.ValueMagnitudeDirective) | Scales a Mosaik text element by the magnitude of a numeric value. |
 | [ViewportClearanceDirective](Class.ViewportClearanceDirective) | Keeps the floating surface clear of the host element, for example an open side panel or a session dock. The host reserves the distance from its leading edge to the given viewport edge while it is visible. |
 | [ViewportClearanceService](Class.ViewportClearanceService) | Collects the screen areas, such as an open side panel or a session dock, that the floating surface keeps clear. Overlapping reservations along one edge do not add up; a floating surface keeps clear of the widest one. A modal full-screen surface opens its own layer: while it is open, only reservations inside it count, because everything beneath it is covered anyway. |
-| [ViewSlotAnchorOutletComponent](Class.ViewSlotAnchorOutletComponent) | Renders active Mosaik view-slot entries with stable DOM anchors. |
-| [ViewSlotAnchorTargetDirective](Class.ViewSlotAnchorTargetDirective) | Scrolls an anchored view-slot item into view when it becomes the active anchor. |
 | [VoiceRecorderDirective](Class.VoiceRecorderDirective) | Connects the Mosaik prompt box voice controls to the audio recorder and transcriber of `ngpel-core`. |
 | [VoiceSessionControlsComponent](Class.VoiceSessionControlsComponent) | Renders externally controlled actions for a long-running voice session. |
-| [WeekPanelComponent](Class.WeekPanelComponent) | - |
-| [WeekStripComponent](Class.WeekStripComponent) | Displays one controlled calendar-week row inside a week panel. |
 | [WidgetComponent](Class.WidgetComponent) | Renders a single widget by lazy-loading its front and optional back view. |
 | [WidgetEditorCanvasComponent](Class.WidgetEditorCanvasComponent) | Visual authoring canvas for semantic zones and their widget grid items. |
 | [WidgetGridComponent](Class.WidgetGridComponent) | Generic configurable widget grid with local persistence. |
@@ -187,10 +163,6 @@ editUrl: false
 | [IAiRailChoiceConfigurationField](Interface.IAiRailChoiceConfigurationField) | One reusable select field shown before a configurable AI rail action executes. |
 | [IAuditLogChange](Interface.IAuditLogChange) | Field-level change rendered by the audit log component. |
 | [IAuditLogChangeGroup](Interface.IAuditLogChangeGroup) | Named set of field changes rendered as one audit comparison card. |
-| [ICaptchaChallenge](Interface.ICaptchaChallenge) | Represents a generated captcha challenge. |
-| [ICaptchaInvalidEvent](Interface.ICaptchaInvalidEvent) | Payload emitted when captcha verification fails. |
-| [ICaptchaProps](Interface.ICaptchaProps) | Public captcha component state contract. |
-| [ICaptchaVerifiedEvent](Interface.ICaptchaVerifiedEvent) | Payload emitted when captcha verification succeeds. |
 | [ICollectionCalendarView](Interface.ICollectionCalendarView) | Runtime calendar projection for a collection view. |
 | [ICollectionCalendarViewConfig](Interface.ICollectionCalendarViewConfig) | Configuration for the calendar projection of a collection view. |
 | [ICollectionExportColumn](Interface.ICollectionExportColumn) | Export column metadata derived from a collection field. |
@@ -223,7 +195,6 @@ editUrl: false
 | [IContextMenuContentContext](Interface.IContextMenuContentContext) | Template context supplied to declarative context-menu content. |
 | [IContextMenuOpenRequest](Interface.IContextMenuOpenRequest) | Describes one request to open a context menu at a viewport position. |
 | [IDateFilterRange](Interface.IDateFilterRange) | Date range resolved from a filter value. |
-| [IDetailPanelChange](Interface.IDetailPanelChange) | - |
 | [IExpandableMultilineConfiguration](Interface.IExpandableMultilineConfiguration) | Configuration supplied by the consuming view. |
 | [IEyeDropperColorChange](Interface.IEyeDropperColorChange) | - |
 | [IEyeDropperError](Interface.IEyeDropperError) | - |
@@ -237,22 +208,9 @@ editUrl: false
 | [IFlowColumnExpansionPreference](Interface.IFlowColumnExpansionPreference) | Persistent expanded state for the columns of one flow board. |
 | [IFocusTargetMarker](Interface.IFocusTargetMarker) | Identifies a marked element in a focus target host. |
 | [IHasElementRef](Interface.IHasElementRef) | Represents any object that exposes a native element reference, which lets the hover-reveal directive accept Angular components that inject and expose their `ElementRef`. |
-| [IImageAddedEvent](Interface.IImageAddedEvent) | Event emitted when a file is selected via the file picker. |
-| [IImageCropConfig](Interface.IImageCropConfig) | Optional behavior and presentation overrides for an image crop dialog. |
-| [IImageCropLabels](Interface.IImageCropLabels) | User-visible labels rendered by the image crop dialog. |
-| [IImageCropPoint](Interface.IImageCropPoint) | Two-dimensional point in rendered-image coordinates. |
-| [IImageCropRef](Interface.IImageCropRef) | Public handle for observing and visually integrating an open image crop dialog. |
-| [IImageCropSelection](Interface.IImageCropSelection) | Pixel-based rectangle selected on a rendered image. |
-| [IImageMarkupCropSelection](Interface.IImageMarkupCropSelection) | Immutable crop rectangle expressed in source-image pixels. |
-| [IImageMarkupEditorConfig](Interface.IImageMarkupEditorConfig) | Optional behavior and presentation overrides for the generic image markup editor. |
-| [IImageMarkupEditorLabels](Interface.IImageMarkupEditorLabels) | User-visible labels rendered by the generic image markup editor. |
-| [IImageMarkupEditorRef](Interface.IImageMarkupEditorRef) | Public handle for observing and visually integrating an open image markup editor. |
-| [IImageMarkupOperation](Interface.IImageMarkupOperation) | Immutable drawing operation stored by the markup editor history. |
-| [IImageMarkupPoint](Interface.IImageMarkupPoint) | Point in source-image pixel coordinates. |
 | [IImagePreviewConfig](Interface.IImagePreviewConfig) | Configures image preview behavior and presentation. |
 | [IImagePreviewImage](Interface.IImagePreviewImage) | Describes an image or video rendered by the preview. |
 | [IImagePreviewLabels](Interface.IImagePreviewLabels) | Accessible labels used by image preview controls. |
-| [IImageRemovedEvent](Interface.IImageRemovedEvent) | Event emitted when the image is removed. |
 | [IInputHistoryNavigationEvent](Interface.IInputHistoryNavigationEvent) | Describes a value recalled through input history navigation. |
 | [ILiveFilterPreference](Interface.ILiveFilterPreference) | Stores an active filter so the presenter can restore it before the first list load. |
 | [IMapConfiguration](Interface.IMapConfiguration) | Application-owned browser credentials and localization for Google Maps. |
@@ -271,7 +229,6 @@ editUrl: false
 | [ISavedFilterSummaryItem](Interface.ISavedFilterSummaryItem) | Visual summary item for a saved filter definition. |
 | [ITextSuggestionMessages](Interface.ITextSuggestionMessages) | Localized labels used by a whole-field suggestion list. |
 | [ITextSuggestionOption](Interface.ITextSuggestionOption) | A selectable result supplied by an application-owned suggestion source. |
-| [ITicktackPanelChange](Interface.ITicktackPanelChange) | State change emitted by a ticktack panel. |
 | [ITourContribution](Interface.ITourContribution) | Describes a feature-owned set of steps that can be composed into a larger tour. |
 | [ITourContributionStep](Interface.ITourContributionStep) | Describes one feature-owned step before its final tour anchor is namespaced. |
 | [IViewportClearanceReservation](Interface.IViewportClearanceReservation) | A live reservation that can be resized and released. |
@@ -323,14 +280,10 @@ editUrl: false
 | [AuditLogFieldIconResolverFn](TypeAlias.AuditLogFieldIconResolverFn) | Resolves the icon name for an audit log field change. |
 | [AuditLogFieldLabelResolver](TypeAlias.AuditLogFieldLabelResolver) | Resolves the display label for an audit log field change. |
 | [AuditLogFieldLabelResolverFn](TypeAlias.AuditLogFieldLabelResolverFn) | Resolves the display label for an audit log field change. |
-| [CaptchaOperator](TypeAlias.CaptchaOperator) | Supported mathematical operations for captcha challenges. |
-| [CaptchaState](TypeAlias.CaptchaState) | Captcha component state. |
 | [CollectionExportFormat](TypeAlias.CollectionExportFormat) | Document formats a collection export offers by default. An application may offer formats of its own. |
 | [CollectionViewKindValue](TypeAlias.CollectionViewKindValue) | Union of all collection-view projection kinds. |
 | [CollectionViewTypeValue](TypeAlias.CollectionViewTypeValue) | Union of all built-in collection view types. |
 | [ContentNavigationScrollDirection](TypeAlias.ContentNavigationScrollDirection) | - |
-| [DetailPanelCloseReason](TypeAlias.DetailPanelCloseReason) | - |
-| [DetailPanelHandleVariant](TypeAlias.DetailPanelHandleVariant) | - |
 | [FilterBarModeValue](TypeAlias.FilterBarModeValue) | Union type of all supported filter bar modes. |
 | [FilterConditionValue](TypeAlias.FilterConditionValue) | Union type of all supported advanced filter conditions. |
 | [FilterOperatorValue](TypeAlias.FilterOperatorValue) | Union type of all supported advanced filter operators. |
@@ -338,8 +291,6 @@ editUrl: false
 | [FilterValues](TypeAlias.FilterValues) | Emitted filter values as a key-value record. |
 | [HoverRevealTarget](TypeAlias.HoverRevealTarget) | Union of every value the hover-reveal directive can observe: an Angular `ElementRef`, a raw `HTMLElement`, a component exposing an `elementRef`, or `null` to detach. |
 | [ICollectionTableFieldConfig](TypeAlias.ICollectionTableFieldConfig) | Data-table behavior for a collection field. |
-| [ImageMarkupSymbolValue](TypeAlias.ImageMarkupSymbolValue) | Value accepted as an image markup symbol. |
-| [ImageMarkupToolValue](TypeAlias.ImageMarkupToolValue) | Value accepted as an image markup tool. |
 | [ImmersiveSessionPhase](TypeAlias.ImmersiveSessionPhase) | The caller-controlled preparation, connection, live or completion phase of a session. |
 | [ImmersiveSessionRailState](TypeAlias.ImmersiveSessionRailState) | Visibility and attachment state of an immersive session rail. |
 | [InputHistoryNavigationDirection](TypeAlias.InputHistoryNavigationDirection) | Describes the navigation operation that changed the control value. |
@@ -354,8 +305,6 @@ editUrl: false
 | [MatchWidthSource](TypeAlias.MatchWidthSource) | Sources supported by [MatchWidthDirective](Class.MatchWidthDirective). |
 | [ScrollToErrorState](TypeAlias.ScrollToErrorState) | Minimal Signal Forms state used to associate a validation scope with its triggers. |
 | [StopEventPropagationEventName](TypeAlias.StopEventPropagationEventName) | The DOM events the stop-propagation directive can intercept. |
-| [TicktackPanelChangeReason](TypeAlias.TicktackPanelChangeReason) | Describes why a ticktack panel changed sides. |
-| [TicktackPanelPosition](TypeAlias.TicktackPanelPosition) | Describes which side of a ticktack panel is visible. |
 | [TourContributionText](TypeAlias.TourContributionText) | Text supplied by a feature to a composed tour step. |
 | [TourFeature](TypeAlias.TourFeature) | Composable contribution to the shared tour runtime. |
 | [TourFeatureKind](TypeAlias.TourFeatureKind) | Feature kind supported by the root tour composition. |
@@ -371,14 +320,11 @@ editUrl: false
 | [BYTES\_FALLBACK\_TEXT](Variable.BYTES_FALLBACK_TEXT) | The text [BytesPipe](Class.BytesPipe) renders for an unknown size, that is `null`, `undefined` or a non-finite number. Defaults to `0 B`; provide a translated string such as "measuring…" where a size is still being determined. |
 | [CollectionViewKind](Variable.CollectionViewKind) | Internal projection kinds supported by the collection-view factory. |
 | [CollectionViewType](Variable.CollectionViewType) | Built-in collection view types supported by ngpel. |
-| [DEFAULT\_CAPTCHA\_OPERATORS](Variable.DEFAULT_CAPTCHA_OPERATORS) | Default operators used when none specified. |
 | [DEFAULT\_MARKDOWN\_RENDERER](Variable.DEFAULT_MARKDOWN_RENDERER) | Default renderer instance. |
 | [FilterBarMode](Variable.FilterBarMode) | Supported filter bar modes. |
 | [FilterCondition](Variable.FilterCondition) | Logical conditions for advanced filter groups. |
 | [FilterOperator](Variable.FilterOperator) | Operators for advanced filter rules. |
 | [FilterType](Variable.FilterType) | Supported filter field types. |
-| [ImageMarkupSymbol](Variable.ImageMarkupSymbol) | Vector-safe symbols supported by the generic image markup editor. |
-| [ImageMarkupTool](Variable.ImageMarkupTool) | Tools supported by the generic raster image markup editor. |
 | [MAP\_CONFIGURATION](Variable.MAP_CONFIGURATION) | - |
 | [MAPS\_SEARCH\_URL\_FACTORY](Variable.MAPS_SEARCH_URL_FACTORY) | The map service [MapsPipe](Class.MapsPipe) links to. Defaults to the Google Maps search URL; provide a different factory to link to another map provider or to an in-house map view. |
 | [NOT\_AVAILABLE\_TEXT](Variable.NOT_AVAILABLE_TEXT) | The text [NotAvailablePipe](Class.NotAvailablePipe) renders for a missing value. Defaults to the locale-neutral `n/a`; provide a translated string once the application knows its locale. |
@@ -410,10 +356,8 @@ editUrl: false
 | [createDefaultWidgetGridLayout](Function.createDefaultWidgetGridLayout) | Creates the layout a user starts with, purely from what the zones and items contribute. |
 | [createFilterController](Function.createFilterController) | Creates the shared controller for list filter interactions. |
 | [createFlowColumnExpansionPreference](Function.createFlowColumnExpansionPreference) | Creates a local-storage-backed flow-column expansion preference. |
-| [createImageCropSelection](Function.createImageCropSelection) | Creates a normalized rectangle independent of drag direction. |
 | [createMarkdownExtensions](Function.createMarkdownExtensions) | The authored Markdown dialect that `@pixel-brewery/markdowner-core` adds on top of GitHub-flavored Markdown, rendered as Mosaik element compositions: `::: splits`, `::: callout`, `> [!TYPE]`, fenced code, `::: tabs`, `::: steps`, `::: details`, `::: button` and `::: card`. |
 | [createMarkedRenderer](Function.createMarkedRenderer) | Creates a `marked` renderer that outputs Mosaik web component HTML. |
-| [createPlaceholderCompletions](Function.createPlaceholderCompletions) | Creates a CodeMirror `CompletionSource` that suggests <code v-pre>{{placeholder}}</code> tokens. The completions trigger when the user types <code v-pre>{{</code> or when invoked explicitly. |
 | [createSavedFilterController](Function.createSavedFilterController) | Creates a local-storage backed saved filter controller. |
 | [createSavedFilterSummary](Function.createSavedFilterSummary) | Creates display-ready summary rows for standard and advanced filter values. |
 | [createTourContributionAnchorMap](Function.createTourContributionAnchorMap) | Creates the accessor mapping for a contribution within a composed tour. |
@@ -443,16 +387,12 @@ editUrl: false
 | [moveWidgetGridItem](Function.moveWidgetGridItem) | Moves one widget into a zone at a position and renumbers both the zone it left and the zone it joined. Dropping a widget always shows it, which is what makes dragging one out of the toolbox the same gesture as moving one between zones. |
 | [moveWidgetGridZone](Function.moveWidgetGridZone) | Moves one zone to another position and renumbers the zone order. |
 | [provideAiRailComponentIntl](Function.provideAiRailComponentIntl) | Provides application-specific internationalization labels for the AI rail component. |
-| [provideCaptchaComponentIntl](Function.provideCaptchaComponentIntl) | Provides application-specific internationalization labels for the captcha component. |
-| [provideCodeEditorComponentIntl](Function.provideCodeEditorComponentIntl) | Provides application-specific internationalization labels for the code editor component. |
 | [provideCollectionExport](Function.provideCollectionExport) | Tells collection exports where to open. |
 | [provideColorSelectorComponentIntl](Function.provideColorSelectorComponentIntl) | Provides application-specific internationalization labels for the color selector component. |
-| [provideDetailPanelComponentIntl](Function.provideDetailPanelComponentIntl) | Provides application-specific internationalization labels for the detail panel component. |
 | [provideFilterBarComponentIntl](Function.provideFilterBarComponentIntl) | Provides application-specific internationalization labels for the filter bar component. |
 | [provideMap](Function.provideMap) | Registers application-owned Maps configuration without loading Google's SDK. |
 | [providePageToolbarDefaults](Function.providePageToolbarDefaults) | Supplies application defaults for page toolbars. Individual toolbar inputs take precedence. |
 | [provideRailComponentIntl](Function.provideRailComponentIntl) | Provides application-specific internationalization labels for the rail component. |
-| [provideTicktackPanelComponentIntl](Function.provideTicktackPanelComponentIntl) | Provides application-specific internationalization labels for the ticktack panel component. |
 | [provideTour](Function.provideTour) | Provides the native tour runtime and composes feature-owned tour definitions. |
 | [provideWidget](Function.provideWidget) | Composes the widget infrastructure: the [WidgetRegistry](Class.WidgetRegistry) that stores and orders widgets, the [WidgetManager](Class.WidgetManager) that collects the contributed ones, and every contribution passed in. Call it once, in the application composition root. |
 | [reconcileWidgetGridLayout](Function.reconcileWidgetGridLayout) | Reconciles a stored layout with the zones and items that currently exist. |

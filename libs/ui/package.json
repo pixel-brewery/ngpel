@@ -42,20 +42,11 @@
         "@angular/google-maps": ">=22.0.0 <23.0.0",
         "@angular/platform-browser": ">=22.0.0 <23.0.0",
         "@angular/router": ">=22.0.0 <23.0.0",
-        "@codemirror/autocomplete": ">=6.0.0",
-        "@codemirror/commands": ">=6.0.0",
-        "@codemirror/lang-html": ">=6.0.0",
-        "@codemirror/lang-markdown": ">=6.0.0",
-        "@codemirror/language": ">=6.0.0",
-        "@codemirror/search": ">=6.0.0",
-        "@codemirror/state": ">=6.0.0",
-        "@codemirror/view": ">=6.0.0",
         "@googlemaps/markerclusterer": ">=2.6.2 <3",
-        "@lezer/highlight": ">=1.2.0",
         "@pixel-brewery/markdowner-core": ">=0.1.204",
-        "@pixel-brewery/mosaik-elements": ">=0.1.231",
-        "@pixel-brewery/mosaik-elements-angular": ">=0.1.231",
-        "@pixel-brewery/mosaik-elements-foundation": ">=0.1.231",
+        "@pixel-brewery/mosaik-elements": ">=0.1.242",
+        "@pixel-brewery/mosaik-elements-angular": ">=0.1.242",
+        "@pixel-brewery/mosaik-elements-foundation": ">=0.1.242",
         "@pixel-brewery/ngpel-core": "0.0.42",
         "@pixel-brewery/ngpel-mvp": "0.0.42",
         "marked": ">=18.0.0",
@@ -68,34 +59,7 @@
         "@angular/google-maps": {
             "optional": true
         },
-        "@codemirror/autocomplete": {
-            "optional": true
-        },
-        "@codemirror/commands": {
-            "optional": true
-        },
-        "@codemirror/lang-html": {
-            "optional": true
-        },
-        "@codemirror/lang-markdown": {
-            "optional": true
-        },
-        "@codemirror/language": {
-            "optional": true
-        },
-        "@codemirror/search": {
-            "optional": true
-        },
-        "@codemirror/state": {
-            "optional": true
-        },
-        "@codemirror/view": {
-            "optional": true
-        },
         "@googlemaps/markerclusterer": {
-            "optional": true
-        },
-        "@lezer/highlight": {
             "optional": true
         },
         "@pixel-brewery/mosaik-elements": {
