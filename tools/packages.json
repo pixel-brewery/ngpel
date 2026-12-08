@@ -14,9 +14,9 @@
         "rxjs": ">=7.8.0 <8.0.0",
         "marked": ">=18.0.0",
         "@pixel-brewery/markdowner-core": ">=0.1.204",
-        "@pixel-brewery/mosaik-elements": ">=0.1.243",
-        "@pixel-brewery/mosaik-elements-angular": ">=0.1.243",
-        "@pixel-brewery/mosaik-elements-foundation": ">=0.1.243",
+        "@pixel-brewery/mosaik-elements": ">=0.1.250",
+        "@pixel-brewery/mosaik-elements-angular": ">=0.1.250",
+        "@pixel-brewery/mosaik-elements-foundation": ">=0.1.250",
         "@angular/cdk": ">=22.0.0 <23.0.0"
     },
     "optionalPeers": [
@@ -66,8 +66,8 @@
             "layer": 1,
             "category": "UI",
             "featured": true,
-            "description": "The presentation layer: every component, directive and pipe the products share — AI surfaces, media tools, the collection view, the guided tour and the dashboard widget grid — plus a safe markdown pipeline. Mosaik and CodeMirror are optional peers.",
-            "keywords": ["ui", "components", "directives", "pipes", "markdown", "widget", "ai", "collection-view"],
+            "description": "The presentation layer: every component, directive and pipe the products share — AI surfaces, media tools, the collection view and the guided tour — plus a safe markdown pipeline. Mosaik and CodeMirror are optional peers.",
+            "keywords": ["ui", "components", "directives", "pipes", "markdown", "ai", "collection-view"],
             "dependsOn": ["core", "mvp"],
             "entryPoints": {
                 ".": [
@@ -89,14 +89,6 @@
                     "@googlemaps/markerclusterer",
                     "@pixel-brewery/mosaik-elements-angular",
                     "rxjs"
-                ],
-                "widget": [
-                    "@angular/core",
-                    "@angular/common",
-                    "@angular/cdk",
-                    "rxjs",
-                    "@pixel-brewery/mosaik-elements-angular",
-                    "@pixel-brewery/mosaik-elements-foundation"
                 ]
             },
             "inlineStyleLanguage": "scss"

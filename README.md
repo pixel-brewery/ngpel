@@ -80,7 +80,7 @@ export const appConfig: ApplicationConfig = {
 | ----------------------------------- | ----- | --------------------------------------------------------------------------------------------------------- |
 | [`ngpel-core`](libs/core/README.md) | 0     | Feature composition, RxJS helpers, storage, browser, notifications, audio, search and the operation queue |
 | [`ngpel-mvp`](libs/mvp/README.md)   | 0     | Model–View–Presenter, commands, presenter behaviors and controllers                                       |
-| [`ngpel-ui`](libs/ui/README.md)     | 1     | Components, directives, pipes, Markdown and widgets                                                       |
+| [`ngpel-ui`](libs/ui/README.md)     | 1     | Components, directives, pipes and Markdown                                                                |
 
 Each package README documents its import options and peer dependencies. See the
 [package catalog](.docs/packages/index.md) for the full overview.

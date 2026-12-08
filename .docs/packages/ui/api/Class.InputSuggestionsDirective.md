@@ -7,8 +7,8 @@ editUrl: false
 
 Defined in: [libs/ui/src/directives/input-suggestions/InputSuggestionsDirective.ts:40](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/input-suggestions/InputSuggestionsDirective.ts#L40)
 
-Adds whole-field suggestions to an editable input. Selection emits the original option;
-the caller owns writing the selected value to its form.
+Adds whole-field suggestions to an editable input, shown in Mosaik's `mosaik-suggestion-menu`.
+Selection emits the original option; the caller owns writing the selected value to its form.
 
 ## Type Parameters
 

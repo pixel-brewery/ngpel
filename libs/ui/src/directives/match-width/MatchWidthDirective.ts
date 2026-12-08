@@ -1,5 +1,5 @@
 import { AfterViewInit, DestroyRef, Directive, effect, ElementRef, inject, input, Renderer2 } from '@angular/core';
-import type { IHasElementRef } from '../hover-reveal-for/IHasElementRef';
+import type { IHasElementRef } from './IHasElementRef';
 
 /**
  * Sources supported by {@link MatchWidthDirective}.

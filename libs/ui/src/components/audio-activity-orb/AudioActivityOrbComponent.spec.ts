@@ -2,14 +2,15 @@
 
 import { signal, type Signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import type { LiveAudioWaveformState } from '../live-audio-waveform/LiveAudioWaveformState';
 import { describe, expect, it, vi } from 'vitest';
 import { AudioActivityOrbComponent } from './AudioActivityOrbComponent';
 import type { AudioActivityState } from './AudioActivityState';
+import type { AudioActivityWaveformState } from './AudioActivityWaveformState';
 
 // #endregion
 
 vi.mock('@pixel-brewery/mosaik-elements-angular', () => ({
+    AudioVisualizerComponent: class AudioVisualizerComponent {},
     IconComponent: class IconComponent {},
 }));
 
@@ -18,7 +19,8 @@ interface IAudioActivityOrbComponentTestApi {
     readonly auroraScaleStyle: Signal<string>;
     readonly normalizedActivityLevel: Signal<number>;
     readonly sizeStyle: Signal<string>;
-    readonly waveformState: Signal<LiveAudioWaveformState>;
+    readonly waveformState: Signal<AudioActivityWaveformState>;
+    readonly waveformStream: Signal<MediaStream | null>;
 }
 
 describe('AudioActivityOrbComponent', () => {
@@ -74,6 +76,23 @@ describe('AudioActivityOrbComponent', () => {
 
         state.set('completed');
         expect(api.waveformState()).toBe('idle');
+    });
+
+    it('should hand the stream to the waveform only while it listens or holds a paused frame', () => {
+        const component = createComponent();
+        const api = component as unknown as IAudioActivityOrbComponentTestApi;
+        const stream = {} as MediaStream;
+        const state = signal<AudioActivityState>('listening');
+        Object.defineProperty(component, 'mediaStream', { value: signal(stream) });
+        Object.defineProperty(component, 'state', { value: state });
+
+        const streams = (['listening', 'paused', 'thinking', 'error', 'idle'] as const).map((value) => {
+            state.set(value);
+
+            return api.waveformStream();
+        });
+
+        expect(streams).toEqual([stream, stream, null, null, null]);
     });
 });
 

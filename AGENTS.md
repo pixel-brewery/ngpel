@@ -45,7 +45,7 @@ ngpel is an Nx monorepo of published Angular libraries `@pixel-brewery/ngpel-<na
 | ----- | ------- | ------------------------------------------------------------------------------------------------------- |
 | 0     | `core`  | `.`, `/rx`, `/storage`, `/browser`, `/notification`, `/update`, `/audio`, `/search`, `/operation-queue` |
 | 0     | `mvp`   | `.`                                                                                                     |
-| 1     | `ui`    | `.`, `/markdown`, `/widget`, `/google-maps`                                                             |
+| 1     | `ui`    | `.`, `/markdown`, `/google-maps`                                                                        |
 
 ## Invariants
 

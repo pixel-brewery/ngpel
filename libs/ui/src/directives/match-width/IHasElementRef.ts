@@ -5,8 +5,8 @@ import type { ElementRef } from '@angular/core';
 // #endregion
 
 /**
- * Represents any object that exposes a native element reference, which lets the hover-reveal
- * directive accept Angular components that inject and expose their `ElementRef`.
+ * Represents any object that exposes a native element reference, which lets the match-width
+ * directive and the navigation collapse toggle accept Angular components that inject and expose their `ElementRef`.
  *
  * @public
  */

@@ -1,10 +1,9 @@
 // #region Imports
 
 import { ChangeDetectionStrategy, Component, computed, input, output, type InputSignal, type OutputEmitterRef, type Signal } from '@angular/core';
-import { IconComponent } from '@pixel-brewery/mosaik-elements-angular';
-import { LiveAudioWaveformComponent } from '../live-audio-waveform/LiveAudioWaveformComponent';
-import type { LiveAudioWaveformState } from '../live-audio-waveform/LiveAudioWaveformState';
+import { AudioVisualizerComponent, IconComponent } from '@pixel-brewery/mosaik-elements-angular';
 import type { AudioActivityState } from './AudioActivityState';
+import type { AudioActivityWaveformState } from './AudioActivityWaveformState';
 
 // #endregion
 
@@ -19,7 +18,7 @@ import type { AudioActivityState } from './AudioActivityState';
 
 @Component({
     selector: 'ngp-audio-activity-orb',
-    imports: [IconComponent, LiveAudioWaveformComponent],
+    imports: [AudioVisualizerComponent, IconComponent],
     template: `
         <div
             part="root"
@@ -42,22 +41,17 @@ import type { AudioActivityState } from './AudioActivityState';
                 </div>
 
                 @if (waveformVisible()) {
-                    <ngp-live-audio-waveform
+                    <mosaik-audio-visualizer
                         part="waveform"
                         class="waveform"
                         aria-hidden="true"
-                        [ariaLabel]="ariaLabel()"
-                        [barGap]="2"
-                        [barHeight]="3"
-                        [barRadius]="2"
-                        [barWidth]="3"
-                        [fadeEdges]="true"
-                        [height]="compact() ? 16 : 64"
-                        [mediaStream]="mediaStream()"
-                        [mode]="'static'"
-                        [sensitivity]="1.15"
-                        [state]="waveformState()"
-                        (audioError)="audioError.emit($event)"
+                        [appearance]="'bars'"
+                        [mirror]="true"
+                        [gain]="1.15"
+                        [stream]="waveformStream()"
+                        [isBusy]="waveformState() === 'processing'"
+                        [paused]="waveformState() === 'paused'"
+                        (audioVisualizerFailed)="audioError.emit($event.error)"
                     />
                 }
             </div>
@@ -163,7 +157,15 @@ import type { AudioActivityState } from './AudioActivityState';
 
         .waveform {
             width: 100%;
-            color: var(--ngp-audio-orb-accent);
+            --audio-visualizer-height: 64px;
+            --audio-visualizer-color: var(--ngp-audio-orb-accent);
+            --audio-visualizer-accent-color: var(--ngp-audio-orb-accent);
+            --audio-visualizer-bar-width: 0.6;
+            --audio-visualizer-bar-radius: 2px;
+        }
+
+        .orb[data-compact] .waveform {
+            --audio-visualizer-height: 16px;
         }
 
         .orb[data-waveform='hidden'] .icon-surface {
@@ -406,7 +408,7 @@ export class AudioActivityOrbComponent {
      * @protected
      * @readonly
      */
-    protected readonly waveformState: Signal<LiveAudioWaveformState> = computed(() => {
+    protected readonly waveformState: Signal<AudioActivityWaveformState> = computed(() => {
         switch (this.state()) {
             case 'error':
                 return 'error';
@@ -423,6 +425,19 @@ export class AudioActivityOrbComponent {
             default:
                 return 'idle';
         }
+    });
+
+    /**
+     * The stream the embedded waveform analyses: only while it listens, or holds its last frame while paused. In every
+     * other state the waveform releases the stream and its bars settle.
+     *
+     * @protected
+     * @readonly
+     */
+    protected readonly waveformStream: Signal<MediaStream | null> = computed(() => {
+        const state = this.waveformState();
+
+        return state === 'listening' || state === 'paused' ? this.mediaStream() : null;
     });
 
     // #endregion

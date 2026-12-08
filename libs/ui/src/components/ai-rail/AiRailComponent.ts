@@ -30,10 +30,10 @@ import {
     SkeletonComponent,
     TextComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
+import { TypewriterDirective } from '@pixel-brewery/mosaik-elements-angular/cdk/typewriter';
 import { CommandDirective } from '@pixel-brewery/ngpel-mvp';
 import { command, type Command } from '@pixel-brewery/ngpel-mvp';
 import { AiRailComponentIntl, provideAiRailComponentIntl } from './AiRailComponentIntl';
-import { TypewriterDirective } from '../../directives/typewriter/TypewriterDirective';
 import { VoiceRecorderDirective } from '../../directives/voice-recorder/VoiceRecorderDirective';
 import { resolveMosaikSelectionValue } from '../../events/resolveMosaikSelectionValue';
 import { AiRailChoiceComponent } from './AiRailChoiceComponent';
@@ -209,7 +209,7 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
                                     <mosaik-skeleton [height]="'48px'" [width]="'100%'" [shimmer]="true" />
                                 </div>
                                 <mosaik-text
-                                    [ngpTypewriter]="waitingPrompts()"
+                                    [mosaikTypewriter]="waitingPrompts()"
                                     [typingSpeed]="80"
                                     [holdDuration]="60000"
                                     [formatter]="'richtext'"

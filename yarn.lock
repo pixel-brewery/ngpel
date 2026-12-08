@@ -5865,14 +5865,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-elements-angular@npm:0.1.243":
-  version: 0.1.243
-  resolution: "@pixel-brewery/mosaik-elements-angular@npm:0.1.243::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements-angular%2F0.1.243%2F7bafde96609c26383e5539fd41595e07af1ddb4e"
+"@pixel-brewery/mosaik-elements-angular@npm:0.1.250":
+  version: 0.1.250
+  resolution: "@pixel-brewery/mosaik-elements-angular@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements-angular%2F0.1.250%2Fb2a4eaf31a124ad492081fe91c3744e5f1a5dbfc"
   dependencies:
-    "@pixel-brewery/mosaik-elements": "npm:^0.1.243"
-    "@pixel-brewery/mosaik-elements-foundation": "npm:^0.1.243"
-    "@pixel-brewery/mosaik-icons": "npm:^0.1.243"
-    "@pixel-brewery/mosaik-themes": "npm:^0.1.243"
+    "@pixel-brewery/mosaik-elements": "npm:^0.1.250"
+    "@pixel-brewery/mosaik-elements-foundation": "npm:^0.1.250"
+    "@pixel-brewery/mosaik-icons": "npm:^0.1.250"
+    "@pixel-brewery/mosaik-themes": "npm:^0.1.250"
     tslib: "npm:^2.9.1"
   peerDependencies:
     "@angular/cdk": ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0
@@ -5929,18 +5929,18 @@ __metadata:
     rxjs: ^7.0.0
     signature_pad: ^5.0.0
     three: ^0.187.0
-  checksum: 10c0/2dd4adbf8e210aef13e8294ed7eedd2197838224538c93f9659ae25f6e3d1233b78480b49c8864c2772ac71177ed1c2c64cfafb3ec9a2e64a2760215abba4bb4
+  checksum: 10c0/52bcf66f00b3d29decaba1617db33b58488e6338bdd01effa1a5677a26d723aaf912943bc52a2ba6191d211bf65f1953b415ef3a6ddf2d0888e09654b45f5a83
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-elements-foundation@npm:0.1.243, @pixel-brewery/mosaik-elements-foundation@npm:^0.1.243":
-  version: 0.1.243
-  resolution: "@pixel-brewery/mosaik-elements-foundation@npm:0.1.243::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements-foundation%2F0.1.243%2F68af90c4f2c8765b8b6413f854c2b3b44b7d99ab"
+"@pixel-brewery/mosaik-elements-foundation@npm:0.1.250, @pixel-brewery/mosaik-elements-foundation@npm:^0.1.250":
+  version: 0.1.250
+  resolution: "@pixel-brewery/mosaik-elements-foundation@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements-foundation%2F0.1.250%2F103960e3ddb978bd6d79f59610df4c5044c6299c"
   dependencies:
     "@dagrejs/dagre": "npm:^3.1.4"
-    "@pixel-brewery/mosaik-elements": "npm:^0.1.243"
-    "@pixel-brewery/mosaik-icons": "npm:^0.1.243"
-    "@pixel-brewery/mosaik-themes": "npm:^0.1.243"
+    "@pixel-brewery/mosaik-elements": "npm:^0.1.250"
+    "@pixel-brewery/mosaik-icons": "npm:^0.1.250"
+    "@pixel-brewery/mosaik-themes": "npm:^0.1.250"
     elkjs: "npm:^0.12.2"
     reflect-metadata: "npm:^0.2.2"
     tslib: "npm:^2.9.1"
@@ -6000,34 +6000,34 @@ __metadata:
     rxjs: ^7.0.0
     signature_pad: ^5.0.0
     three: ^0.187.0
-  checksum: 10c0/bb1311457d43b2b9b544fa507863b1f8cb256cf97ea0c79bb7a76beb79cc9431be02b1319d31b994ec637771809ed35689525acb49662caf968cc64d48a62841
+  checksum: 10c0/720738eba64097fd0a204a82f38d00ceb1d1e2862134244b3798a7810a683c5f05c21597c6ff9925750c2f4860dc11c6b7671bb5c0ac2ae6f22a7347ec526d40
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-elements@npm:0.1.243, @pixel-brewery/mosaik-elements@npm:^0.1.243":
-  version: 0.1.243
-  resolution: "@pixel-brewery/mosaik-elements@npm:0.1.243::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements%2F0.1.243%2F2111ce4490e58084951cf5376465803f659ee61a"
+"@pixel-brewery/mosaik-elements@npm:0.1.250, @pixel-brewery/mosaik-elements@npm:^0.1.250":
+  version: 0.1.250
+  resolution: "@pixel-brewery/mosaik-elements@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements%2F0.1.250%2F6ceca7c1abf2b32f962eb1eb6ea70e0dc4bd38e8"
   dependencies:
     tslib: "npm:^2.9.1"
     type-fest: "npm:^6.0.3"
-  checksum: 10c0/a6f8ef8eb30c1108beb727f921f60a5a3b9a4957653a91633f5824c17aa49f6d3832cead69054fc72312fa14664728e705f6553e603aaf72bd452c1f3db688fb
+  checksum: 10c0/448871073405320a4dd1547c1b764941a85259efa4f43a18a096379d6e6c8ce1886bc0705c1a209a030160304cd4f86e4f6f97e879601e622d9cbb7d0d5343c6
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-icons@npm:0.1.243, @pixel-brewery/mosaik-icons@npm:^0.1.243":
-  version: 0.1.243
-  resolution: "@pixel-brewery/mosaik-icons@npm:0.1.243::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-icons%2F0.1.243%2F5004ebf3081a321e82c5abbc18051a85e7f8d8c1"
+"@pixel-brewery/mosaik-icons@npm:0.1.250, @pixel-brewery/mosaik-icons@npm:^0.1.250":
+  version: 0.1.250
+  resolution: "@pixel-brewery/mosaik-icons@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-icons%2F0.1.250%2F4e389a6f9b4181a5af35a16f1a88a99e01878c90"
   dependencies:
     tslib: "npm:^2.9.1"
-  checksum: 10c0/de02435282c44350d1ff159ae4164a68bc2a97dba4cdd3bac7c35052745d036ac889fe82ebddef9716694cc392297cdd4a9af5d000ef6c034f912ba77697eae4
+  checksum: 10c0/7f248487fcecf07ccc6deaa143a948c15cb8e4fa2f0a56f9ec7c67dcec0838a245da142708a2ea9f1e05ed8eca628dc039ef28bf277b183e8c9a547240a99573
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-themes@npm:0.1.243, @pixel-brewery/mosaik-themes@npm:^0.1.243":
-  version: 0.1.243
-  resolution: "@pixel-brewery/mosaik-themes@npm:0.1.243::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-themes%2F0.1.243%2F3f6ffb6d6c34542f1a86a9822da9084651265b82"
+"@pixel-brewery/mosaik-themes@npm:0.1.250, @pixel-brewery/mosaik-themes@npm:^0.1.250":
+  version: 0.1.250
+  resolution: "@pixel-brewery/mosaik-themes@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-themes%2F0.1.250%2F2d6d659a5eaf200d81bce29ac5288e50eed5aaac"
   dependencies:
-    "@pixel-brewery/mosaik-elements": "npm:^0.1.243"
+    "@pixel-brewery/mosaik-elements": "npm:^0.1.250"
     tslib: "npm:^2.9.1"
   peerDependencies:
     "@google/design.md": ^0.4.0
@@ -6035,7 +6035,7 @@ __metadata:
     typescript: ^5.0.0 || ^6.0.0
   bin:
     mosaik-design-md: bin/design-md.mjs
-  checksum: 10c0/7bc33dd559e003b2c5a9539e4e85c2c7662b4a6b0311b440507e21fe34e09cc905dc8009a2de70cfe3369ea69ce944abea449bb25587465449caabfe1c4f7632
+  checksum: 10c0/be0f907cc90f829e1722999fbd140d5e9955025cecc46333d543af16bf4c30cf77d6baccecddfc6dc82b22bcdc50b95e6dc87edfed35200eb2fd308e5d6c647d
   languageName: node
   linkType: hard
 
@@ -6085,11 +6085,11 @@ __metadata:
     "@lit-labs/virtualizer": "npm:^2.1.1"
     "@lit/context": "npm:^1.1.6"
     "@lit/task": "npm:^1.0.3"
-    "@pixel-brewery/mosaik-elements": "npm:0.1.243"
-    "@pixel-brewery/mosaik-elements-angular": "npm:0.1.243"
-    "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.243"
-    "@pixel-brewery/mosaik-icons": "npm:0.1.243"
-    "@pixel-brewery/mosaik-themes": "npm:0.1.243"
+    "@pixel-brewery/mosaik-elements": "npm:0.1.250"
+    "@pixel-brewery/mosaik-elements-angular": "npm:0.1.250"
+    "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.250"
+    "@pixel-brewery/mosaik-icons": "npm:0.1.250"
+    "@pixel-brewery/mosaik-themes": "npm:0.1.250"
     "@types/chroma-js": "npm:^3.1.3"
     chroma-js: "npm:^3.3.0"
     lit: "npm:^3.3.3"
@@ -6118,7 +6118,6 @@ __metadata:
   resolution: "@pixel-brewery/ngpel-ui@workspace:libs/ui"
   dependencies:
     chroma-js: "npm:^3.3.0"
-    diff: "npm:9.0.0"
     tslib: "npm:2.9.1"
   peerDependencies:
     "@angular/cdk": ">=22.0.0 <23.0.0"
@@ -6130,9 +6129,9 @@ __metadata:
     "@angular/router": ">=22.0.0 <23.0.0"
     "@googlemaps/markerclusterer": ">=2.6.2 <3"
     "@pixel-brewery/markdowner-core": ">=0.1.204"
-    "@pixel-brewery/mosaik-elements": ">=0.1.243"
-    "@pixel-brewery/mosaik-elements-angular": ">=0.1.243"
-    "@pixel-brewery/mosaik-elements-foundation": ">=0.1.243"
+    "@pixel-brewery/mosaik-elements": ">=0.1.250"
+    "@pixel-brewery/mosaik-elements-angular": ">=0.1.250"
+    "@pixel-brewery/mosaik-elements-foundation": ">=0.1.250"
     "@pixel-brewery/ngpel-core": 0.0.45
     "@pixel-brewery/ngpel-mvp": 0.0.45
     marked: ">=18.0.0"
@@ -10423,13 +10422,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"diff@npm:9.0.0":
-  version: 9.0.0
-  resolution: "diff@npm:9.0.0"
-  checksum: 10c0/a971cc88f66071a33bd3942db2f51b57d484e9856265ae45cf44fb28ab2fde91f132d9c26d8be0fb6082d2be94d29e1295c1adb251b7461935d6a2dd304cd161
-  languageName: node
-  linkType: hard
-
 "dom-serializer@npm:^3.0.0":
   version: 3.1.1
   resolution: "dom-serializer@npm:3.1.1"
@@ -13534,10 +13526,10 @@ __metadata:
     "@nx/vitest": "npm:24.1.1"
     "@nx/web": "npm:24.1.1"
     "@pixel-brewery/markdowner-core": "npm:0.1.231"
-    "@pixel-brewery/mosaik-elements": "npm:0.1.243"
-    "@pixel-brewery/mosaik-elements-angular": "npm:0.1.243"
-    "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.243"
-    "@pixel-brewery/mosaik-themes": "npm:0.1.243"
+    "@pixel-brewery/mosaik-elements": "npm:0.1.250"
+    "@pixel-brewery/mosaik-elements-angular": "npm:0.1.250"
+    "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.250"
+    "@pixel-brewery/mosaik-themes": "npm:0.1.250"
     "@replit/codemirror-lang-svelte": "npm:^6.0.0"
     "@schematics/angular": "npm:22.3.0"
     "@simplewebauthn/browser": "npm:14.0.0"

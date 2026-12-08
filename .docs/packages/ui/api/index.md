@@ -14,7 +14,6 @@ editUrl: false
 | [ActionStripTriggerDirective](Class.ActionStripTriggerDirective) | Shows a declarative action strip while an item is hovered or contains keyboard focus. |
 | [ActivityLogComponent](Class.ActivityLogComponent) | Renders caller-projected entries with paging, load feedback and an optional unread boundary. |
 | [ActivityLogEntryDirective](Class.ActivityLogEntryDirective) | Marks a projected entry template. Bind the controller's entries to infer the item type. |
-| [ActivityTextChangeComponent](Class.ActivityTextChangeComponent) | Renders a word comparison and lets the reader reveal runs of unchanged paragraphs. |
 | [AiBeamComponent](Class.AiBeamComponent) | Renders an animated border around arbitrary projected content, the visual language products use to mark that something is being produced by an AI. |
 | [AiBeamDirective](Class.AiBeamDirective) | Structural shorthand that wraps its template in an [AiBeamComponent](Class.AiBeamComponent), so a single element gains an AI beam without an extra wrapper in the template. |
 | [AiDirective](Class.AiDirective) | Marks an element as AI-enhanced and applies the configured presentation to it. |
@@ -25,7 +24,6 @@ editUrl: false
 | [AudioActivityOrbComponent](Class.AudioActivityOrbComponent) | Renders the central audio activity surface for listening and speaking experiences. |
 | [AudioSignalQualityIndicatorComponent](Class.AudioSignalQualityIndicatorComponent) | Displays an accessible, business-agnostic audio signal quality state. |
 | [AuditLogComponent](Class.AuditLogComponent) | Renders the inner content of a single audit log timeline entry. |
-| [BackTopComponent](Class.BackTopComponent) | Displays a floating back-to-top button that scrolls the nearest scroll container to the top. |
 | [BooleanPipe](Class.BooleanPipe) | Chooses between two values by a condition, which keeps the two-branch decisions a template makes over and over out of the component: `[icon]="task.isDone \| ngpBoolean: 'check' : 'clock'"`, `[variant]="isCritical \| ngpBoolean: 'danger' : 'default'"`. |
 | [BytesPipe](Class.BytesPipe) | Renders a byte count as a human readable size: <code v-pre>{{ file.size \&#124; ngpBytes }}</code>. |
 | [ChunkPipe](Class.ChunkPipe) | Splits a list into rows of a fixed length, which is what a template needs to lay a flat collection out as a grid: `@for (row of items() \| ngpChunk: 3; track $index)`. |
@@ -45,9 +43,6 @@ editUrl: false
 | [ContentIndicatorNavigationComponent](Class.ContentIndicatorNavigationComponent) | Renders registered content destinations as a compact Mosaik position indicator. |
 | [ContentNavigationContext](Class.ContentNavigationContext) | Route-scoped registry for stable in-page navigation destinations. |
 | [ContentTableOfContentsComponent](Class.ContentTableOfContentsComponent) | Renders an accessible fragment-link navigation for registered page content. |
-| [ContextMenuComponent](Class.ContextMenuComponent) | Displays caller-provided Mosaik menu actions for the item that opened it. Place one host beside a list or table and connect it using `ngpContextMenuTriggerFor`. |
-| [ContextMenuContentDirective](Class.ContextMenuContentDirective) | Marks the declarative HTML template rendered inside a context menu. |
-| [ContextMenuTriggerDirective](Class.ContextMenuTriggerDirective) | Connects a host to a context menu. Supply a value for explicit triggers, or omit it on a Mosaik data table to read the row value from the event's composed path. |
 | [DrawerExteriorPlacementDirective](Class.DrawerExteriorPlacementDirective) | Places contextual drawer content outside the drawer on its leading backdrop edge. |
 | [DynamicSizeVirtualScrollDirective](Class.DynamicSizeVirtualScrollDirective) | Provides dynamic-size virtualization to a CDK viewport. |
 | [DynamicSizeVirtualScrollItemDirective](Class.DynamicSizeVirtualScrollItemDirective) | Marks one rendered item so the dynamic virtual-scroll strategy can measure it by stable key. |
@@ -62,7 +57,6 @@ editUrl: false
 | [GlidingIndicatorDirective](Class.GlidingIndicatorDirective) | Measures the active descendant of the host, so one shared indicator can glide from the previous to the next one instead of every descendant painting its own. |
 | [HashBrushBackgroundPipe](Class.HashBrushBackgroundPipe) | Derives a stable background colour from a value, which gives avatars, tags and legend swatches a recognisable tint without storing one: `[style.background-color]="tag.name \| ngpHashBrushBackground"`. |
 | [HashBrushForegroundPipe](Class.HashBrushForegroundPipe) | Picks the readable text colour for a background colour, and pairs with [HashBrushBackgroundPipe](Class.HashBrushBackgroundPipe): `[style.color]="(tag.name \| ngpHashBrushBackground) \| ngpHashBrushForeground"`. |
-| [HoverRevealForDirective](Class.HoverRevealForDirective) | Reveals its host element when the specified area is hovered or receives focus. |
 | [ImagePreviewComponent](Class.ImagePreviewComponent) | Renders a keyboard-accessible overlay for zoomable images and playable videos. |
 | [ImagePreviewDialogSurfaceDirective](Class.ImagePreviewDialogSurfaceDirective) | Makes the owning Mosaik dialog an invisible interaction host for the full-screen preview. |
 | [ImagePreviewDirective](Class.ImagePreviewDirective) | Opens image-bearing controls and elements in the shared image preview. |
@@ -73,11 +67,9 @@ editUrl: false
 | [ImagePreviewState](Class.ImagePreviewState) | Owns the reactive state of one image preview instance. |
 | [ImmersiveSessionOrbAnchorDirective](Class.ImmersiveSessionOrbAnchorDirective) | Marks the element whose box the orb occupies while the session is in preflight. |
 | [ImmersiveSessionShellComponent](Class.ImmersiveSessionShellComponent) | Provides a responsive, business-agnostic shell for immersive sessions. |
-| [InfiniteScrollDirective](Class.InfiniteScrollDirective) | Emits an event when the user scrolls near the end of a container. |
 | [InitialsPipe](Class.InitialsPipe) | Reduces a display name to at most two upper-case initials for avatar fallbacks: <code v-pre>{{ user.displayName \&#124; ngpInitials }}</code> renders `AW` for `Andre Wehlert`. |
 | [InputHistoryNavigationDirective](Class.InputHistoryNavigationDirective) | Adds shell-like submitted-value history navigation to `mosaik-chat-prompt-box` elements. |
-| [InputSuggestionsDirective](Class.InputSuggestionsDirective) | Adds whole-field suggestions to an editable input. Selection emits the original option; the caller owns writing the selected value to its form. |
-| [LiveAudioWaveformComponent](Class.LiveAudioWaveformComponent) | Renders a reusable live audio spectrum without taking ownership of its media stream. |
+| [InputSuggestionsDirective](Class.InputSuggestionsDirective) | Adds whole-field suggestions to an editable input, shown in Mosaik's `mosaik-suggestion-menu`. Selection emits the original option; the caller owns writing the selected value to its form. |
 | [LookupPipe](Class.LookupPipe) | Resolves a key through a lookup table, which replaces the `@switch` ladders a template grows once a status, a severity or a kind has more than two branches: `[icon]="ticket.status \| ngpLookup: statusIcons : 'help'"`. |
 | [MailPipe](Class.MailPipe) | Turns an email address into a `mailto:` link target: `[href]="contact.email \| ngpMail"`. |
 | [MapComponent](Class.MapComponent) | Composes Angular Google Maps with lazy SDK loading and deferred native overlays. |
@@ -122,25 +114,12 @@ editUrl: false
 | [TelPipe](Class.TelPipe) | Turns a phone number into a `tel:` link target: `[href]="contact.phone \| ngpTel"`. |
 | [TextOnlyHtmlTokenizer](Class.TextOnlyHtmlTokenizer) | Drops raw HTML tokens so embedded markup falls back to plain text. The pipeline renders content that nobody in the consuming application authored, and the elements the default renderer emits put their `text` on screen through `unsafeHTML`. Refusing the tokens is what keeps that path inert; escaping the Markdown source instead would corrupt code fences, where the escapes are literal content. |
 | [TruncateStartPipe](Class.TruncateStartPipe) | Shortens text from the front, keeping its end readable: <code v-pre>{{ path \&#124; ngpTruncateStart: 30 }}</code>. |
-| [TypewriterDirective](Class.TypewriterDirective) | Types one or more text values into its host, character by character, and optionally rotates through them. |
 | [UserSelectDirective](Class.UserSelectDirective) | Ignores initial and bound-value selections emitted while Mosaik reconciles items. |
 | [ValueMagnitudeDirective](Class.ValueMagnitudeDirective) | Scales a Mosaik text element by the magnitude of a numeric value. |
 | [ViewportClearanceDirective](Class.ViewportClearanceDirective) | Keeps the floating surface clear of the host element, for example an open side panel or a session dock. The host reserves the distance from its leading edge to the given viewport edge while it is visible. |
 | [ViewportClearanceService](Class.ViewportClearanceService) | Collects the screen areas, such as an open side panel or a session dock, that the floating surface keeps clear. Overlapping reservations along one edge do not add up; a floating surface keeps clear of the widest one. A modal full-screen surface opens its own layer: while it is open, only reservations inside it count, because everything beneath it is covered anyway. |
 | [VoiceRecorderDirective](Class.VoiceRecorderDirective) | Connects the Mosaik prompt box voice controls to the audio recorder and transcriber of `ngpel-core`. |
 | [VoiceSessionControlsComponent](Class.VoiceSessionControlsComponent) | Renders externally controlled actions for a long-running voice session. |
-| [WidgetComponent](Class.WidgetComponent) | Renders a single widget by lazy-loading its front and optional back view. |
-| [WidgetEditorCanvasComponent](Class.WidgetEditorCanvasComponent) | Visual authoring canvas for semantic zones and their widget grid items. |
-| [WidgetGridComponent](Class.WidgetGridComponent) | Generic configurable widget grid with local persistence. |
-| [WidgetGridDragDirective](Class.WidgetGridDragDirective) | Applies the shared widget-grid drag-preview configuration to an Angular CDK drag source. |
-| [WidgetGridItemComponent](Class.WidgetGridItemComponent) | Renders one editable widget-grid item including controls, ghost, placeholder, and resize feedback. |
-| [WidgetGridItemTemplate](Class.WidgetGridItemTemplate) | Marks the template used to render one concrete widget inside a widget grid. |
-| [WidgetGridResizeDirective](Class.WidgetGridResizeDirective) | Converts a pointer resize gesture into column/row spans snapped to the visible grid. |
-| [WidgetGridToolboxComponent](Class.WidgetGridToolboxComponent) | Renders the available widget selection independently from its owning surface. |
-| [WidgetManager](Class.WidgetManager) | Collects the widgets contributed under the [WIDGET](Variable.WIDGET) multi-token and registers them in the [WidgetRegistry](Class.WidgetRegistry), which stays the only store and the only order. A host may still add or drop widgets afterwards — a widget that only exists for one tenant, or one that a background capability check turns out to allow. |
-| [WidgetRegistry](Class.WidgetRegistry) | The in-memory widget store. It is the single source of order: widgets are published sorted by `order` and then by id, so a dashboard renders the same sequence no matter in which sequence the feature libraries were composed. |
-| [WidgetSummaryComponent](Class.WidgetSummaryComponent) | Presents one prominent widget value with a descriptive label, an optional unit and a hint. |
-| [WidgetViewDirective](Class.WidgetViewDirective) | Exposes the logical grid size of the surrounding widget to its own template, so a view can trade detail for space without knowing anything about the grid that placed it. |
 
 ## Interfaces
 
@@ -153,7 +132,6 @@ editUrl: false
 | [IActivityLogEntryContext](Interface.IActivityLogEntryContext) | Data provided to the caller's projected activity entry template. |
 | [IActivityLogLabels](Interface.IActivityLogLabels) | Labels the application can override for the shared activity view. |
 | [IActivityLogPage](Interface.IActivityLogPage) | One page of entries, ordered newest first by the caller's data source. |
-| [IActivityTextPart](Interface.IActivityTextPart) | One segment of a changed paragraph. |
 | [IAdvancedFilterGroup](Interface.IAdvancedFilterGroup) | An advanced filter group with nested rules or groups. |
 | [IAdvancedFilterRow](Interface.IAdvancedFilterRow) | Flattened advanced filter node with display metadata. |
 | [IAdvancedFilterRule](Interface.IAdvancedFilterRule) | A single advanced filter rule. |
@@ -190,8 +168,6 @@ editUrl: false
 | [IColorSelectedEvent](Interface.IColorSelectedEvent) | Event emitted when a color is selected. |
 | [IContentNavigationItem](Interface.IContentNavigationItem) | Describes a stable in-page destination exposed by a content navigation. |
 | [IContentNavigationViewportState](Interface.IContentNavigationViewportState) | - |
-| [IContextMenuContentContext](Interface.IContextMenuContentContext) | Template context supplied to declarative context-menu content. |
-| [IContextMenuOpenRequest](Interface.IContextMenuOpenRequest) | Describes one request to open a context menu at a viewport position. |
 | [IDateFilterRange](Interface.IDateFilterRange) | Date range resolved from a filter value. |
 | [IExpandableMultilineConfiguration](Interface.IExpandableMultilineConfiguration) | Configuration supplied by the consuming view. |
 | [IEyeDropperColorChange](Interface.IEyeDropperColorChange) | - |
@@ -205,7 +181,7 @@ editUrl: false
 | [IFloatingHostPosition](Interface.IFloatingHostPosition) | Position and size configuration for the floating host. |
 | [IFlowColumnExpansionPreference](Interface.IFlowColumnExpansionPreference) | Persistent expanded state for the columns of one flow board. |
 | [IFocusTargetMarker](Interface.IFocusTargetMarker) | Identifies a marked element in a focus target host. |
-| [IHasElementRef](Interface.IHasElementRef) | Represents any object that exposes a native element reference, which lets the hover-reveal directive accept Angular components that inject and expose their `ElementRef`. |
+| [IHasElementRef](Interface.IHasElementRef) | Represents any object that exposes a native element reference, which lets the match-width directive and the navigation collapse toggle accept Angular components that inject and expose their `ElementRef`. |
 | [IImagePreviewConfig](Interface.IImagePreviewConfig) | Configures image preview behavior and presentation. |
 | [IImagePreviewImage](Interface.IImagePreviewImage) | Describes an image or video rendered by the preview. |
 | [IImagePreviewLabels](Interface.IImagePreviewLabels) | Accessible labels used by image preview controls. |
@@ -231,36 +207,13 @@ editUrl: false
 | [ITourContributionStep](Interface.ITourContributionStep) | Describes one feature-owned step before its final tour anchor is namespaced. |
 | [IViewportClearanceReservation](Interface.IViewportClearanceReservation) | A live reservation that can be resized and released. |
 | [IVoiceSessionControlLabels](Interface.IVoiceSessionControlLabels) | Localized copy required by the voice-session control surface. |
-| [IWidget](Interface.IWidget) | One dashboard widget, contributed as plain data so any host can render the same registry: its identity and order, its reactive display text, the default placement and resize constraints it asks for, and the lazily loaded components that make up its faces. |
-| [IWidgetData](Interface.IWidgetData) | The data payload attached to one widget instance. A widget shell binds it into the child injector of the rendered view under `WIDGET_DATA`, which is how a view reads what its widget was configured with without the registry knowing the payload's shape. |
-| [IWidgetEditorCanvasZone](Interface.IWidgetEditorCanvasZone) | One semantic zone and the enabled widgets currently rendered on the editor canvas. |
-| [IWidgetGridItemDefinition](Interface.IWidgetGridItemDefinition) | One item a widget grid can place, with its text already resolved. It is the framework-free projection of an `IWidget`: `toWidgetGridItemDefinition(...)` derives it, and a host that has no widget registry at all can build it by hand. |
-| [IWidgetGridItemLayout](Interface.IWidgetGridItemLayout) | The persisted placement of one widget: where the user put it, how large they made it and whether they kept it visible. |
-| [IWidgetGridItemTemplateContext](Interface.IWidgetGridItemTemplateContext) | The context a widget grid hands to the template that renders one item. |
-| [IWidgetGridLabels](Interface.IWidgetGridLabels) | Resolved user-facing labels needed by the generic widget-grid editor. |
-| [IWidgetGridLayout](Interface.IWidgetGridLayout) | The versioned user configuration of one widget grid: the order of its zones and the placement of every widget the user has ever seen. |
-| [IWidgetGridResizePreview](Interface.IWidgetGridResizePreview) | The span a widget grid item would take if the user released the resize handle now. |
-| [IWidgetGridZoneDefinition](Interface.IWidgetGridZoneDefinition) | One semantic zone a widget grid renders, with its text already resolved. The layout algebra is i18n-agnostic on purpose: it receives finished strings and never a translation key, so nothing about a persisted layout depends on the language it was created in. |
-| [IWidgetGridZoneLayout](Interface.IWidgetGridZoneLayout) | The persisted ordering of one widget-grid zone. |
-| [IWidgetLayout](Interface.IWidgetLayout) | The default placement and the resize constraints contributed by one widget. A persisted user layout overrides the defaults without ever mutating the registered widget definition. |
-| [IWidgetManager](Interface.IWidgetManager) | The composition port of the widget infrastructure: it collects the widgets contributed through DI and lets a host add or drop widgets at runtime. Storage and ordering are delegated to the [IWidgetRegistry](Interface.IWidgetRegistry). |
-| [IWidgetRegistry](Interface.IWidgetRegistry) | The storage port of the widget infrastructure: it keeps the registered widgets and publishes them in registration-independent order. It holds definitions only — a user's placement of those widgets is a separate, persisted `IWidgetGridLayout`. |
-| [IWidgetSize](Interface.IWidgetSize) | The logical size of a widget inside its owning grid, in grid cells. A shell publishes it under `WIDGET_SIZE` so a widget view can adapt its density to the space it actually occupies. |
-| [IWidgetSizeCondition](Interface.IWidgetSizeCondition) | A size condition a widget template checks before it renders a density variant. Each axis is either an exact span or an inclusive [IWidgetSizeRange](Interface.IWidgetSizeRange); an omitted axis is unconstrained. |
-| [IWidgetSizeRange](Interface.IWidgetSizeRange) | An inclusive span range used by one axis of an [IWidgetSizeCondition](Interface.IWidgetSizeCondition). An omitted bound is unconstrained. |
-| [IWidgetSpanRange](Interface.IWidgetSpanRange) | The supported span range of one widget axis together with the span it starts out with. The same shape describes a contributed [IWidgetLayout](Interface.IWidgetLayout) and a reconciled [IWidgetGridItemDefinition](Interface.IWidgetGridItemDefinition), so a widget declares its constraints exactly once. |
-| [IWidgetViews](Interface.IWidgetViews) | The lazily loaded components of one widget: the face it normally shows and an optional back side a shell may flip to. Both are loaders rather than component references, so a dashboard only pays for the widgets it actually renders. |
-| [IWidgetVisualConfig](Interface.IWidgetVisualConfig) | Visual treatment applied by the shared widget shell. |
-| [IWidgetZone](Interface.IWidgetZone) | A page-neutral suggestion for a widget's initial semantic zone. Widgets contribute these descriptors dynamically, so a new contribution can introduce a zone without a central zone inventory. The consuming page owns the localized labels and decides whether or how to render a zone heading. |
 | [IWithTourDefinitionsOptions](Interface.IWithTourDefinitionsOptions) | Options for contributing one or more native Mosaik tour definitions. |
-| [IWithWidgetItemsOptions](Interface.IWithWidgetItemsOptions) | Options of `withWidgetItems(...)`. |
 
 ## Type Aliases
 
 | Type Alias | Description |
 | ------ | ------ |
 | [ActivityLogState](TypeAlias.ActivityLogState) | Lifecycle of a paged activity request. |
-| [ActivityTextParagraph](TypeAlias.ActivityTextParagraph) | Paragraph from a text comparison. |
 | [AdvancedFilterNode](TypeAlias.AdvancedFilterNode) | Advanced filter tree node. |
 | [AiAttention](TypeAlias.AiAttention) | Optional visual attention treatment for an AI-enhanced element. |
 | [AiBeamPalette](TypeAlias.AiBeamPalette) | Color palette rendered by an AI beam. |
@@ -287,7 +240,6 @@ editUrl: false
 | [FilterOperatorValue](TypeAlias.FilterOperatorValue) | Union type of all supported advanced filter operators. |
 | [FilterTypeValue](TypeAlias.FilterTypeValue) | Union type of all supported filter types. |
 | [FilterValues](TypeAlias.FilterValues) | Emitted filter values as a key-value record. |
-| [HoverRevealTarget](TypeAlias.HoverRevealTarget) | Union of every value the hover-reveal directive can observe: an Angular `ElementRef`, a raw `HTMLElement`, a component exposing an `elementRef`, or `null` to detach. |
 | [ICollectionTableFieldConfig](TypeAlias.ICollectionTableFieldConfig) | Data-table behavior for a collection field. |
 | [ImmersiveSessionPhase](TypeAlias.ImmersiveSessionPhase) | The caller-controlled preparation, connection, live or completion phase of a session. |
 | [ImmersiveSessionRailState](TypeAlias.ImmersiveSessionRailState) | Visibility and attachment state of an immersive session rail. |
@@ -295,8 +247,6 @@ editUrl: false
 | [InputSuggestionSource](TypeAlias.InputSuggestionSource) | Supplies options for a normalized whole-field query. The signal is aborted when the query is replaced, the suggestions close, or the owning directive is destroyed. |
 | [IntlLabelKey](TypeAlias.IntlLabelKey) | The string-valued property keys of an internationalization class — the labels an application may translate. |
 | [IntlTranslationMap](TypeAlias.IntlTranslationMap) | Maps the labels of an internationalization class onto the application's own translation keys. Every key must name an existing string property of the class, so a renamed label breaks the build instead of silently falling back to English. |
-| [LiveAudioWaveformMode](TypeAlias.LiveAudioWaveformMode) | Available waveform layout modes. |
-| [LiveAudioWaveformState](TypeAlias.LiveAudioWaveformState) | Visual and analysis states supported by the live audio waveform. |
 | [MapsSearchUrlFactory](TypeAlias.MapsSearchUrlFactory) | Builds the URL of a map search for an already assembled address query. |
 | [MapsValue](TypeAlias.MapsValue) | Everything [MapsPipe](Class.MapsPipe) can turn into a map query: a structured address or a single line of address text. |
 | [MarkdownRenderer](TypeAlias.MarkdownRenderer) | Partial renderer type for `marked`. |
@@ -307,7 +257,6 @@ editUrl: false
 | [TourFeature](TypeAlias.TourFeature) | Composable contribution to the shared tour runtime. |
 | [TourFeatureKind](TypeAlias.TourFeatureKind) | Feature kind supported by the root tour composition. |
 | [ViewportClearanceEdge](TypeAlias.ViewportClearanceEdge) | Viewport edge reserved by a visible surface. |
-| [WidgetFeatureKind](TypeAlias.WidgetFeatureKind) | The kinds of features `provideWidget(...)` accepts. The kind is multi: any number of feature libraries may contribute widgets. |
 
 ## Variables
 
@@ -328,14 +277,6 @@ editUrl: false
 | [NOT\_AVAILABLE\_TEXT](Variable.NOT_AVAILABLE_TEXT) | The text [NotAvailablePipe](Class.NotAvailablePipe) renders for a missing value. Defaults to the locale-neutral `n/a`; provide a translated string once the application knows its locale. |
 | [RAIL\_HOST](Variable.RAIL_HOST) | Resolves the generic coordinator shared by rail actions and rail content. |
 | [TourFeatureKinds](Variable.TourFeatureKinds) | Branded feature kinds supported by the root tour composition. |
-| [WIDGET](Variable.WIDGET) | The multi-provider token every feature library contributes its widgets to. `provideWidget(...)` collects the contributions and hands them to the [WidgetManager](Class.WidgetManager); contribute through `withWidgetItems(...)` rather than binding the token by hand. |
-| [WIDGET\_DATA](Variable.WIDGET_DATA) | The token a widget shell binds in the child injector of a rendered widget view, so the view can read the payload its widget was registered with. |
-| [WIDGET\_FLIP](Variable.WIDGET_FLIP) | Switches between the card's primary view and its settings. |
-| [WIDGET\_GRID\_LAYOUT\_CODEC](Variable.WIDGET_GRID_LAYOUT_CODEC) | The codec for a locally persisted widget-grid layout. It plugs straight into the user-preference port of `@pixel-brewery/ngpel-core/storage`. |
-| [WIDGET\_GRID\_LAYOUT\_VERSION](Variable.WIDGET_GRID_LAYOUT_VERSION) | The schema version of the persisted widget-grid layout. `WIDGET_GRID_LAYOUT_CODEC` migrates older payloads to it and rejects payloads it does not understand, so a stored layout never reaches the grid half-applied. |
-| [WIDGET\_SIZE](Variable.WIDGET_SIZE) | The token a widget shell binds to publish the logical grid size of the widget it renders, including a live resize preview. A view reads it through `WidgetViewDirective` and adapts its density to the space it actually has. |
-| [WIDGET\_TOUR\_TARGETS](Variable.WIDGET_TOUR_TARGETS) | Stable tour target keys exposed by widget shells and tour-aware widget views. |
-| [WidgetFeatureKinds](Variable.WidgetFeatureKinds) | The branded kind vocabulary of the widget entry point. |
 
 ## Functions
 
@@ -344,14 +285,12 @@ editUrl: false
 | [addAdvancedFilterNode](Function.addAdvancedFilterNode) | Adds a node to a target group. |
 | [buildFilterDefinitions](Function.buildFilterDefinitions) | Builds filter definitions by resolving [IFilterColumnBinding](Interface.IFilterColumnBinding) entries against column definitions. The column's `title` is used as the filter label. |
 | [byteSize](Function.byteSize) | Formats a byte count as a human readable size. |
-| [collectWidgetZones](Function.collectWidgetZones) | Derives the distinct zones the registered widgets ask for, ordered by the zone order and then by zone id. There is no global zone inventory: a new widget contribution introduces its zone by declaring it, and a zone disappears with the last widget that wanted it. |
 | [colorFromString](Function.colorFromString) | Derives a stable colour from text, so the same tenant, tag or user always shows the same tint without anybody storing a colour for it. |
 | [createActivityLogController](Function.createActivityLogController) | Owns paging and cancellation for one activity view. Create in the host's injection context. |
 | [createAdvancedFilterGroup](Function.createAdvancedFilterGroup) | Creates an advanced filter group. |
 | [createAdvancedFilterRule](Function.createAdvancedFilterRule) | Creates an advanced filter rule. |
 | [createCollectionExportSession](Function.createCollectionExportSession) | Creates the state of one export. Use it directly when a view already has a place for the export controls; otherwise open the export through `CollectionExportService`, which hands the session to the surface of the application. |
 | [createCollectionView](Function.createCollectionView) | Creates a signal-based collection-view model from a declarative configuration. |
-| [createDefaultWidgetGridLayout](Function.createDefaultWidgetGridLayout) | Creates the layout a user starts with, purely from what the zones and items contribute. |
 | [createFilterController](Function.createFilterController) | Creates the shared controller for list filter interactions. |
 | [createFlowColumnExpansionPreference](Function.createFlowColumnExpansionPreference) | Creates a local-storage-backed flow-column expansion preference. |
 | [createMarkdownExtensions](Function.createMarkdownExtensions) | The authored Markdown dialect that `@pixel-brewery/markdowner-core` adds on top of GitHub-flavored Markdown, rendered as Mosaik element compositions: `::: splits`, `::: callout`, `> [!TYPE]`, fenced code, `::: tabs`, `::: steps`, `::: details`, `::: button` and `::: card`. |
@@ -365,7 +304,6 @@ editUrl: false
 | [defineFlowCollectionView](Function.defineFlowCollectionView) | Defines a flow collection view with full type inference. |
 | [defineGalleryCollectionView](Function.defineGalleryCollectionView) | Defines a gallery collection view with full type inference. |
 | [defineTableCollectionView](Function.defineTableCollectionView) | Defines a table collection view with full type inference. |
-| [diffActivityText](Function.diffActivityText) | Compares two versions of a long text paragraph by paragraph and, within changed paragraphs, word by word. |
 | [escapeMarkdownAttribute](Function.escapeMarkdownAttribute) | Escapes an untrusted value for one HTML attribute of the generated markup. The ampersand is escaped first so the entities produced by the later replacements are not escaped a second time. Elements that treat their `text` attribute as plain content need exactly this single pass, because the HTML parser decodes the attribute once before the element ever sees it. |
 | [escapeMarkdownText](Function.escapeMarkdownText) | Escapes untrusted Markdown source for a `text` attribute that the receiving element renders as HTML (Mosaik elements put such values on screen through `unsafeHTML`). The HTML parser already consumes one level of escaping while parsing the attribute, so a single pass would hand live markup to the element. Escaping twice makes embedded HTML arrive as the literal characters a reader is supposed to see. |
 | [flattenAdvancedFilterTree](Function.flattenAdvancedFilterTree) | Flattens a filter tree for list-like rendering. |
@@ -381,9 +319,6 @@ editUrl: false
 | [isAdvancedFilterGroup](Function.isAdvancedFilterGroup) | Returns whether a node is a group. |
 | [isAdvancedFilterRule](Function.isAdvancedFilterRule) | Returns whether a node is a rule. |
 | [mapAiRailPromptSubmittedEvent](Function.mapAiRailPromptSubmittedEvent) | Maps an AI rail's Mosaik Prompt Box submission to its submitted text. |
-| [matchesWidgetSize](Function.matchesWidgetSize) | Evaluates whether a logical widget size satisfies an exact or ranged template condition. Both axes must match; an axis the condition omits is unconstrained. |
-| [moveWidgetGridItem](Function.moveWidgetGridItem) | Moves one widget into a zone at a position and renumbers both the zone it left and the zone it joined. Dropping a widget always shows it, which is what makes dragging one out of the toolbox the same gesture as moving one between zones. |
-| [moveWidgetGridZone](Function.moveWidgetGridZone) | Moves one zone to another position and renumbers the zone order. |
 | [provideAiRailComponentIntl](Function.provideAiRailComponentIntl) | Provides application-specific internationalization labels for the AI rail component. |
 | [provideCollectionExport](Function.provideCollectionExport) | Tells collection exports where to open. |
 | [provideColorSelectorComponentIntl](Function.provideColorSelectorComponentIntl) | Provides application-specific internationalization labels for the color selector component. |
@@ -392,19 +327,13 @@ editUrl: false
 | [providePageToolbarDefaults](Function.providePageToolbarDefaults) | Supplies application defaults for page toolbars. Individual toolbar inputs take precedence. |
 | [provideRailComponentIntl](Function.provideRailComponentIntl) | Provides application-specific internationalization labels for the rail component. |
 | [provideTour](Function.provideTour) | Provides the native tour runtime and composes feature-owned tour definitions. |
-| [provideWidget](Function.provideWidget) | Composes the widget infrastructure: the [WidgetRegistry](Class.WidgetRegistry) that stores and orders widgets, the [WidgetManager](Class.WidgetManager) that collects the contributed ones, and every contribution passed in. Call it once, in the application composition root. |
-| [reconcileWidgetGridLayout](Function.reconcileWidgetGridLayout) | Reconciles a stored layout with the zones and items that currently exist. |
 | [removeAdvancedFilterNode](Function.removeAdvancedFilterNode) | Removes a node from a tree. The root group is kept intact. |
 | [renderMarkdown](Function.renderMarkdown) | Renders untrusted GitHub-flavored Markdown into Mosaik element markup without raw HTML pass-through: embedded HTML degrades to literal text, every interpolated value is escaped for the attribute it lands in and only http(s) targets become links. |
 | [renderPlainMarkdown](Function.renderPlainMarkdown) | Renders untrusted GitHub-flavored Markdown to plain HTML. A dense preview wants a few clipped lines of text rather than the element compositions the default renderer builds, and a host's own HTML sanitizer stays active on this path because no custom elements are involved. |
-| [resizeWidgetGridItem](Function.resizeWidgetGridItem) | Grows or shrinks one widget by a number of grid cells, clamped to the constraints the widget itself declares. A resize gesture therefore never has to be validated by the pointer code: an over-long drag simply stops at the widget's own maximum. |
 | [resolveDeclarativeTourTargetElements](Function.resolveDeclarativeTourTargetElements) | Collects the first rendered element for every declarative tour target value. |
 | [resolveDynamicFormLayoutClasses](Function.resolveDynamicFormLayoutClasses) | Resolves semantic grid placement into statically discoverable Tailwind classes. |
 | [resolveMosaikSelectionValue](Function.resolveMosaikSelectionValue) | Resolves the string value selected by a Mosaik selector. |
-| [setWidgetGridItemEnabled](Function.setWidgetGridItemEnabled) | Shows or hides one widget while keeping its placement, so bringing it back puts it exactly where the user last had it. |
 | [toStopEventPropagationEvents](Function.toStopEventPropagationEvents) | Normalises the value bound to `ngpStopEventPropagation` into the shape the directive evaluates. |
-| [toWidgetGridItemDefinition](Function.toWidgetGridItemDefinition) | Projects a registered widget onto the framework-free item contract the layout algebra works with, resolving the widget's reactive text on the way. Calling it inside a `computed(...)` keeps the derived definitions in step with a title that arrives with a late translation. |
 | [translateIntl](Function.translateIntl) | Replaces the labels of an internationalization instance with the application's translations, resolved through Mosaik's translate service. |
 | [updateAdvancedFilterGroupCondition](Function.updateAdvancedFilterGroupCondition) | Updates a group condition. |
 | [withTourDefinitions](Function.withTourDefinitions) | Creates a composable feature contribution for native Mosaik tour definitions. |
-| [withWidgetItems](Function.withWidgetItems) | Contributes widgets to the dashboard. A feature library exports one such contribution; the composition root passes it to `provideWidget(...)`. |

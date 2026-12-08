@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { FloatingActionButtonComponent, IconNameDirective, TooltipDirective } from '@pixel-brewery/mosaik-elements-angular';
-import type { IHasElementRef } from '../../directives/hover-reveal-for/IHasElementRef';
+import type { IHasElementRef } from '../../directives/match-width/IHasElementRef';
 
 /**
  * Switches the application navigation between its labelled and icon-only forms.

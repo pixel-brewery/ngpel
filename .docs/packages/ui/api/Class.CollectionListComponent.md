@@ -56,14 +56,31 @@ Renders full-width Mosaik rows and holds the footer inside the list.
 ### contextMenu
 
 ```ts
-readonly contextMenu: InputSignal<
-  | ContextMenuComponent<T>
-| undefined>;
+readonly contextMenu: InputSignal<ContextMenuComponent | ContextMenuElement | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:317](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L317)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:340](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L340)
 
-Adds an actions button and right-click handling to each managed row.
+The Mosaik context menu of the managed rows: a template reference to a `mosaik-context-menu`, or the element.
+Supplying one opts into managed rows and gives each row an actions button that opens the menu on click, also for
+touch. Outside compact mode a right click, the context menu key or Shift+F10 on a row opens it as well. The menu
+reports the item of the row it opens for, so its content follows that item through an
+`ng-template[mosaikContextMenuContent]` inside its `mosaik-menu`.
+
+#### Example
+
+```html
+<ngp-collection-list [items]="files" [listLabel]="'Files'" [contextMenu]="fileMenu">
+  <ng-template ngpCollectionListItem let-file>{{ file.name }}</ng-template>
+</ngp-collection-list>
+<mosaik-context-menu #fileMenu>
+  <mosaik-menu>
+    <ng-template [mosaikContextMenuContent]="files" let-file>
+      <mosaik-menu-item [label]="'Rename ' + file.name" (activated)="rename(file)" />
+    </ng-template>
+  </mosaik-menu>
+</mosaik-context-menu>
+```
 
 ***
 
@@ -73,7 +90,7 @@ Adds an actions button and right-click handling to each managed row.
 readonly contextMenuLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:320](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L320)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:343](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L343)
 
 Label for each visible context-menu trigger.
 
@@ -85,7 +102,7 @@ Label for each visible context-menu trigger.
 protected readonly emptyTemplate: Signal<TemplateRef<unknown> | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:353](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L353)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:376](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L376)
 
 Caller-provided empty-state template.
 
@@ -145,7 +162,7 @@ Replaces rows with loading placeholders and marks the list as busy.
 readonly itemActivated: OutputEmitterRef<T>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:323](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L323)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:346](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L346)
 
 Emits the item activated in managed-row mode.
 
@@ -183,7 +200,7 @@ protected readonly itemTemplate: Signal<
 | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:342](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L342)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:365](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L365)
 
 Caller-provided row template.
 
@@ -219,7 +236,7 @@ Accessible name of the scrolling result list.
 protected readonly managedRows: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:326](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L326)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:349](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L349)
 
 Supplying a context menu opts into the managed Mosaik row contract.
 
@@ -231,7 +248,7 @@ Supplying a context menu opts into the managed Mosaik row contract.
 readonly menuOptionActivated: OutputEmitterRef<ICollectionListMenuSelection>;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:334](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L334)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:357](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L357)
 
 Emits the menu and option identifiers activated by the user.
 
@@ -281,7 +298,7 @@ protected onMenuOptionActivated(
 ): void;
 ```
 
-Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:367](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L367)
+Defined in: [libs/ui/src/components/collection-list/CollectionListComponent.ts:390](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/collection-list/CollectionListComponent.ts#L390)
 
 Emits one menu selection and closes its dropdown.
 
