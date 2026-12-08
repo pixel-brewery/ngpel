@@ -1,3 +1,9 @@
+## 0.0.46 (2026-12-08)
+
+### 🚀 Features
+
+- **ui:** move to Mosaik 0.1.250 and hand the shared items, text diff and widget grid over ([#65](https://github.com/pixel-brewery/ngpel/pull/65))
+
 ## 0.0.45 (2026-12-07)
 
 This was a version bump only, there were no code changes.
