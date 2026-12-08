@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import {
     ButtonComponent,
+    type ContextMenuComponent,
     DividerComponent,
     DropDownButtonComponent,
     IconComponent,
@@ -25,10 +26,9 @@ import {
     MenuItemComponent,
     SkeletonComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
-import type { Variant } from '@pixel-brewery/mosaik-elements-foundation';
+import { ContextMenuTriggerDirective, ContextMenuValueDirective } from '@pixel-brewery/mosaik-elements-angular/cdk/context-menu';
+import type { ContextMenuElement, Variant } from '@pixel-brewery/mosaik-elements-foundation';
 import { StopEventPropagationDirective } from '../../directives/stop-event-propagation/StopEventPropagationDirective';
-import type { ContextMenuComponent } from '../context-menu/ContextMenuComponent';
-import { ContextMenuTriggerDirective } from '../context-menu/ContextMenuTriggerDirective';
 import { CollectionListEmptyDirective } from './CollectionListEmptyDirective';
 import { CollectionListItemDirective } from './CollectionListItemDirective';
 import type { ICollectionListItemContext } from './ICollectionListItemContext';
@@ -56,6 +56,7 @@ import type { ICollectionListMenuSelection } from './ICollectionListMenuSelectio
     imports: [
         ButtonComponent,
         ContextMenuTriggerDirective,
+        ContextMenuValueDirective,
         DividerComponent,
         DropDownButtonComponent,
         IconComponent,
@@ -176,8 +177,8 @@ import type { ICollectionListMenuSelection } from './ICollectionListMenuSelectio
                             [value]="item"
                             [attr.data-ngp-collection-item]="itemKey()(item)"
                             [attr.test-id]="itemTestIdPrefix() ? itemTestIdPrefix() + '-' + itemKey()(item) : null"
-                            [ngpContextMenuTriggerFor]="compact() ? undefined : contextMenu()"
-                            [ngpContextMenuValue]="item"
+                            [mosaikContextMenuFor]="compact() ? null : contextMenu()"
+                            [mosaikContextMenuValue]="item"
                             (click)="itemActivated.emit(item)"
                         >
                             <div class="ngp-collection-row" [class.gap-2]="compact()">
@@ -193,10 +194,9 @@ import type { ICollectionListMenuSelection } from './ICollectionListMenuSelectio
                                         [label]="compact() ? undefined : contextMenuLabel()"
                                         [iconName]="compact() ? 'moreHorizontal' : undefined"
                                         [attr.aria-label]="compact() ? contextMenuLabel() : null"
-                                        [ngpStopEventPropagation]="compact()"
-                                        [ngpContextMenuTriggerFor]="context"
-                                        [ngpContextMenuValue]="item"
-                                        [ngpContextMenuOpenOnClick]="true"
+                                        [ngpStopEventPropagation]="compact() ? true : ['click']"
+                                        [mosaikContextMenuFor]="context"
+                                        [mosaikContextMenuOpenOnClick]="true"
                                     />
                                 }
                             </div>
@@ -313,8 +313,31 @@ export class CollectionListComponent<T> {
     /** Gives each item a Mosaik row. Project its contents rather than a list item when enabled. */
     public readonly useManagedRows = input(false);
 
-    /** Adds an actions button and right-click handling to each managed row. */
-    public readonly contextMenu = input<ContextMenuComponent<T>>();
+    /**
+     * The Mosaik context menu of the managed rows: a template reference to a `mosaik-context-menu`, or the element.
+     * Supplying one opts into managed rows and gives each row an actions button that opens the menu on click, also for
+     * touch. Outside compact mode a right click, the context menu key or Shift+F10 on a row opens it as well. The menu
+     * reports the item of the row it opens for, so its content follows that item through an
+     * `ng-template[mosaikContextMenuContent]` inside its `mosaik-menu`.
+     *
+     * @example
+     * ```html
+     * <ngp-collection-list [items]="files" [listLabel]="'Files'" [contextMenu]="fileMenu">
+     *   <ng-template ngpCollectionListItem let-file>{{ file.name }}</ng-template>
+     * </ngp-collection-list>
+     * <mosaik-context-menu #fileMenu>
+     *   <mosaik-menu>
+     *     <ng-template [mosaikContextMenuContent]="files" let-file>
+     *       <mosaik-menu-item [label]="'Rename ' + file.name" (activated)="rename(file)" />
+     *     </ng-template>
+     *   </mosaik-menu>
+     * </mosaik-context-menu>
+     * ```
+     *
+     * @public
+     * @readonly
+     */
+    public readonly contextMenu: InputSignal<ContextMenuComponent | ContextMenuElement | undefined> = input<ContextMenuComponent | ContextMenuElement>();
 
     /** Label for each visible context-menu trigger. */
     public readonly contextMenuLabel = input('Item actions');

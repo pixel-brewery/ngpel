@@ -2,9 +2,9 @@
 
 import { type ComponentRef, computed, DestroyRef, Directive, ElementRef, ErrorHandler, inject, input, output, signal, ViewContainerRef } from '@angular/core';
 import { groupTextSuggestionOptions } from '@pixel-brewery/mosaik-elements';
-import type { ITextSuggestionMenuState } from '../../components/text-suggestions/ITextSuggestionMenuState';
-import { TextSuggestionMenuComponent } from '../../components/text-suggestions/TextSuggestionMenuComponent';
+import { SuggestionMenuComponent } from '@pixel-brewery/mosaik-elements-angular/components/text-suggestions';
 import type { InputSuggestionSource } from './InputSuggestionSource';
+import type { ITextSuggestionMenuState } from './ITextSuggestionMenuState';
 import type { ITextSuggestionMessages } from './ITextSuggestionMessages';
 import type { ITextSuggestionOption } from './ITextSuggestionOption';
 
@@ -21,8 +21,8 @@ const EDITOR_ATTRIBUTES = ['role', 'aria-autocomplete', 'aria-haspopup', 'aria-e
 let nextMenuId = 0;
 
 /**
- * Adds whole-field suggestions to an editable input. Selection emits the original option;
- * the caller owns writing the selected value to its form.
+ * Adds whole-field suggestions to an editable input, shown in Mosaik's `mosaik-suggestion-menu`.
+ * Selection emits the original option; the caller owns writing the selected value to its form.
  *
  * @public
  */
@@ -46,7 +46,7 @@ export class InputSuggestionsDirective<TOption extends ITextSuggestionOption = I
     private readonly _errorHandler = inject(ErrorHandler);
     private readonly _state = signal<ITextSuggestionMenuState<TOption> | null>(null);
     private readonly _keyListener = (event: KeyboardEvent): void => this.onKeydown(event);
-    private _menu: ComponentRef<TextSuggestionMenuComponent> | null = null;
+    private _menu: ComponentRef<SuggestionMenuComponent> | null = null;
     private _request: AbortController | null = null;
     private _timer: ReturnType<typeof globalThis.setTimeout> | null = null;
     private _editor: ISuggestionEditor | null = null;
@@ -148,7 +148,7 @@ export class InputSuggestionsDirective<TOption extends ITextSuggestionOption = I
         this.cancelRequest();
         this._state.set(null);
         this.synchronizeEditorAria();
-        this._menu?.instance.close();
+        this._menu?.instance.hide();
     }
 
     protected onFocusIn(event: Event): void {
@@ -198,8 +198,8 @@ export class InputSuggestionsDirective<TOption extends ITextSuggestionOption = I
             event.stopPropagation();
             const delta = event.key === 'ArrowDown' ? 1 : -1;
             const selectedIndex = (state.selectedIndex + delta + state.items.length) % state.items.length;
+            // The menu scrolls the highlighted option into view itself.
             this.show({ ...state, selectedIndex });
-            this._menu?.instance.optionElement(selectedIndex)?.scrollIntoView?.({ block: 'nearest' });
         } else if (event.key === 'Enter') {
             event.preventDefault();
             event.stopPropagation();
@@ -233,18 +233,35 @@ export class InputSuggestionsDirective<TOption extends ITextSuggestionOption = I
     private show(state: ITextSuggestionMenuState<TOption>): void {
         this._state.set(state);
 
+        const menu = this.menu();
+        const element = menu.elementRef.nativeElement;
+        const messages = this.messages();
+        element.attribution = this.attribution() ?? '';
+        // The menu owns its intl instance; `show` re-renders it with these labels.
+        element.intl.label = messages.label ?? element.intl.label;
+        element.intl.loading = messages.loading;
+        element.intl.empty = messages.empty;
+        element.intl.error = messages.error;
+        this.synchronizeEditorAria();
+
+        // A state without a trigger match opens the menu in whole-field mode; the options render asynchronously.
+        void Promise.resolve(menu.show(this._host, state))
+            .then(() => {
+                if (!this._destroyRef.destroyed && this._state() === state) {
+                    this.synchronizeEditorAria();
+                }
+            })
+            .catch((reason: unknown) => this._errorHandler.handleError(reason));
+    }
+
+    private menu(): SuggestionMenuComponent {
         if (!this._menu) {
-            this._menu = this._container.createComponent(TextSuggestionMenuComponent);
-            this._menu.instance.selected.subscribe((index) => this.select(index));
+            this._menu = this._container.createComponent(SuggestionMenuComponent);
+            this._menu.instance.elementRef.nativeElement.menuId = this.menuId;
+            this._menu.instance.suggestionChosen.subscribe(({ index }) => this.select(index));
         }
 
-        this._menu.setInput('state', state);
-        this._menu.setInput('messages', this.messages());
-        this._menu.setInput('attribution', this.attribution());
-        this._menu.setInput('menuId', this.menuId);
-        this._menu.changeDetectorRef.detectChanges();
-        this.synchronizeEditorAria();
-        this._menu.instance.open(this._host);
+        return this._menu.instance;
     }
 
     private select(index: number): void {
@@ -305,14 +322,14 @@ export class InputSuggestionsDirective<TOption extends ITextSuggestionOption = I
             editor.removeAttribute('aria-activedescendant');
         }
 
-        const listbox = this._menu?.instance.listboxElement();
+        const listbox = state ? this._menu?.instance.listElement() : null;
         if (state && listbox && listbox.getRootNode() !== editor.getRootNode()) {
-            // ID references alone do not cross a Mosaik textbox's shadow root.
+            // ID references alone do not cross a Mosaik textbox's shadow root or reach the menu's portal.
             if ('ariaControlsElements' in editor) {
                 editor.ariaControlsElements = [listbox];
             }
             if ('ariaActiveDescendantElement' in editor) {
-                editor.ariaActiveDescendantElement = this._menu?.instance.optionElement(state.selectedIndex) ?? null;
+                editor.ariaActiveDescendantElement = state.items.length ? (this._menu?.instance.optionElement(state.selectedIndex) ?? null) : null;
             }
         }
     }

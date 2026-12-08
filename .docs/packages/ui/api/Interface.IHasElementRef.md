@@ -5,10 +5,10 @@ editUrl: false
 ---
 # Interface: IHasElementRef
 
-Defined in: [libs/ui/src/directives/hover-reveal-for/IHasElementRef.ts:13](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/hover-reveal-for/IHasElementRef.ts#L13)
+Defined in: libs/ui/src/directives/match-width/IHasElementRef.ts:13
 
-Represents any object that exposes a native element reference, which lets the hover-reveal
-directive accept Angular components that inject and expose their `ElementRef`.
+Represents any object that exposes a native element reference, which lets the match-width
+directive and the navigation collapse toggle accept Angular components that inject and expose their `ElementRef`.
 
 ## Properties
 
@@ -18,6 +18,6 @@ directive accept Angular components that inject and expose their `ElementRef`.
 readonly elementRef: ElementRef<HTMLElement>;
 ```
 
-Defined in: [libs/ui/src/directives/hover-reveal-for/IHasElementRef.ts:19](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/hover-reveal-for/IHasElementRef.ts#L19)
+Defined in: libs/ui/src/directives/match-width/IHasElementRef.ts:19
 
 The element reference of the object.

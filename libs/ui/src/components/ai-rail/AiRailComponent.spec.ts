@@ -31,6 +31,9 @@ vi.mock('@pixel-brewery/mosaik-elements-angular', () => ({
     TypographyDirective: class TypographyDirective {},
 }));
 
+vi.mock('@pixel-brewery/mosaik-elements-angular/cdk/typewriter', () => ({
+    TypewriterDirective: class TypewriterDirective {},
+}));
 vi.mock('../../directives/voice-recorder/VoiceRecorderDirective', () => ({
     VoiceRecorderDirective: class VoiceRecorderDirective {},
 }));

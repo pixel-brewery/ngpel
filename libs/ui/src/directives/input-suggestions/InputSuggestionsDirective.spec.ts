@@ -1,17 +1,12 @@
 import { ElementRef, signal, ViewContainerRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ITextSuggestionMenuState } from '../../components/text-suggestions/ITextSuggestionMenuState';
 import type { InputSuggestionSource } from './InputSuggestionSource';
 import { InputSuggestionsDirective } from './InputSuggestionsDirective';
+import type { ITextSuggestionMenuState } from './ITextSuggestionMenuState';
 
-vi.mock('@pixel-brewery/mosaik-elements-angular', () => ({
-    IconNameDirective: class IconNameDirective {},
-    MenuComponent: class MenuComponent {},
-    MenuItemComponent: class MenuItemComponent {},
-    MenuItemGroupComponent: class MenuItemGroupComponent {},
-    PopupComponent: class PopupComponent {},
-    TextComponent: class TextComponent {},
+vi.mock('@pixel-brewery/mosaik-elements-angular/components/text-suggestions', () => ({
+    SuggestionMenuComponent: class SuggestionMenuComponent {},
 }));
 
 interface ISuggestionLifecycle {
@@ -46,9 +41,42 @@ describe('InputSuggestionsDirective', () => {
 
         // Assert
         expect(source).toHaveBeenCalledWith('alpha beta', expect.any(AbortSignal));
-        expect(state()?.items).toEqual([ALPHA]);
-        expect(menu.setInput).toHaveBeenCalledWith('messages', MESSAGES);
-        expect(menu.setInput).toHaveBeenCalledWith('attribution', 'Source attribution');
+        expect(menu.instance.show).toHaveBeenLastCalledWith(host, { items: [ALPHA], selectedIndex: 0, loading: false, error: false });
+        expect(menu.element.intl).toEqual(MESSAGES);
+        expect(menu.element.attribution).toBe('Source attribution');
+    });
+
+    it('gives the Mosaik menu the stable menu ID that the editor ARIA references', async () => {
+        // Arrange
+        const { directive, host, menu } = createDirective(() => [ALPHA, BETA]);
+        host.value = 'query';
+
+        // Act
+        directive.refresh();
+        await vi.advanceTimersByTimeAsync(300);
+
+        // Assert
+        expect(menu.element.menuId).toBe(directive.menuId);
+        expect(host.getAttribute('aria-controls')).toBe(directive.menuId);
+        expect(host.getAttribute('aria-activedescendant')).toBe(`${directive.menuId}-option-0`);
+    });
+
+    it('hides the Mosaik menu on Escape', async () => {
+        // Arrange
+        const { directive, host, menu } = createDirective(() => [ALPHA]);
+        host.value = 'query';
+        directive.refresh();
+        await vi.advanceTimersByTimeAsync(300);
+
+        // Act
+        const escape = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
+        host.dispatchEvent(escape);
+
+        // Assert
+        expect(escape.defaultPrevented).toBe(true);
+        expect(menu.instance.hide).toHaveBeenCalledOnce();
+        expect(directive.isOpen()).toBe(false);
+        expect(host.hasAttribute('aria-controls')).toBe(false);
     });
 
     it('aborts an older lookup and ignores its eventual result', async () => {
@@ -98,10 +126,11 @@ describe('InputSuggestionsDirective', () => {
     });
 
     it('keeps keyboard and pointer selection in the visual group order', async () => {
+        // Arrange
         const location = { key: 'location', label: 'Locations' };
         const first = { ...ALPHA, group: location };
         const secondInGroup = { id: 'alternate', label: 'Alternate', value: 'alternate', group: location };
-        const { directive, host, state, activate } = createDirective(() => [first, BETA, secondInGroup]);
+        const { directive, host, state, choose } = createDirective(() => [first, BETA, secondInGroup]);
         const selected = vi.fn();
         directive.selected.subscribe(selected);
         host.value = 'query';
@@ -112,14 +141,16 @@ describe('InputSuggestionsDirective', () => {
         expect(state()?.selectedIndex).toBe(1);
         expect(state()?.items).toEqual([first, secondInGroup, BETA]);
 
-        activate(1);
+        // Act
+        choose(1);
 
+        // Assert
         expect(selected).toHaveBeenCalledWith(secondInGroup);
     });
 
-    it('uses the same selection path for activated menu items', async () => {
+    it('uses the same selection path for suggestions chosen in the menu', async () => {
         // Arrange
-        const { directive, host, activate } = createDirective(() => [ALPHA]);
+        const { directive, host, choose } = createDirective(() => [ALPHA]);
         const selected = vi.fn();
         directive.selected.subscribe(selected);
         host.value = 'query';
@@ -127,7 +158,7 @@ describe('InputSuggestionsDirective', () => {
         await vi.advanceTimersByTimeAsync(300);
 
         // Act
-        activate(0);
+        choose(0);
 
         // Assert
         expect(selected).toHaveBeenCalledWith(ALPHA);
@@ -175,19 +206,21 @@ describe('InputSuggestionsDirective', () => {
 
 function createDirective(source: InputSuggestionSource<typeof ALPHA>) {
     const host = document.createElement('input');
-    let activate!: (index: number) => void;
+    let choose!: (detail: { index: number }) => void;
     let currentState: ITextSuggestionMenuState | undefined;
+    const element = { menuId: '', attribution: '', intl: { label: 'Suggestions', loading: '', empty: '', error: '' } };
     const menu = {
+        element,
         destroy: vi.fn(),
-        setInput: vi.fn((name: string, value: unknown) => {
-            if (name === 'state') currentState = value as ITextSuggestionMenuState;
-        }),
-        changeDetectorRef: { detectChanges: vi.fn() },
         instance: {
-            selected: { subscribe: (listener: (index: number) => void) => (activate = listener) },
-            open: vi.fn(),
-            close: vi.fn(),
-            listboxElement: vi.fn().mockReturnValue(null),
+            elementRef: new ElementRef(element),
+            suggestionChosen: { subscribe: (listener: (detail: { index: number }) => void) => (choose = listener) },
+            show: vi.fn((_anchor: HTMLElement, state: ITextSuggestionMenuState) => {
+                currentState = state;
+                return Promise.resolve();
+            }),
+            hide: vi.fn(),
+            listElement: vi.fn().mockReturnValue(null),
             optionElement: vi.fn().mockReturnValue(null),
         },
     };
@@ -204,5 +237,5 @@ function createDirective(source: InputSuggestionSource<typeof ALPHA>) {
         attribution: { value: signal('Source attribution') },
     });
 
-    return { directive, host, menu, state: () => currentState, activate: (index: number) => activate(index) };
+    return { directive, host, menu, state: () => currentState, choose: (index: number) => choose({ index }) };
 }
