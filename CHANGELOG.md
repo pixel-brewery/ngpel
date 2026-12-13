@@ -1,3 +1,13 @@
+## 0.0.47 (2026-12-13)
+
+### 🚀 Features
+
+- ⚠️  **ui:** decouple ngpel-ui from ngpel-mvp, add the showcase and move to Mosaik 0.1.255 ([#71](https://github.com/pixel-brewery/ngpel/pull/71))
+
+### ⚠️  Breaking Changes
+
+- **ui:** decouple ngpel-ui from ngpel-mvp, add the showcase and move to Mosaik 0.1.255  ([#71](https://github.com/pixel-brewery/ngpel/pull/71))
+
 ## 0.0.46 (2026-12-08)
 
 ### 🚀 Features
