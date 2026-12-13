@@ -17,7 +17,7 @@ describe(createActivityLogController.name, () => {
             .mockReturnValueOnce(of({ items: [4, 3], total: 5 }));
         const controller = TestBed.runInInjectionContext(() => createActivityLogController<number>({ loadPage, itemKey: (id) => id, pageSize: 2 }));
         controller.ensureLoaded();
-        controller.loadMoreCommand.execute();
+        controller.loadMore();
 
         // Act
         controller.refresh();
@@ -30,6 +30,39 @@ describe(createActivityLogController.name, () => {
         ]);
         expect(controller.entries()).toEqual([4, 3, 2, 1, 0]);
         expect(controller.hasMore()).toBe(false);
+    });
+
+    it('reloads the first page and replaces previously loaded pages', () => {
+        // Arrange
+        const loadPage = vi
+            .fn()
+            .mockReturnValueOnce(of({ items: [3, 2], total: 4 }))
+            .mockReturnValueOnce(of({ items: [1, 0], total: 4 }))
+            .mockReturnValueOnce(of({ items: [5], total: 1 }));
+        const controller = TestBed.runInInjectionContext(() => createActivityLogController<number>({ loadPage, itemKey: (id) => id, pageSize: 2 }));
+        controller.ensureLoaded();
+        controller.loadMore();
+
+        // Act
+        controller.reload();
+
+        // Assert
+        expect(controller.entries()).toEqual([5]);
+        expect(controller.state()).toBe('loaded');
+        expect(controller.hasMore()).toBe(false);
+    });
+
+    it('ignores a next-page request before the first page has loaded', () => {
+        // Arrange
+        const loadPage = vi.fn();
+        const controller = TestBed.runInInjectionContext(() => createActivityLogController<number>({ loadPage, itemKey: (id) => id }));
+
+        // Act
+        controller.loadMore();
+
+        // Assert
+        expect(loadPage).not.toHaveBeenCalled();
+        expect(controller.moreState()).toBe('idle');
     });
 
     it('cancels the previous scope before accepting entries from a new scope', () => {

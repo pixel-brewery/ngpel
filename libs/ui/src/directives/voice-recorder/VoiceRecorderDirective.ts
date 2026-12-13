@@ -48,6 +48,8 @@ type MosaikRecorderState = 'idle' | 'paused' | 'recording' | 'stopped';
  * The directive keeps ownership of the recording in the core services while Mosaik renders the controls.
  * A completed transcription is appended to the surrounding Prompt Box and announced through
  * its normal input event so existing value accessors and listeners observe the dictated text.
+ * The application provides the recorder and the input devices: `provideAudioRecorder(...)` with a
+ * transcriber, and `provideAudioInputDevices()`.
  *
  * @example
  * ```html

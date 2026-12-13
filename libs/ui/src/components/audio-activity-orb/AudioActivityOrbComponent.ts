@@ -320,7 +320,7 @@ export class AudioActivityOrbComponent {
      * @public
      * @readonly
      */
-    public readonly iconName: InputSignal<string> = input<string>('mic');
+    public readonly iconName: InputSignal<string> = input<string>('microphone');
 
     /**
      * Externally owned stream visualized by the embedded waveform.

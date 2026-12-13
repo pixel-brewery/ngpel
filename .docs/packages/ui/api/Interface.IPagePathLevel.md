@@ -5,21 +5,21 @@ editUrl: false
 ---
 # Interface: IPagePathLevel
 
-Defined in: [libs/ui/src/components/page-path/IPagePathLevel.ts:4](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-path/IPagePathLevel.ts#L4)
+Defined in: [libs/ui/src/components/page-path/IPagePathLevel.ts:2](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-path/IPagePathLevel.ts#L2)
 
 One level of a page path. The last level names the current page.
 
 ## Properties
 
-### command?
+### disabled?
 
 ```ts
-readonly command?: Command<void> | null;
+readonly disabled?: boolean;
 ```
 
 Defined in: [libs/ui/src/components/page-path/IPagePathLevel.ts:8](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-path/IPagePathLevel.ts#L8)
 
-Optional navigation command for a parent level.
+Keeps a navigable parent level visible but unavailable.
 
 ***
 
@@ -29,6 +29,18 @@ Optional navigation command for a parent level.
 readonly label: string;
 ```
 
-Defined in: [libs/ui/src/components/page-path/IPagePathLevel.ts:6](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-path/IPagePathLevel.ts#L6)
+Defined in: [libs/ui/src/components/page-path/IPagePathLevel.ts:4](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-path/IPagePathLevel.ts#L4)
 
 Display label supplied by the feature.
+
+***
+
+### navigate?
+
+```ts
+readonly navigate?: (() => void) | null;
+```
+
+Defined in: [libs/ui/src/components/page-path/IPagePathLevel.ts:6](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-path/IPagePathLevel.ts#L6)
+
+Navigates to this parent level; a level without it is shown as plain text.

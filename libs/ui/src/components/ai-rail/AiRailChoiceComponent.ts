@@ -1,7 +1,6 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, input, type InputSignal } from '@angular/core';
-import type { Command } from '@pixel-brewery/ngpel-mvp';
+import { ChangeDetectionStrategy, Component, input, output, type InputSignal, type OutputEmitterRef } from '@angular/core';
 import { AiRailChoiceType, type AiRailChoiceType as AiRailChoiceTypeValue } from './AiRailChoiceType';
 import type { IAiRailChoiceConfigurationField } from './IAiRailChoiceConfigurationField';
 
@@ -105,16 +104,28 @@ export class AiRailChoiceComponent {
     public readonly configurationSwapLabel = input('Swap values');
 
     /**
-     * Feature-owned operation executed by the rail.
+     * Whether the feature currently refuses this choice; the rail disables it and does not run it.
      *
      * @public
      * @readonly
      */
-    public readonly executeCommand: InputSignal<Command<string> | undefined> = input<Command<string>>();
+    public readonly disabled: InputSignal<boolean> = input(false);
 
-    /** Feature-owned operation executed with the selected configuration values. */
-    public readonly configurationExecuteCommand: InputSignal<Command<Readonly<Record<string, string>>> | undefined> =
-        input<Command<Readonly<Record<string, string>>>>();
+    /**
+     * Emits the normalized prompt when the rail runs a prompt or action choice; action choices emit an empty prompt.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly execute: OutputEmitterRef<string> = output<string>();
+
+    /**
+     * Emits the selected configuration values when the rail runs a configurable choice.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly configurationExecute: OutputEmitterRef<Readonly<Record<string, string>>> = output<Readonly<Record<string, string>>>();
 
     // #endregion
 }

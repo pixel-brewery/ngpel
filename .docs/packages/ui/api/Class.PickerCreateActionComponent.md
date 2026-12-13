@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: PickerCreateActionComponent
 
-Defined in: [libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts:35](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts#L35)
+Defined in: [libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts:34](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts#L34)
 
 Sticky primary action rendered above an entity picker list.
 
@@ -23,15 +23,27 @@ new PickerCreateActionComponent(): PickerCreateActionComponent;
 
 ## Properties
 
-### createCommand
+### create
 
 ```ts
-readonly createCommand: InputSignal<Command<void>>;
+readonly create: OutputEmitterRef<void>;
 ```
 
-Defined in: [libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts:52](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts#L52)
+Defined in: [libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts:59](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts#L59)
 
-Command opening the entity create workflow.
+Emits when the user requests the entity create workflow.
+
+***
+
+### disabled
+
+```ts
+readonly disabled: InputSignal<boolean>;
+```
+
+Defined in: [libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts:51](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts#L51)
+
+Whether the create action is currently unavailable.
 
 ***
 
@@ -41,6 +53,28 @@ Command opening the entity create workflow.
 readonly label: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts:44](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts#L44)
+Defined in: [libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts:43](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts#L43)
 
 Label describing the entity create action.
+
+## Methods
+
+### onCreate()
+
+```ts
+protected onCreate(event): void;
+```
+
+Defined in: [libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts:79](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/picker-create-action/PickerCreateActionComponent.ts#L79)
+
+Requests the create workflow without letting the click reach the picker that hosts the action.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `event` | `Event` | The click on the create button. |
+
+#### Returns
+
+`void`

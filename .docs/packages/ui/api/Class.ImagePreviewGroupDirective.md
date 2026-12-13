@@ -38,14 +38,18 @@ Optional preview behavior overrides.
 ### ngpImagePreviewGroup
 
 ```ts
-readonly ngpImagePreviewGroup: InputSignal<
+readonly ngpImagePreviewGroup: InputSignalWithTransform<
+  | readonly IImagePreviewImage[]
+  | undefined,
+  | ""
   | readonly IImagePreviewImage[]
 | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/image-preview/ImagePreviewGroupDirective.ts:44](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/image-preview/ImagePreviewGroupDirective.ts#L44)
+Defined in: [libs/ui/src/components/image-preview/ImagePreviewGroupDirective.ts:45](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/image-preview/ImagePreviewGroupDirective.ts#L45)
 
-Optional image collection replacing descendant Mosaik image metadata.
+Optional image collection replacing descendant Mosaik image metadata. The bare attribute
+(`<div ngpImagePreviewGroup>`) previews the descendant images.
 
 ## Methods
 
@@ -55,7 +59,7 @@ Optional image collection replacing descendant Mosaik image metadata.
 protected openClickedImage(event): void;
 ```
 
-Defined in: [libs/ui/src/components/image-preview/ImagePreviewGroupDirective.ts:57](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/image-preview/ImagePreviewGroupDirective.ts#L57)
+Defined in: [libs/ui/src/components/image-preview/ImagePreviewGroupDirective.ts:63](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/image-preview/ImagePreviewGroupDirective.ts#L63)
 
 Opens the clicked descendant image and its siblings.
 

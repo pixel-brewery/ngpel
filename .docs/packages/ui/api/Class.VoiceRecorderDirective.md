@@ -5,13 +5,15 @@ editUrl: false
 ---
 # Class: VoiceRecorderDirective
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:72](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L72)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:74](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L74)
 
 Connects the Mosaik prompt box voice controls to the audio recorder and transcriber of `ngpel-core`.
 
 The directive keeps ownership of the recording in the core services while Mosaik renders the controls.
 A completed transcription is appended to the surrounding Prompt Box and announced through
 its normal input event so existing value accessors and listeners observe the dictated text.
+The application provides the recorder and the input devices: `provideAudioRecorder(...)` with a
+transcriber, and `provideAudioInputDevices()`.
 
 ## Example
 
@@ -29,7 +31,7 @@ its normal input event so existing value accessors and listeners observe the dic
 new VoiceRecorderDirective(): VoiceRecorderDirective;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:98](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L98)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:100](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L100)
 
 Creates the Prompt Box voice bridge and synchronizes Core recorder state with Mosaik.
 
@@ -45,7 +47,7 @@ Creates the Prompt Box voice bridge and synchronizes Core recorder state with Mo
 readonly enabled: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:145](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L145)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:147](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L147)
 
 Allows the owning surface to prevent new microphone captures.
 
@@ -57,7 +59,7 @@ Allows the owning surface to prevent new microphone captures.
 readonly failed: OutputEmitterRef<unknown>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:156](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L156)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:158](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L158)
 
 Emits recorder or transcription failures for application-level feedback.
 
@@ -69,7 +71,7 @@ Emits recorder or transcription failures for application-level feedback.
 readonly transcribed: OutputEmitterRef<string>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:148](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L148)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:150](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L150)
 
 Emits the completed transcript after updating the surrounding prompt box when present.
 
@@ -83,7 +85,7 @@ Emits the completed transcript after updating the surrounding prompt box when pr
 get isAcquiring(): Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:135](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L135)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:137](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L137)
 
 Whether this tool is waiting for access to the microphone.
 
@@ -101,7 +103,7 @@ Whether this tool is waiting for access to the microphone.
 get isActive(): Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:130](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L130)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:132](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L132)
 
 Whether this tool is acquiring, recording, or transcribing its own audio.
 
@@ -119,7 +121,7 @@ Whether this tool is acquiring, recording, or transcribing its own audio.
 get isRecording(): Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:125](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L125)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:127](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L127)
 
 Indicates whether this Prompt Box currently owns an active recording.
 
@@ -137,7 +139,7 @@ Indicates whether this Prompt Box currently owns an active recording.
 get isTranscribing(): Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:140](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L140)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:142](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L142)
 
 Whether this tool is converting a stopped recording to text.
 
@@ -153,7 +155,7 @@ Whether this tool is converting a stopped recording to text.
 protected onRecorderCancel(): Promise<void>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:169](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L169)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:171](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L171)
 
 Cancels the active recording and discards its retained audio.
 
@@ -169,7 +171,7 @@ Cancels the active recording and discards its retained audio.
 protected onRecorderPause(): void;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:178](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L178)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:180](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L180)
 
 Pauses the recording owned by this Prompt Box.
 
@@ -185,7 +187,7 @@ Pauses the recording owned by this Prompt Box.
 protected onRecorderResume(): void;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:195](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L195)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:197](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L197)
 
 Resumes the recording owned by this Prompt Box.
 
@@ -201,7 +203,7 @@ Resumes the recording owned by this Prompt Box.
 protected onRecorderStart(): Promise<void>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:212](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L212)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:214](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L214)
 
 Starts recording with the last successfully tested browser microphone when available.
 
@@ -217,7 +219,7 @@ Starts recording with the last successfully tested browser microphone when avail
 protected onRecorderStop(): Promise<void>;
 ```
 
-Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:221](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L221)
+Defined in: [libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts:223](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/voice-recorder/VoiceRecorderDirective.ts#L223)
 
 Stops, transcribes and writes the dictated text into the surrounding Prompt Box.
 

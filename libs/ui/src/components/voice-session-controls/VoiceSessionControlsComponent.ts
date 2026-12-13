@@ -36,7 +36,7 @@ import type { IVoiceSessionControlLabels } from './IVoiceSessionControlLabels';
                     [mosaikTooltipDisabled]="!inline()"
                     [mosaikTooltipPlacement]="'top'"
                     [disabled]="disabled()"
-                    [iconName]="'mic'"
+                    [iconName]="'microphone'"
                     [size]="actionSize()"
                     [variant]="microphoneMuted() ? 'danger' : inactiveVariant()"
                     (click)="toggleMicrophoneMuted()"
@@ -120,7 +120,7 @@ import type { IVoiceSessionControlLabels } from './IVoiceSessionControlLabels';
                         [mosaikTooltipDisabled]="!inline()"
                         [mosaikTooltipPlacement]="'top'"
                         [disabled]="disabled() || endBusy()"
-                        [iconName]="'dismiss'"
+                        [iconName]="'close'"
                         [isBusy]="endBusy()"
                         [label]="compact() ? '' : labels().end"
                         [size]="actionSize()"
@@ -140,7 +140,7 @@ import type { IVoiceSessionControlLabels } from './IVoiceSessionControlLabels';
                         [mosaikTooltipDisabled]="!inline()"
                         [mosaikTooltipPlacement]="'top'"
                         [disabled]="disabled() || endBusy()"
-                        [iconName]="'dismiss'"
+                        [iconName]="'close'"
                         [isBusy]="endBusy()"
                         [label]="compact() ? '' : labels().end"
                         [size]="actionSize()"
@@ -343,10 +343,10 @@ export class VoiceSessionControlsComponent {
     public readonly inactiveVariant = input<Variant>('tertiary');
 
     /** Icon names for the assistant-audio control when unmuted and muted, respectively. */
-    public readonly assistantMuteIconNames = input<readonly [string, string]>(['speaker', 'speakerOff']);
+    public readonly assistantMuteIconNames = input<readonly [string, string]>(['volume', 'volume-off']);
 
     /** Icon shown on the action that interrupts spoken output. */
-    public readonly assistantStopIconName = input('dismiss');
+    public readonly assistantStopIconName = input('close');
 
     /** Appearance of the action that interrupts spoken output. */
     public readonly assistantStopAppearance = input<Appearance>('soft');

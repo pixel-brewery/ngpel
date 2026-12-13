@@ -31,8 +31,7 @@ import {
     TextComponent,
 } from '@pixel-brewery/mosaik-elements-angular';
 import { TypewriterDirective } from '@pixel-brewery/mosaik-elements-angular/cdk/typewriter';
-import { CommandDirective } from '@pixel-brewery/ngpel-mvp';
-import { command, type Command } from '@pixel-brewery/ngpel-mvp';
+import type { IPromptBoxSubmittedEventDetail } from '@pixel-brewery/mosaik-elements-foundation';
 import { AiRailComponentIntl, provideAiRailComponentIntl } from './AiRailComponentIntl';
 import { VoiceRecorderDirective } from '../../directives/voice-recorder/VoiceRecorderDirective';
 import { resolveMosaikSelectionValue } from '../../events/resolveMosaikSelectionValue';
@@ -47,6 +46,10 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
 /**
  * Renders a declaratively configured, inline AI interaction inside a drawer rail.
  *
+ * Its prompt box dictates through {@link VoiceRecorderDirective}, so the application provides the
+ * audio recorder and the input devices of `ngpel-core`: `provideAudioRecorder(...)` with a
+ * transcriber, and `provideAudioInputDevices()`.
+ *
  * @public
  */
 @Component({
@@ -56,7 +59,6 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
         BadgeComponent,
         BannerComponent,
         ButtonComponent,
-        CommandDirective,
         CompoundButtonComponent,
         SectionComponent,
         SectionContentComponent,
@@ -89,8 +91,7 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
                                         [appearance]="'solid'"
                                         [horizontalContentAlignment]="'left'"
                                         [disabled]="!canExecuteChoice(choice)"
-                                        [ngpCommand]="{ click: selectChoiceCommand }"
-                                        [ngpCommandParameter]="choice"
+                                        (click)="onSelectChoice($event, choice)"
                                     />
                                 }
                             </div>
@@ -112,13 +113,7 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
                 @if (activeChoice(); as choice) {
                     <div class="flex flex-col gap-4" [mosaikAnimate]="'fadeSlideInRight'" [mosaikAnimateOptions]="{ duration: 240 }">
                         <mosaik-section>
-                            <mosaik-button
-                                class="self-start"
-                                [label]="backLabel()"
-                                [iconName]="'arrowLeft'"
-                                [appearance]="'plain'"
-                                [ngpCommand]="{ click: backCommand }"
-                            />
+                            <mosaik-button class="self-start" [label]="backLabel()" [iconName]="'arrow-left'" [appearance]="'plain'" (click)="onBack($event)" />
                             <mosaik-section-header [header]="choice.label()" [description]="choice.description()" />
                             <mosaik-section-content>
                                 <div class="flex flex-col gap-3">
@@ -141,10 +136,10 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
                                             <mosaik-button
                                                 [attr.test-id]="choice.testId() ? choice.testId() + '-swap' : null"
                                                 appearance="plain"
-                                                iconName="arrowSync"
+                                                iconName="reset"
                                                 [label]="choice.configurationSwapLabel()"
-                                                [disabled]="!swapConfigurationCommand.canExecute()"
-                                                [ngpCommand]="{ click: swapConfigurationCommand }"
+                                                [disabled]="!canSwapConfiguration()"
+                                                (click)="onSwapConfiguration($event)"
                                             />
                                         }
                                     }
@@ -155,8 +150,8 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
                                     [iconName]="choice.icon()"
                                     [appearance]="'solid'"
                                     [variant]="'highlight'"
-                                    [disabled]="!submitConfigurationCommand.canExecute()"
-                                    [ngpCommand]="{ click: submitConfigurationCommand }"
+                                    [disabled]="!canSubmitConfiguration()"
+                                    (click)="onSubmitConfiguration($event)"
                                 />
                             </mosaik-section-content>
                         </mosaik-section>
@@ -166,13 +161,7 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
                 @if (activeChoice(); as choice) {
                     <div class="flex flex-col gap-4" [mosaikAnimate]="'fadeSlideInRight'" [mosaikAnimateOptions]="{ duration: 240 }">
                         <mosaik-section>
-                            <mosaik-button
-                                class="self-start"
-                                [label]="backLabel()"
-                                [iconName]="'arrowLeft'"
-                                [appearance]="'plain'"
-                                [ngpCommand]="{ click: backCommand }"
-                            />
+                            <mosaik-button class="self-start" [label]="backLabel()" [iconName]="'arrow-left'" [appearance]="'plain'" (click)="onBack($event)" />
                             <mosaik-section-header [header]="choice.label()" [description]="choice.description()" />
                             <mosaik-section-content>
                                 <mosaik-prompt-box
@@ -188,8 +177,7 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
                                     [submitOnEnter]="false"
                                     [autofocus]="true"
                                     [variant]="'highlight'"
-                                    [ngpCommand]="{ promptSubmitted: submitPromptCommand }"
-                                    [ngpCommandParameterFromEvent]="mapPromptSubmittedEvent"
+                                    (promptSubmitted)="onSubmitPrompt($event)"
                                 >
                                     <mosaik-prompt-box-voice-recorder-tool ngpVoiceRecorder />
                                 </mosaik-prompt-box>
@@ -226,10 +214,10 @@ import { mapAiRailPromptSubmittedEvent } from './mapAiRailPromptSubmittedEvent';
                         <mosaik-button
                             class="self-start"
                             [label]="backLabel()"
-                            [iconName]="'arrowLeft'"
+                            [iconName]="'arrow-left'"
                             [appearance]="'plain'"
                             [size]="'small'"
-                            [ngpCommand]="{ click: backCommand }"
+                            (click)="onBack($event)"
                         />
                         <mosaik-section-header [header]="activeChoice()?.label() ?? header()" [description]="activeChoice()?.description() ?? description()" />
                         <mosaik-section-content>
@@ -329,7 +317,7 @@ export class AiRailComponent {
             }
 
             this._requestPending.set(false);
-            if (this.hasResult()) {
+            if (this.hasResult() || this.emptyText()) {
                 this._section.set(AiRailSection.RESULT);
                 return;
             }
@@ -496,7 +484,9 @@ export class AiRailComponent {
     public readonly partialText: InputSignal<string> = input('');
 
     /**
-     * Message shown when a completed operation has no result.
+     * Message shown when a completed operation has no result. With a message, a request that ends
+     * without a result opens the result section with it; without one, the rail returns to the
+     * section the request started from.
      *
      * @public
      * @readonly
@@ -539,93 +529,113 @@ export class AiRailComponent {
     protected readonly sections: typeof AiRailSection = AiRailSection;
 
     /**
-     * Selects a declarative choice.
+     * Whether the active configurable choice has a complete, valid selection that may be submitted.
      *
      * @protected
      * @readonly
      */
-    protected readonly selectChoiceCommand: Command<AiRailChoiceComponent> = command<AiRailChoiceComponent>((choice) => {
-        this.selectChoice(choice);
+    protected readonly canSubmitConfiguration: Signal<boolean> = computed(() => {
+        const choice = this.editableConfigurationChoice();
+        if (!choice) {
+            return false;
+        }
+
+        const values = this._configurationValues();
+        const swapFields = choice.configurationSwapFields();
+        const hasValidValues = choice.configurationFields().every((field) => {
+            const value = values[field.key];
+            return Boolean(value) && field.options.some((option) => option.value === value);
+        });
+        if (!hasValidValues || !choice.configurationRequireDistinctSwapValues()) {
+            return hasValidValues;
+        }
+
+        return (
+            swapFields !== null &&
+            swapFields.every((key) => choice.configurationFields().some((field) => field.key === key)) &&
+            values[swapFields[0]] !== values[swapFields[1]]
+        );
     });
 
     /**
-     * Submits the active free-text prompt.
+     * Whether the configured exchange pair can currently swap its values.
      *
      * @protected
      * @readonly
      */
-    protected readonly submitPromptCommand: Command<string> = command<string>(
-        (prompt) => {
-            this.submitPrompt(prompt);
-        },
-        computed(() => this._activeChoice()?.executeCommand()?.canExecute() ?? false),
-    );
-
-    /** Submits the active configurable choice. */
-    protected readonly submitConfigurationCommand: Command<void> = command<void>(
-        () => this.submitConfiguration(),
-        computed(() => {
-            const choice = this.editableConfigurationChoice();
-            if (!choice) {
-                return false;
-            }
-
-            const values = this._configurationValues();
-            const swapFields = choice.configurationSwapFields();
-            const hasValidValues = choice.configurationFields().every((field) => {
-                const value = values[field.key];
-                return Boolean(value) && field.options.some((option) => option.value === value);
-            });
-            if (!hasValidValues || !choice.configurationRequireDistinctSwapValues()) {
-                return hasValidValues;
-            }
-
-            return (
-                swapFields !== null &&
-                swapFields.every((key) => choice.configurationFields().some((field) => field.key === key)) &&
-                values[swapFields[0]] !== values[swapFields[1]]
-            );
-        }),
-    );
-
-    /** Exchanges compatible values without changing the other configuration fields. */
-    protected readonly swapConfigurationCommand: Command<void> = command(
-        () => {
-            const swapped = this.swappedValues();
-            if (swapped) {
-                this._configurationValues.set(swapped);
-            }
-        },
-        computed(() => this.swappedValues() !== null),
-    );
-
-    /**
-     * Returns to the declarative choice list.
-     *
-     * @protected
-     * @readonly
-     */
-    protected readonly backCommand: Command<void> = command<void>(() => {
-        this.showChoices();
-    });
-
-    /**
-     * Maps Prompt Box events into command parameters.
-     *
-     * @protected
-     * @readonly
-     */
-    protected readonly mapPromptSubmittedEvent: (event: unknown) => string = mapAiRailPromptSubmittedEvent;
+    protected readonly canSwapConfiguration: Signal<boolean> = computed(() => this.swappedValues() !== null);
 
     // #endregion
 
     // #region Methods
 
-    /** Returns whether one choice currently exposes an executable command. */
+    /**
+     * Returns whether the feature currently accepts one choice.
+     *
+     * @protected
+     * @param choice - The declarative choice to check.
+     * @returns `true` unless the choice is disabled.
+     */
     protected canExecuteChoice(choice: AiRailChoiceComponent): boolean {
-        return choice.type() === AiRailChoiceType.CONFIGURATION
-            ? (choice.configurationExecuteCommand()?.canExecute() ?? false)
-            : (choice.executeCommand()?.canExecute() ?? false);
+        return !choice.disabled();
+    }
+
+    /**
+     * Selects a declarative choice from its button.
+     *
+     * @protected
+     * @param event - The click on the choice button.
+     * @param choice - The selected choice.
+     */
+    protected onSelectChoice(event: Event, choice: AiRailChoiceComponent): void {
+        this.consume(event);
+        this.selectChoice(choice);
+    }
+
+    /**
+     * Submits the active free-text prompt from the Prompt Box.
+     *
+     * @protected
+     * @param detail - The detail of the Prompt Box `promptSubmitted` event, which does not bubble.
+     */
+    protected onSubmitPrompt(detail: IPromptBoxSubmittedEventDetail): void {
+        this.submitPrompt(mapAiRailPromptSubmittedEvent(detail));
+    }
+
+    /**
+     * Submits the active configurable choice.
+     *
+     * @protected
+     * @param event - The click on the submit button.
+     */
+    protected onSubmitConfiguration(event: Event): void {
+        this.consume(event);
+        this.submitConfiguration();
+    }
+
+    /**
+     * Exchanges compatible values without changing the other configuration fields.
+     *
+     * @protected
+     * @param event - The click on the swap button.
+     */
+    protected onSwapConfiguration(event: Event): void {
+        this.consume(event);
+        const swapped = this.swappedValues();
+        if (swapped) {
+            this._configurationValues.set(swapped);
+        }
+    }
+
+    /**
+     * Returns to the declarative choice list.
+     *
+     * @protected
+     * @param event - The click on the back button.
+     */
+    protected onBack(event: Event): void {
+        this.consume(event);
+        this.showChoices();
     }
 
     /** Updates one configurable choice value from a Mosaik selection event. */
@@ -680,24 +690,29 @@ export class AiRailComponent {
     }
 
     private executeChoice(choice: AiRailChoiceComponent, prompt: string): void {
-        const executeCommand = choice.executeCommand();
-        if (!executeCommand?.canExecute() || this.loading() || this._requestPending()) {
+        if (!this.canExecuteChoice(choice) || this.loading() || this._requestPending()) {
             return;
         }
 
         this._requestPending.set(true);
         this._section.set(AiRailSection.BUSY);
-        executeCommand.execute(prompt);
+        choice.execute.emit(prompt);
     }
 
     private submitConfiguration(): void {
-        const executeCommand = this._activeChoice()?.configurationExecuteCommand();
-        if (!executeCommand || !this.submitConfigurationCommand.canExecute()) {
+        const choice = this._activeChoice();
+        if (!choice || !this.canSubmitConfiguration()) {
             return;
         }
         this._requestPending.set(true);
         this._section.set(AiRailSection.BUSY);
-        executeCommand.execute(this._configurationValues());
+        choice.configurationExecute.emit(this._configurationValues());
+    }
+
+    /** Keeps a handled rail interaction from triggering default behavior or reaching enclosing hosts. */
+    private consume(event: Event): void {
+        event.preventDefault();
+        event.stopPropagation();
     }
 
     private swappedValues(): Readonly<Record<string, string>> | null {

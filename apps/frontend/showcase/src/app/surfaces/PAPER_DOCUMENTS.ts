@@ -1,0 +1,37 @@
+/**
+ * The documents the paper surface can hold, from a short memo to a long report, keyed by their length.
+ */
+export const PAPER_DOCUMENTS: Readonly<Record<'short' | 'long', string>> = {
+    short: ['## Memo', '', 'The Spring release ships on Monday. Ada Lovelace owns the rollout.'].join('\n'),
+    long: [
+        '# Spring release report',
+        '',
+        'Prepared by Grace Hopper for the release review.',
+        '',
+        '## Summary',
+        '',
+        'The release adds faster search, a new onboarding tour and scheduled exports. Every area finished its scope except the mobile layout, which moves to the next release.',
+        '',
+        '## Areas',
+        '',
+        '| Area | Owner | Status |',
+        '| :--- | :--- | :--- |',
+        '| Search | Grace Hopper | Done |',
+        '| Onboarding tour | Katherine Johnson | Done |',
+        '| Billing | Alan Turing | Done |',
+        '| Mobile layout | Margaret Hamilton | Moved |',
+        '',
+        '## Risks',
+        '',
+        '- The migration needs a maintenance window of one hour.',
+        '- Support expects more tickets in the first week.',
+        '',
+        '## Next steps',
+        '',
+        '1. Announce the maintenance window.',
+        '2. Run the migration.',
+        '3. Publish the release notes.',
+        '',
+        'The paper grows with its content: there is no inner scroll bar and no fixed page height.',
+    ].join('\n'),
+};

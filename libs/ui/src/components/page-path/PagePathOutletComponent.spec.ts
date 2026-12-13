@@ -2,7 +2,6 @@ import { ElementRef, getDebugNode, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AnimationPlayer } from '@pixel-brewery/mosaik-elements-foundation/animations';
 import { AnimationPreset } from '@pixel-brewery/mosaik-elements';
-import { command } from '@pixel-brewery/ngpel-mvp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { IPagePathLevel } from './IPagePathLevel';
 import { PagePathOutletComponent } from './PagePathOutletComponent';
@@ -78,19 +77,28 @@ describe('PagePathOutletComponent', () => {
 
     it('offers the parent action on a compact path and executes it on activation', async () => {
         const back = vi.fn();
-        const { root } = await create([{ label: 'List', command: command(back) }, { label: 'Detail' }], { compact: true });
+        const { root } = await create([{ label: 'List', navigate: back }, { label: 'Detail' }], { compact: true });
 
         root.querySelector<HTMLElement>('[test-id="page-path-back"]')?.click();
 
         expect(back).toHaveBeenCalledOnce();
     });
 
+    it('does not navigate to a disabled parent on a compact path', async () => {
+        const back = vi.fn();
+        const { root } = await create([{ label: 'List', navigate: back, disabled: true }, { label: 'Detail' }], { compact: true });
+
+        root.querySelector<HTMLElement>('[test-id="page-path-back"]')?.click();
+
+        expect(back).not.toHaveBeenCalled();
+    });
+
     it('activates only enabled parent levels via the keyboard', async () => {
         const navigate = vi.fn();
         const { renderedLevels } = await create([
-            { label: 'List', command: command(navigate) },
-            { label: 'Area', command: command(navigate, signal(false)) },
-            { label: 'Detail', command: command(navigate) },
+            { label: 'List', navigate },
+            { label: 'Area', navigate, disabled: true },
+            { label: 'Detail', navigate },
         ]);
 
         for (const level of renderedLevels()) {

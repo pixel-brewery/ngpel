@@ -5,9 +5,15 @@ editUrl: false
 ---
 # Class: ImmersiveSessionShellComponent
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:378](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L378)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:385](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L385)
 
 Provides a responsive, business-agnostic shell for immersive sessions.
+
+The shell fills its container and adapts to that container's size, not to the viewport: give it
+a container with a height — a full-height route outlet for a full-screen session, a dialog or a
+frame of a page for an embedded one. Its narrow layouts start below 64rem and 40rem (orb layout:
+60rem and 37.5rem) of its own width, so a consumer that swaps the transcript rail for a sheet
+decides by the same width.
 
 The component owns layout, phase presentation, rail attachment and modal focus. The consumer
 controls session state, dismissal and all projected actions.
@@ -20,7 +26,7 @@ controls session state, dismissal and all projected actions.
 new ImmersiveSessionShellComponent(): ImmersiveSessionShellComponent;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:396](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L396)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:403](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L403)
 
 Maintains focus when a phase or modal overlay changes which content is reachable.
 
@@ -36,7 +42,7 @@ Maintains focus when a phase or modal overlay changes which content is reachable
 readonly ariaLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:438](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L438)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:445](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L445)
 
 Accessible name for the complete immersive session surface.
 
@@ -48,7 +54,7 @@ Accessible name for the complete immersive session surface.
 protected readonly effectiveRailState: Signal<ImmersiveSessionRailState>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:491](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L491)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:498](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L498)
 
 ***
 
@@ -58,7 +64,7 @@ Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShel
 protected readonly idleDetectionEnabled: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:497](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L497)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:504](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L504)
 
 ***
 
@@ -68,7 +74,7 @@ Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShel
 readonly idleEnabled: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:450](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L450)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:457](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L457)
 
 Allows shell controls to fade during inactivity in the live phase on hover-capable devices.
 
@@ -80,7 +86,7 @@ Allows shell controls to fade during inactivity in the live phase on hover-capab
 protected readonly idleHoldSelector: Signal<string>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:498](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L498)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:505](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L505)
 
 ***
 
@@ -90,7 +96,7 @@ Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShel
 readonly layout: InputSignal<"standard" | "orb">;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:444](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L444)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:451](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L451)
 
 Uses the stage centered on a persistent orb with animated phase and rail transitions.
 
@@ -102,7 +108,7 @@ Uses the stage centered on a persistent orb with animated phase and rail transit
 readonly modal: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:453](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L453)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:460](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L460)
 
 Enables modal semantics, automatic focus capture, trapping and focus restoration.
 
@@ -114,7 +120,7 @@ Enables modal semantics, automatic focus capture, trapping and focus restoration
 protected readonly orbLayout: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:495](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L495)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:502](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L502)
 
 ***
 
@@ -124,7 +130,7 @@ Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShel
 protected readonly orbPreflightTransform: Signal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:496](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L496)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:503](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L503)
 
 ***
 
@@ -134,7 +140,7 @@ Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShel
 readonly overlayAriaLabel: InputSignal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:486](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L486)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:493](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L493)
 
 Accessible overlay name. Defaults to the shell's accessible name.
 
@@ -146,7 +152,7 @@ Accessible overlay name. Defaults to the shell's accessible name.
 readonly overlayDismissed: OutputEmitterRef<void>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:489](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L489)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:496](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L496)
 
 Requests dismissal after Escape or a backdrop click.
 
@@ -158,7 +164,7 @@ Requests dismissal after Escape or a backdrop click.
 readonly overlayOpen: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:483](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L483)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:490](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L490)
 
 Controls the projected overlay and makes the underlying shell inert while open.
 
@@ -170,7 +176,7 @@ Controls the projected overlay and makes the underlying shell inert while open.
 readonly phase: InputSignal<ImmersiveSessionPhase>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:441](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L441)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:448](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L448)
 
 Shows the preparation slot during preflight and the stage during connection, live and completion.
 
@@ -182,7 +188,7 @@ Shows the preparation slot during preflight and the stage during connection, liv
 protected readonly preflightVisible: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:494](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L494)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:501](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L501)
 
 ***
 
@@ -192,7 +198,7 @@ Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShel
 readonly railAriaLabel: InputSignal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:472](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L472)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:479](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L479)
 
 Optional accessible name for the contextual rail.
 
@@ -204,7 +210,7 @@ Optional accessible name for the contextual rail.
 protected readonly railAttached: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:493](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L493)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:500](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L500)
 
 ***
 
@@ -214,7 +220,7 @@ Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShel
 readonly railOpen: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:461](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L461)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:468](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L468)
 
 Indicates whether the contextual rail is currently rendered.
 
@@ -228,7 +234,7 @@ readonly railState: InputSignal<
 | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:464](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L464)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:471](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L471)
 
 Explicit rail state. When supplied, the rail retains its content while closed.
 
@@ -240,7 +246,7 @@ Explicit rail state. When supplied, the rail retains its content while closed.
 protected readonly railVisible: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:492](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L492)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:499](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L499)
 
 ***
 
@@ -250,7 +256,7 @@ Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShel
 readonly railWidth: InputSignal<string | number>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:480](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L480)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:487](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L487)
 
 Preferred rail width. Numeric values are interpreted as CSS pixels.
 
@@ -262,7 +268,7 @@ Preferred rail width. Numeric values are interpreted as CSS pixels.
 protected readonly railWidthStyle: Signal<string>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:509](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L509)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:516](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L516)
 
 CSS width derived from the public rail-width input.
 
@@ -274,7 +280,7 @@ CSS width derived from the public rail-width input.
 readonly registerModalLayer: InputSignal<((host) => () => void) | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:447](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L447)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:454](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L454)
 
 Registers the modal host in an application-owned layer and returns its cleanup.
 
@@ -286,7 +292,7 @@ Registers the modal host in an application-owned layer and returns its cleanup.
 protected requestOverlayDismissal(event?): void;
 ```
 
-Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:515](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L515)
+Defined in: [libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts:522](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/immersive-session-shell/ImmersiveSessionShellComponent.ts#L522)
 
 #### Parameters
 

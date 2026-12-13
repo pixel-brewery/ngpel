@@ -5,9 +5,11 @@ editUrl: false
 ---
 # Class: UserSelectDirective
 
-Defined in: [libs/ui/src/directives/user-select/UserSelectDirective.ts:17](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/user-select/UserSelectDirective.ts#L17)
+Defined in: [libs/ui/src/directives/user-select/UserSelectDirective.ts:19](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/user-select/UserSelectDirective.ts#L19)
 
-Ignores initial and bound-value selections emitted while Mosaik reconciles items.
+Reports the selections the person makes on a Mosaik select and ignores those that only mirror
+its bound value, such as the ones Mosaik emits while it reconciles items or after the host
+changes the value.
 
 ## Constructors
 
@@ -17,7 +19,7 @@ Ignores initial and bound-value selections emitted while Mosaik reconciles items
 new UserSelectDirective(): UserSelectDirective;
 ```
 
-Defined in: [libs/ui/src/directives/user-select/UserSelectDirective.ts:31](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/user-select/UserSelectDirective.ts#L31)
+Defined in: [libs/ui/src/directives/user-select/UserSelectDirective.ts:33](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/user-select/UserSelectDirective.ts#L33)
 
 Subscribes to the owning Mosaik select for the directive lifetime.
 
@@ -33,6 +35,6 @@ Subscribes to the owning Mosaik select for the directive lifetime.
 readonly userSelected: OutputEmitterRef<string>;
 ```
 
-Defined in: [libs/ui/src/directives/user-select/UserSelectDirective.ts:53](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/user-select/UserSelectDirective.ts#L53)
+Defined in: [libs/ui/src/directives/user-select/UserSelectDirective.ts:56](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/directives/user-select/UserSelectDirective.ts#L56)
 
 Emits user-originated selections.

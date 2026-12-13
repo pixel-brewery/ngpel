@@ -52,7 +52,7 @@ import { ImagePreviewDialogSurfaceDirective } from './ImagePreviewDialogSurfaceD
                         [attr.aria-label]="labels.zoomOut"
                         [attr.title]="labels.zoomOut"
                         [disabled]="!canZoomOut()"
-                        [iconName]="'zoomOut'"
+                        [iconName]="'zoom-out'"
                         (click)="zoomOut()"
                     />
                     <mosaik-button
@@ -61,7 +61,7 @@ import { ImagePreviewDialogSurfaceDirective } from './ImagePreviewDialogSurfaceD
                         [attr.aria-label]="labels.zoomIn"
                         [attr.title]="labels.zoomIn"
                         [disabled]="!canZoomIn()"
-                        [iconName]="'zoomIn'"
+                        [iconName]="'zoom-in'"
                         (click)="zoomIn()"
                     />
                     <mosaik-button
@@ -69,7 +69,7 @@ import { ImagePreviewDialogSurfaceDirective } from './ImagePreviewDialogSurfaceD
                         [variant]="'tertiary'"
                         [attr.aria-label]="labels.rotateLeft"
                         [attr.title]="labels.rotateLeft"
-                        [iconName]="'arrowRotateCounterclockwise'"
+                        [iconName]="'undo'"
                         (click)="rotateLeft()"
                     />
                     <mosaik-button
@@ -77,7 +77,7 @@ import { ImagePreviewDialogSurfaceDirective } from './ImagePreviewDialogSurfaceD
                         [variant]="'tertiary'"
                         [attr.aria-label]="labels.rotateRight"
                         [attr.title]="labels.rotateRight"
-                        [iconName]="'arrowRotateClockwise'"
+                        [iconName]="'redo'"
                         (click)="rotateRight()"
                     />
                 }
@@ -87,7 +87,7 @@ import { ImagePreviewDialogSurfaceDirective } from './ImagePreviewDialogSurfaceD
                     [attr.test-id]="'media-preview-close'"
                     [attr.aria-label]="labels.close"
                     [attr.title]="labels.close"
-                    [iconName]="'dismiss'"
+                    [iconName]="'close'"
                     (click)="close()"
                 />
             </div>
@@ -144,7 +144,7 @@ import { ImagePreviewDialogSurfaceDirective } from './ImagePreviewDialogSurfaceD
                     [appearance]="'soft'"
                     [attr.aria-label]="labels.previous"
                     [attr.title]="labels.previous"
-                    [iconName]="'chevronLeft'"
+                    [iconName]="'chevron-left'"
                     [variant]="'tertiary'"
                     (click)="$event.stopPropagation(); previous()"
                 />
@@ -156,7 +156,7 @@ import { ImagePreviewDialogSurfaceDirective } from './ImagePreviewDialogSurfaceD
                     [appearance]="'soft'"
                     [attr.aria-label]="labels.next"
                     [attr.title]="labels.next"
-                    [iconName]="'chevronRight'"
+                    [iconName]="'chevron-right'"
                     [variant]="'tertiary'"
                     (click)="$event.stopPropagation(); next()"
                 />

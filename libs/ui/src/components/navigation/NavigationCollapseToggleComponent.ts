@@ -23,7 +23,7 @@ import type { IHasElementRef } from '../../directives/match-width/IHasElementRef
             [attr.aria-keyshortcuts]="ariaShortcut()"
             [appearance]="'outline'"
             [size]="'small'"
-            [iconName]="collapsed() ? 'chevronRight' : 'chevronLeft'"
+            [iconName]="collapsed() ? 'chevron-right' : 'chevron-left'"
             [disabled]="disabled()"
             [mosaikTooltip]="edgeButton() ? { content: tooltip(), showDelay: 400 } : tooltip()"
             [mosaikTooltipPlacement]="'right'"

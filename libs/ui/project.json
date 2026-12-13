@@ -5,7 +5,7 @@
     "prefix": "ngp",
     "projectType": "library",
     "tags": ["lib", "layer:1"],
-    "implicitDependencies": ["core", "mvp"],
+    "implicitDependencies": ["core"],
     "targets": {
         "build-ng": {
             "executor": "@nx/angular:package",

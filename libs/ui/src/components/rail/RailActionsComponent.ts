@@ -9,6 +9,9 @@ import { RAIL_HOST } from './RailHostToken';
 /**
  * Groups the compact actions displayed in a rail's initial state.
  *
+ * The actions slide in through Mosaik's `mosaikAnimate`, so the application registers its
+ * animations with `provideAnimate()` from `@pixel-brewery/mosaik-elements-angular/cdk/animations`.
+ *
  * @public
  */
 @Component({

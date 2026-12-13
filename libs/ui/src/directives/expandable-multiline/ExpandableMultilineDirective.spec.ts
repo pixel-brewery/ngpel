@@ -79,6 +79,20 @@ describe('ExpandableMultilineDirective', () => {
         expect(tooltip.content).toBe('loc.expandableMultiline.actions.collapse');
     });
 
+    it('falls back to English action labels without a translate service', () => {
+        // Arrange
+        TestBed.resetTestingModule();
+        TestBed.configureTestingModule({ imports: [TestHostComponent] });
+        const untranslated = TestBed.createComponent(TestHostComponent);
+
+        // Act
+        untranslated.detectChanges();
+
+        // Assert
+        const host = untranslated.debugElement.children[0]?.children[2]?.nativeElement as HTMLElement;
+        expect(host.querySelector('mosaik-button')?.getAttribute('aria-label')).toBe('Expand');
+    });
+
     it('exposes the current expansion action through a Mosaik tooltip', () => {
         const action = getAction('first-expansion-toggle');
         const tooltip = action.parentElement?.querySelector('mosaik-tooltip') as HTMLElement & {

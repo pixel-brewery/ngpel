@@ -1,0 +1,10 @@
+{
+    "name": "@pixel-brewery/ngpel-showcase",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Interactive showcase of the ngpel components, directives and pipes, built against the library sources.",
+    "devDependencies": {
+        "@tailwindcss/postcss": "^4.3.5",
+        "tailwindcss": "^4.3.5"
+    }
+}

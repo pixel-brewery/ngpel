@@ -34,8 +34,6 @@ import {
     ToggleButtonComponent,
     TooltipDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { CommandDirective } from '@pixel-brewery/ngpel-mvp';
-import { command, type Command } from '@pixel-brewery/ngpel-mvp';
 import { RailComponentIntl, provideRailComponentIntl } from './RailComponentIntl';
 import { RailDrawerController } from '../../services/RailDrawerController';
 import type { IRailHost } from './IRailHost';
@@ -51,16 +49,7 @@ import { RAIL_HOST } from './RailHostToken';
  */
 @Component({
     selector: 'ngp-rail',
-    imports: [
-        ButtonComponent,
-        CommandDirective,
-        IconNameDirective,
-        NgTemplateOutlet,
-        SheetComponent,
-        SheetContentComponent,
-        ToggleButtonComponent,
-        TooltipDirective,
-    ],
+    imports: [ButtonComponent, IconNameDirective, NgTemplateOutlet, SheetComponent, SheetContentComponent, ToggleButtonComponent, TooltipDirective],
     template: `
         <div #actionsLayer part="actions" [class.rail-floating-actions]="usesFloatingActions()" [class.hidden]="!isFloating() && activeContentKey() !== null">
             <ng-content select="ngp-rail-actions" />
@@ -109,10 +98,11 @@ import { RAIL_HOST } from './RailHostToken';
                         <mosaik-button
                             [attr.test-id]="closeTestId() || null"
                             [attr.aria-label]="closeLabel()"
-                            [iconName]="'dismiss'"
+                            [iconName]="'close'"
                             [appearance]="'plain'"
                             [size]="'small'"
-                            [ngpCommand]="{ click: backCommand }"
+                            [disabled]="!canGoBack()"
+                            (click)="onBack($event)"
                         />
                     </div>
                 } @else {
@@ -125,7 +115,8 @@ import { RAIL_HOST } from './RailHostToken';
                             [appearance]="'plain'"
                             [variant]="'neutral'"
                             [size]="'small'"
-                            [ngpCommand]="{ click: backCommand }"
+                            [disabled]="!canGoBack()"
+                            (click)="onBack($event)"
                         />
                     </div>
                 }
@@ -229,10 +220,6 @@ export class RailComponent implements AfterContentInit, IRailHost {
     private readonly _sheet = viewChild(SheetComponent);
     private readonly _actionsLayer = viewChild<ElementRef<HTMLElement>>('actionsLayer');
     private readonly _contentRegistrationVersion: WritableSignal<number> = signal(0);
-    private readonly _backCommand: Command<void> = command(
-        () => this.requestClose(),
-        computed(() => this._activeContentKey() !== null),
-    );
 
     // #endregion
 
@@ -354,18 +341,33 @@ export class RailComponent implements AfterContentInit, IRailHost {
     protected contents!: QueryList<RailContentDirective>;
 
     /**
-     * Command that restores the compact action overview.
+     * Whether a content view is open that the back action can close.
      *
      * @protected
      * @readonly
      */
-    protected get backCommand(): Command<void> {
-        return this._backCommand;
-    }
+    protected readonly canGoBack: Signal<boolean> = computed(() => this._activeContentKey() !== null);
 
     // #endregion
 
     // #region Methods
+
+    /**
+     * Closes the open content view from the back or close button.
+     *
+     * @protected
+     * @param event - The click on the back or close button.
+     */
+    protected onBack(event: Event): void {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (!this.canGoBack()) {
+            return;
+        }
+
+        this.requestClose();
+    }
 
     /**
      * Keeps the coordinator consistent when conditionally declared rail content disappears.

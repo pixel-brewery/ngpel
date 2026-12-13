@@ -57,7 +57,7 @@ export class ExpandableMultilineDirective implements AfterViewInit {
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _elementRef = inject<ElementRef<ITextBoxElement>>(ElementRef);
     private readonly _renderer = inject(Renderer2);
-    private readonly _translate = inject(TranslateService);
+    private readonly _translate = inject(TranslateService, { optional: true });
     private readonly _isExpanded = signal(false);
     private readonly _isPointerWithin = signal(false);
     private readonly _hasFocusWithin = signal(false);
@@ -75,7 +75,7 @@ export class ExpandableMultilineDirective implements AfterViewInit {
 
     public constructor() {
         this._destroyRef.onDestroy(() => this.destroy());
-        this._translate.languageChanged.pipe(takeUntilDestroyed()).subscribe(() => this._languageRevision.update((revision) => revision + 1));
+        this._translate?.languageChanged.pipe(takeUntilDestroyed()).subscribe(() => this._languageRevision.update((revision) => revision + 1));
 
         effect(() => {
             this._isActionReady();
@@ -91,9 +91,9 @@ export class ExpandableMultilineDirective implements AfterViewInit {
             }
 
             const label = isExpanded
-                ? (configuration.collapseLabel ?? this._translate.translate('loc.expandableMultiline.actions.collapse'))
-                : (configuration.expandLabel ?? this._translate.translate('loc.expandableMultiline.actions.expand'));
-            actionElement.icon = isExpanded ? 'fullScreenMinimize' : 'fullScreenMaximize';
+                ? (configuration.collapseLabel ?? this._translate?.translate('loc.expandableMultiline.actions.collapse') ?? 'Collapse')
+                : (configuration.expandLabel ?? this._translate?.translate('loc.expandableMultiline.actions.expand') ?? 'Expand');
+            actionElement.icon = isExpanded ? 'minimize' : 'maximize';
             actionElement.setAttribute('aria-label', label);
             actionElement.setAttribute('aria-pressed', String(isExpanded));
             tooltipElement.content = label;

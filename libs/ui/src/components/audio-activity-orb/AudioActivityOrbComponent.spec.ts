@@ -29,7 +29,7 @@ describe('AudioActivityOrbComponent', () => {
 
         expect(component.activityLevel()).toBe(0);
         expect(component.compact()).toBe(false);
-        expect(component.iconName()).toBe('mic');
+        expect(component.iconName()).toBe('microphone');
         expect(component.mediaStream()).toBeNull();
         expect(component.size()).toBe(288);
         expect(component.state()).toBe('idle');

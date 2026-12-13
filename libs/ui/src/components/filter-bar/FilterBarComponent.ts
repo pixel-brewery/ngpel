@@ -33,13 +33,10 @@ import {
     DialogService,
     LocaleDirective,
     DrawerService,
-    DropDownButtonComponent,
     FormFieldComponent,
     FormFieldDirective,
     FormFieldStateDirective,
     IconNameDirective,
-    MenuComponent,
-    MenuItemComponent,
     NumberBoxComponent,
     NumberBoxDecimalDirective,
     PressButtonComponent,
@@ -162,7 +159,7 @@ const NO_VALUE_OPERATORS: ReadonlySet<FilterOperatorValue> = new Set<FilterOpera
  * ```html
  * <ngp-filter-bar
  *     [filters]="presenter.filterDefinitions()"
- *     (filterChange)="presenter.filterController.applyFilterCommand.execute($event)" />
+ *     (filterChange)="presenter.filterController.applyFilter($event)" />
  * ```
  *
  * @public
@@ -535,7 +532,7 @@ const NO_VALUE_OPERATORS: ReadonlySet<FilterOperatorValue> = new Set<FilterOpera
                             [attr.test-id]="'filter-reset'"
                             [appearance]="'plain'"
                             [variant]="'primary'"
-                            [iconName]="'arrowReset'"
+                            [iconName]="'reset'"
                             [label]="intl.resetFiltersLabel"
                             (click)="onReset()"
                         />
@@ -652,9 +649,6 @@ const NO_VALUE_OPERATORS: ReadonlySet<FilterOperatorValue> = new Set<FilterOpera
         TextBoxComponent,
         TypographyDirective,
         CardFooterComponent,
-        MenuComponent,
-        MenuItemComponent,
-        DropDownButtonComponent,
     ],
     providers: [
         provideFilterBarComponentIntl({

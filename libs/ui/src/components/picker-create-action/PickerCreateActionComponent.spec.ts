@@ -1,10 +1,18 @@
 // #region Imports
 
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { PickerCreateActionComponent } from './PickerCreateActionComponent';
 
 // #endregion
+
+vi.mock('@pixel-brewery/mosaik-elements-angular', () => ({
+    ButtonComponent: class ButtonComponent {},
+    IconNameDirective: class IconNameDirective {},
+}));
 
 /** Extracts the inline `template` of a component source, resolving the escapes a literal needs. */
 function inlineTemplateOf(fileName: string): string {
@@ -51,6 +59,46 @@ describe('Picker create action', () => {
         expect(template).toContain('[iconName]="\'add\'"');
         expect(template).toContain('[appearance]="\'solid\'"');
         expect(template).toContain('[variant]="\'primary\'"');
-        expect(template).toContain('[ngpCommand]="{ click: createCommand() }"');
+        expect(template).toContain('[disabled]="disabled()"');
+        expect(template).toContain('(click)="onCreate($event)"');
+    });
+
+    it('emits create and keeps the click inside the action', () => {
+        // Arrange
+        const { component, created } = createAction(false);
+        const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+        const stopPropagation = vi.spyOn(event, 'stopPropagation');
+
+        // Act
+        component.onCreate(event);
+
+        // Assert
+        expect(created).toHaveBeenCalledTimes(1);
+        expect(event.defaultPrevented).toBe(true);
+        expect(stopPropagation).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not emit create while the action is disabled', () => {
+        // Arrange
+        const { component, created } = createAction(true);
+
+        // Act
+        component.onCreate(new MouseEvent('click', { bubbles: true, cancelable: true }));
+
+        // Assert
+        expect(created).not.toHaveBeenCalled();
     });
 });
+
+/** Creates the action with a spec-owned disabled state and a listener on its create output. */
+function createAction(disabled: boolean): {
+    readonly component: { onCreate(event: Event): void };
+    readonly created: ReturnType<typeof vi.fn>;
+} {
+    const component = TestBed.runInInjectionContext(() => new PickerCreateActionComponent());
+    Object.defineProperty(component, 'disabled', { value: signal(disabled) });
+    const created = vi.fn();
+    component.create.subscribe(created);
+
+    return { component: component as unknown as { onCreate(event: Event): void }, created };
+}

@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Interface: IActivityLogController\<T\>
 
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:6](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L6)
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:5](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L5)
 
 State and actions of an activity log whose data source is supplied by its host.
 
@@ -23,7 +23,7 @@ State and actions of an activity log whose data source is supplied by its host.
 readonly entries: Signal<readonly T[]>;
 ```
 
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:8](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L8)
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:7](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L7)
 
 Entries loaded for the active scope.
 
@@ -35,21 +35,9 @@ Entries loaded for the active scope.
 readonly hasMore: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:14](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L14)
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:13](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L13)
 
 Whether another page can be requested.
-
-***
-
-### loadMoreCommand
-
-```ts
-readonly loadMoreCommand: Command<void>;
-```
-
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:18](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L18)
-
-Requests the next page.
 
 ***
 
@@ -59,21 +47,9 @@ Requests the next page.
 readonly moreState: Signal<ActivityLogState>;
 ```
 
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:12](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L12)
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:11](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L11)
 
 Additional page request state, independent of visible entries.
-
-***
-
-### reloadCommand
-
-```ts
-readonly reloadCommand: Command<void>;
-```
-
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:16](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L16)
-
-Loads the first page again.
 
 ***
 
@@ -83,7 +59,7 @@ Loads the first page again.
 readonly state: Signal<ActivityLogState>;
 ```
 
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:10](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L10)
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:9](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L9)
 
 Initial request state.
 
@@ -95,7 +71,7 @@ Initial request state.
 ensureLoaded(): void;
 ```
 
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:22](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L22)
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:17](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L17)
 
 Loads the first page on initial display.
 
@@ -111,7 +87,7 @@ Loads the first page on initial display.
 itemKey(item): string | number;
 ```
 
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:20](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L20)
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:15](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L15)
 
 Resolves the stable entry key for rendering.
 
@@ -127,15 +103,47 @@ Resolves the stable entry key for rendering.
 
 ***
 
+### loadMore()
+
+```ts
+loadMore(): void;
+```
+
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:23](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L23)
+
+Requests the next page; ignored while the log is not loaded, a page is pending or no page remains.
+
+#### Returns
+
+`void`
+
+***
+
 ### refresh()
 
 ```ts
 refresh(): void;
 ```
 
-Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:24](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L24)
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:19](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L19)
 
 Adds newly recorded entries while retaining previously loaded pages.
+
+#### Returns
+
+`void`
+
+***
+
+### reload()
+
+```ts
+reload(): void;
+```
+
+Defined in: [libs/ui/src/components/activity-log/IActivityLogController.ts:21](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/activity-log/IActivityLogController.ts#L21)
+
+Loads the first page again and replaces the loaded entries.
 
 #### Returns
 

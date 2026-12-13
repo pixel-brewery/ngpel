@@ -23,11 +23,10 @@ editUrl: false
 | [AiRailComponentIntl](Class.AiRailComponentIntl) | Internationalization labels for the AI rail component. |
 | [AudioActivityOrbComponent](Class.AudioActivityOrbComponent) | Renders the central audio activity surface for listening and speaking experiences. |
 | [AudioSignalQualityIndicatorComponent](Class.AudioSignalQualityIndicatorComponent) | Displays an accessible, business-agnostic audio signal quality state. |
-| [AuditLogComponent](Class.AuditLogComponent) | Renders the inner content of a single audit log timeline entry. |
 | [BooleanPipe](Class.BooleanPipe) | Chooses between two values by a condition, which keeps the two-branch decisions a template makes over and over out of the component: `[icon]="task.isDone \| ngpBoolean: 'check' : 'clock'"`, `[variant]="isCritical \| ngpBoolean: 'danger' : 'default'"`. |
 | [BytesPipe](Class.BytesPipe) | Renders a byte count as a human readable size: <code v-pre>{{ file.size \&#124; ngpBytes }}</code>. |
 | [ChunkPipe](Class.ChunkPipe) | Splits a list into rows of a fixed length, which is what a template needs to lay a flat collection out as a grid: `@for (row of items() \| ngpChunk: 3; track $index)`. |
-| [CloseDescendantMenusDirective](Class.CloseDescendantMenusDirective) | Closes contextual menus before a collection row executes its primary action. |
+| [CloseDescendantMenusDirective](Class.CloseDescendantMenusDirective) | Closes the Mosaik drop-down menus inside its host, so a contextual menu does not stay open over a collection row while the row runs its primary action. |
 | [CollapsibleNavigationPanelComponent](Class.CollapsibleNavigationPanelComponent) | A page-level navigation panel with independent scrolling and a compact rail. Both navigation views stay mounted. On narrow viewports the expanded panel overlays adjacent content. |
 | [CollectionExportService](Class.CollectionExportService) | Lets the user configure an export in the user interface of the application. Features call [open](Class.CollectionExportService#open) and do not know where the export opens; the application decides that with `provideCollectionExport()`. |
 | [CollectionListComponent](Class.CollectionListComponent) | Renders a collection heading and menus above caller-templated rows in one scrolling region. |
@@ -43,6 +42,7 @@ editUrl: false
 | [ContentIndicatorNavigationComponent](Class.ContentIndicatorNavigationComponent) | Renders registered content destinations as a compact Mosaik position indicator. |
 | [ContentNavigationContext](Class.ContentNavigationContext) | Route-scoped registry for stable in-page navigation destinations. |
 | [ContentTableOfContentsComponent](Class.ContentTableOfContentsComponent) | Renders an accessible fragment-link navigation for registered page content. |
+| [ContentTableOfContentsComponentIntl](Class.ContentTableOfContentsComponentIntl) | Internationalization labels for the content table of contents component. |
 | [DrawerExteriorPlacementDirective](Class.DrawerExteriorPlacementDirective) | Places contextual drawer content outside the drawer on its leading backdrop edge. |
 | [DynamicSizeVirtualScrollDirective](Class.DynamicSizeVirtualScrollDirective) | Provides dynamic-size virtualization to a CDK viewport. |
 | [DynamicSizeVirtualScrollItemDirective](Class.DynamicSizeVirtualScrollItemDirective) | Marks one rendered item so the dynamic virtual-scroll strategy can measure it by stable key. |
@@ -70,7 +70,7 @@ editUrl: false
 | [InitialsPipe](Class.InitialsPipe) | Reduces a display name to at most two upper-case initials for avatar fallbacks: <code v-pre>{{ user.displayName \&#124; ngpInitials }}</code> renders `AW` for `Andre Wehlert`. |
 | [InputHistoryNavigationDirective](Class.InputHistoryNavigationDirective) | Adds shell-like submitted-value history navigation to `mosaik-chat-prompt-box` elements. |
 | [InputSuggestionsDirective](Class.InputSuggestionsDirective) | Adds whole-field suggestions to an editable input, shown in Mosaik's `mosaik-suggestion-menu`. Selection emits the original option; the caller owns writing the selected value to its form. |
-| [LookupPipe](Class.LookupPipe) | Resolves a key through a lookup table, which replaces the `@switch` ladders a template grows once a status, a severity or a kind has more than two branches: `[icon]="ticket.status \| ngpLookup: statusIcons : 'help'"`. |
+| [LookupPipe](Class.LookupPipe) | Resolves a key through a lookup table, which replaces the `@switch` ladders a template grows once a status, a severity or a kind has more than two branches: `[icon]="ticket.status \| ngpLookup: statusIcons : 'info-circle'"`. |
 | [MailPipe](Class.MailPipe) | Turns an email address into a `mailto:` link target: `[href]="contact.email \| ngpMail"`. |
 | [MapComponent](Class.MapComponent) | Composes Angular Google Maps with lazy SDK loading and deferred native overlays. |
 | [MapContentDirective](Class.MapContentDirective) | Defers Angular map overlays until the SDK and their owning GoogleMap exist. |
@@ -95,6 +95,7 @@ editUrl: false
 | [PagePathRegistry](Class.PagePathRegistry) | Resolves the latest mounted page path while retaining previous mounted declarations. |
 | [PageToolbarComponent](Class.PageToolbarComponent) | Hosts a Mosaik page toolbar. In compact mode secondary start actions and end actions that overflow appear in a menu. A menu choice activates the original projected control. |
 | [PaperSurfaceComponent](Class.PaperSurfaceComponent) | Responsive paper-like content surface that grows with its projected content. |
+| [PaperSurfaceComponentIntl](Class.PaperSurfaceComponentIntl) | Internationalization labels for the paper surface component. |
 | [PickerCreateActionComponent](Class.PickerCreateActionComponent) | Sticky primary action rendered above an entity picker list. |
 | [PickerLoadingSkeletonComponent](Class.PickerLoadingSkeletonComponent) | Shared layout-preserving loading state for picker result lists. |
 | [PointerIdleDirective](Class.PointerIdleDirective) | Reports pointer inactivity on its host. |
@@ -114,7 +115,7 @@ editUrl: false
 | [TelPipe](Class.TelPipe) | Turns a phone number into a `tel:` link target: `[href]="contact.phone \| ngpTel"`. |
 | [TextOnlyHtmlTokenizer](Class.TextOnlyHtmlTokenizer) | Drops raw HTML tokens so embedded markup falls back to plain text. The pipeline renders content that nobody in the consuming application authored, and the elements the default renderer emits put their `text` on screen through `unsafeHTML`. Refusing the tokens is what keeps that path inert; escaping the Markdown source instead would corrupt code fences, where the escapes are literal content. |
 | [TruncateStartPipe](Class.TruncateStartPipe) | Shortens text from the front, keeping its end readable: <code v-pre>{{ path \&#124; ngpTruncateStart: 30 }}</code>. |
-| [UserSelectDirective](Class.UserSelectDirective) | Ignores initial and bound-value selections emitted while Mosaik reconciles items. |
+| [UserSelectDirective](Class.UserSelectDirective) | Reports the selections the person makes on a Mosaik select and ignores those that only mirror its bound value, such as the ones Mosaik emits while it reconciles items or after the host changes the value. |
 | [ValueMagnitudeDirective](Class.ValueMagnitudeDirective) | Scales a Mosaik text element by the magnitude of a numeric value. |
 | [ViewportClearanceDirective](Class.ViewportClearanceDirective) | Keeps the floating surface clear of the host element, for example an open side panel or a session dock. The host reserves the distance from its leading edge to the given viewport edge while it is visible. |
 | [ViewportClearanceService](Class.ViewportClearanceService) | Collects the screen areas, such as an open side panel or a session dock, that the floating surface keeps clear. Overlapping reservations along one edge do not add up; a floating surface keeps clear of the widest one. A modal full-screen surface opens its own layer: while it is open, only reservations inside it count, because everything beneath it is covered anyway. |
@@ -137,8 +138,6 @@ editUrl: false
 | [IAdvancedFilterRule](Interface.IAdvancedFilterRule) | A single advanced filter rule. |
 | [IAdvancedFilterValues](Interface.IAdvancedFilterValues) | Emitted values for advanced filter mode. |
 | [IAiRailChoiceConfigurationField](Interface.IAiRailChoiceConfigurationField) | One reusable select field shown before a configurable AI rail action executes. |
-| [IAuditLogChange](Interface.IAuditLogChange) | Field-level change rendered by the audit log component. |
-| [IAuditLogChangeGroup](Interface.IAuditLogChangeGroup) | Named set of field changes rendered as one audit comparison card. |
 | [ICollectionCalendarView](Interface.ICollectionCalendarView) | Runtime calendar projection for a collection view. |
 | [ICollectionCalendarViewConfig](Interface.ICollectionCalendarViewConfig) | Configuration for the calendar projection of a collection view. |
 | [ICollectionExportColumn](Interface.ICollectionExportColumn) | Export column metadata derived from a collection field. |
@@ -225,12 +224,6 @@ editUrl: false
 | [AiRailSection](TypeAlias.AiRailSection) | Represents an internally rendered AI rail section. |
 | [AudioActivityState](TypeAlias.AudioActivityState) | Visual activity states supported by the audio activity orb. |
 | [AudioSignalQuality](TypeAlias.AudioSignalQuality) | Technical input-signal quality visualized by the signal indicator. |
-| [AuditLogChangeSide](TypeAlias.AuditLogChangeSide) | Identifies one side of an audit log field change. |
-| [AuditLogChangeValueFormatter](TypeAlias.AuditLogChangeValueFormatter) | Formats a raw audit log value for display. |
-| [AuditLogChangeValueFormatterFn](TypeAlias.AuditLogChangeValueFormatterFn) | Formats a raw audit log value for display. |
-| [AuditLogFieldIconResolverFn](TypeAlias.AuditLogFieldIconResolverFn) | Resolves the icon name for an audit log field change. |
-| [AuditLogFieldLabelResolver](TypeAlias.AuditLogFieldLabelResolver) | Resolves the display label for an audit log field change. |
-| [AuditLogFieldLabelResolverFn](TypeAlias.AuditLogFieldLabelResolverFn) | Resolves the display label for an audit log field change. |
 | [CollectionExportFormat](TypeAlias.CollectionExportFormat) | Document formats a collection export offers by default. An application may offer formats of its own. |
 | [CollectionViewKindValue](TypeAlias.CollectionViewKindValue) | Union of all collection-view projection kinds. |
 | [CollectionViewTypeValue](TypeAlias.CollectionViewTypeValue) | Union of all built-in collection view types. |
@@ -291,7 +284,7 @@ editUrl: false
 | [createAdvancedFilterRule](Function.createAdvancedFilterRule) | Creates an advanced filter rule. |
 | [createCollectionExportSession](Function.createCollectionExportSession) | Creates the state of one export. Use it directly when a view already has a place for the export controls; otherwise open the export through `CollectionExportService`, which hands the session to the surface of the application. |
 | [createCollectionView](Function.createCollectionView) | Creates a signal-based collection-view model from a declarative configuration. |
-| [createFilterController](Function.createFilterController) | Creates the shared controller for list filter interactions. |
+| [createFilterController](Function.createFilterController) | Creates the shared controller for list filter interactions. Create in the host's injection context, for example in a field initializer of the presenter or component that owns the list. |
 | [createFlowColumnExpansionPreference](Function.createFlowColumnExpansionPreference) | Creates a local-storage-backed flow-column expansion preference. |
 | [createMarkdownExtensions](Function.createMarkdownExtensions) | The authored Markdown dialect that `@pixel-brewery/markdowner-core` adds on top of GitHub-flavored Markdown, rendered as Mosaik element compositions: `::: splits`, `::: callout`, `> [!TYPE]`, fenced code, `::: tabs`, `::: steps`, `::: details`, `::: button` and `::: card`. |
 | [createMarkedRenderer](Function.createMarkedRenderer) | Creates a `marked` renderer that outputs Mosaik web component HTML. |
@@ -322,9 +315,11 @@ editUrl: false
 | [provideAiRailComponentIntl](Function.provideAiRailComponentIntl) | Provides application-specific internationalization labels for the AI rail component. |
 | [provideCollectionExport](Function.provideCollectionExport) | Tells collection exports where to open. |
 | [provideColorSelectorComponentIntl](Function.provideColorSelectorComponentIntl) | Provides application-specific internationalization labels for the color selector component. |
+| [provideContentTableOfContentsComponentIntl](Function.provideContentTableOfContentsComponentIntl) | Provides application-specific internationalization labels for the content table of contents component. |
 | [provideFilterBarComponentIntl](Function.provideFilterBarComponentIntl) | Provides application-specific internationalization labels for the filter bar component. |
 | [provideMap](Function.provideMap) | Registers application-owned Maps configuration without loading Google's SDK. |
 | [providePageToolbarDefaults](Function.providePageToolbarDefaults) | Supplies application defaults for page toolbars. Individual toolbar inputs take precedence. |
+| [providePaperSurfaceComponentIntl](Function.providePaperSurfaceComponentIntl) | Provides application-specific internationalization labels for the paper surface component. |
 | [provideRailComponentIntl](Function.provideRailComponentIntl) | Provides application-specific internationalization labels for the rail component. |
 | [provideTour](Function.provideTour) | Provides the native tour runtime and composes feature-owned tour definitions. |
 | [removeAdvancedFilterNode](Function.removeAdvancedFilterNode) | Removes a node from a tree. The root group is kept intact. |

@@ -5,9 +5,13 @@ editUrl: false
 ---
 # Class: AiRailComponent
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:302](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L302)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:290](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L290)
 
 Renders a declaratively configured, inline AI interaction inside a drawer rail.
+
+Its prompt box dictates through [VoiceRecorderDirective](Class.VoiceRecorderDirective), so the application provides the
+audio recorder and the input devices of `ngpel-core`: `provideAudioRecorder(...)` with a
+transcriber, and `provideAudioInputDevices()`.
 
 ## Constructors
 
@@ -17,7 +21,7 @@ Renders a declaratively configured, inline AI interaction inside a drawer rail.
 new AiRailComponent(): AiRailComponent;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:320](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L320)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:308](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L308)
 
 Constructs a new AI rail and synchronizes requests with its busy and result sections.
 
@@ -33,21 +37,9 @@ Constructs a new AI rail and synchronizes requests with its busy and result sect
 protected readonly activeChoice: Signal<AiRailChoiceComponent | null>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:520](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L520)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:510](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L510)
 
 Currently selected prompt choice.
-
-***
-
-### backCommand
-
-```ts
-protected readonly backCommand: Command<void>;
-```
-
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:608](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L608)
-
-Returns to the declarative choice list.
 
 ***
 
@@ -57,9 +49,33 @@ Returns to the declarative choice list.
 readonly backLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:389](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L389)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:377](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L377)
 
 Label of the inline back action.
+
+***
+
+### canSubmitConfiguration
+
+```ts
+protected readonly canSubmitConfiguration: Signal<boolean>;
+```
+
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:537](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L537)
+
+Whether the active configurable choice has a complete, valid selection that may be submitted.
+
+***
+
+### canSwapConfiguration
+
+```ts
+protected readonly canSwapConfiguration: Signal<boolean>;
+```
+
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:566](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L566)
+
+Whether the configured exchange pair can currently swap its values.
 
 ***
 
@@ -69,7 +85,7 @@ Label of the inline back action.
 protected readonly choices: Signal<readonly AiRailChoiceComponent[]>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:512](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L512)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:502](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L502)
 
 Declaratively supplied headless choices.
 
@@ -81,7 +97,7 @@ Declaratively supplied headless choices.
 protected readonly configurationValues: Signal<Readonly<Record<string, string>>>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:523](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L523)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:513](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L513)
 
 Current configurable choice values.
 
@@ -93,7 +109,7 @@ Current configurable choice values.
 readonly description: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:365](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L365)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:353](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L353)
 
 Choice section description.
 
@@ -105,9 +121,11 @@ Choice section description.
 readonly emptyText: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:504](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L504)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:494](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L494)
 
-Message shown when a completed operation has no result.
+Message shown when a completed operation has no result. With a message, a request that ends
+without a result opens the result section with it; without one, the rail returns to the
+section the request started from.
 
 ***
 
@@ -117,7 +135,7 @@ Message shown when a completed operation has no result.
 readonly explanationItems: InputSignal<readonly string[]>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:381](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L381)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:369](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L369)
 
 Context-specific explanation points for the AI interaction.
 
@@ -129,7 +147,7 @@ Context-specific explanation points for the AI interaction.
 readonly explanationTitle: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:373](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L373)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:361](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L361)
 
 Heading for the contextual explanation shown below the available choices.
 
@@ -141,7 +159,7 @@ Heading for the contextual explanation shown below the available choices.
 readonly fallbackText: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:480](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L480)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:468](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L468)
 
 Text displayed for a fallback result.
 
@@ -153,7 +171,7 @@ Text displayed for a fallback result.
 readonly hasResult: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:421](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L421)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:409](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L409)
 
 Indicates whether projected result content is available.
 
@@ -165,7 +183,7 @@ Indicates whether projected result content is available.
 readonly header: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:357](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L357)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:345](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L345)
 
 Choice section headline.
 
@@ -177,7 +195,7 @@ Choice section headline.
 readonly isFallback: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:472](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L472)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:460](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L460)
 
 Indicates whether the result was produced by a fallback strategy.
 
@@ -189,7 +207,7 @@ Indicates whether the result was produced by a fallback strategy.
 readonly isOutdated: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:453](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L453)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:441](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L441)
 
 Indicates whether the result no longer matches the current form state.
 
@@ -201,7 +219,7 @@ Indicates whether the result no longer matches the current form state.
 readonly isPartial: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:488](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L488)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:476](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L476)
 
 Indicates whether only a partial result is available.
 
@@ -213,7 +231,7 @@ Indicates whether only a partial result is available.
 readonly loading: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:397](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L397)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:385](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L385)
 
 Indicates whether the feature-owned AI operation is running.
 
@@ -225,31 +243,9 @@ Indicates whether the feature-owned AI operation is running.
 readonly loadingLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:405](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L405)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:393](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L393)
 
 Accessible label for the busy section.
-
-***
-
-### mapPromptSubmittedEvent
-
-```ts
-protected readonly mapPromptSubmittedEvent: (event) => string = mapAiRailPromptSubmittedEvent;
-```
-
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:618](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L618)
-
-Maps Prompt Box events into command parameters.
-
-#### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `event` | `unknown` |
-
-#### Returns
-
-`string`
 
 ***
 
@@ -259,7 +255,7 @@ Maps Prompt Box events into command parameters.
 readonly outdatedTestId: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:464](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L464)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:452](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L452)
 
 Test identifier applied to the outdated-result notice.
 
@@ -271,7 +267,7 @@ Test identifier applied to the outdated-result notice.
 readonly outdatedText: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:461](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L461)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:449](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L449)
 
 Text displayed for an outdated result.
 
@@ -283,7 +279,7 @@ Text displayed for an outdated result.
 readonly partialText: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:496](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L496)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:484](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L484)
 
 Text displayed for a partial result.
 
@@ -295,7 +291,7 @@ Text displayed for a partial result.
 protected readonly section: Signal<AiRailSection>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:531](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L531)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:521](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L521)
 
 Current inline rail section.
 
@@ -313,7 +309,7 @@ protected readonly sections: {
 } = AiRailSection;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:539](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L539)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:529](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L529)
 
 Exposes section constants to the component template.
 
@@ -349,25 +345,13 @@ readonly RESULT: "RESULT" = 'RESULT';
 
 ***
 
-### selectChoiceCommand
-
-```ts
-protected readonly selectChoiceCommand: Command<AiRailChoiceComponent>;
-```
-
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:547](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L547)
-
-Selects a declarative choice.
-
-***
-
 ### sourceLabel
 
 ```ts
 readonly sourceLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:445](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L445)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:433](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L433)
 
 Result source label.
 
@@ -379,7 +363,7 @@ Result source label.
 readonly statusLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:429](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L429)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:417](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L417)
 
 Result status label.
 
@@ -391,45 +375,9 @@ Result status label.
 readonly statusVariant: InputSignal<AiRailBadgeVariant>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:437](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L437)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:425](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L425)
 
 Result status appearance.
-
-***
-
-### submitConfigurationCommand
-
-```ts
-protected readonly submitConfigurationCommand: Command<void>;
-```
-
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:565](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L565)
-
-Submits the active configurable choice.
-
-***
-
-### submitPromptCommand
-
-```ts
-protected readonly submitPromptCommand: Command<string>;
-```
-
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:557](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L557)
-
-Submits the active free-text prompt.
-
-***
-
-### swapConfigurationCommand
-
-```ts
-protected readonly swapConfigurationCommand: Command<void>;
-```
-
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:592](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L592)
-
-Exchanges compatible values without changing the other configuration fields.
 
 ***
 
@@ -439,7 +387,7 @@ Exchanges compatible values without changing the other configuration fields.
 readonly waitingPrompts: InputSignal<readonly string[]>;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:413](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L413)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:401](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L401)
 
 Typewriter messages displayed while waiting.
 
@@ -451,19 +399,21 @@ Typewriter messages displayed while waiting.
 protected canExecuteChoice(choice): boolean;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:625](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L625)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:579](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L579)
 
-Returns whether one choice currently exposes an executable command.
+Returns whether the feature currently accepts one choice.
 
 #### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `choice` | [`AiRailChoiceComponent`](Class.AiRailChoiceComponent) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `choice` | [`AiRailChoiceComponent`](Class.AiRailChoiceComponent) | The declarative choice to check. |
 
 #### Returns
 
 `boolean`
+
+`true` unless the choice is disabled.
 
 ***
 
@@ -473,7 +423,7 @@ Returns whether one choice currently exposes an executable command.
 protected changeConfigurationValue(key, event): void;
 ```
 
-Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:632](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L632)
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:642](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L642)
 
 Updates one configurable choice value from a Mosaik selection event.
 
@@ -483,6 +433,117 @@ Updates one configurable choice value from a Mosaik selection event.
 | ------ | ------ |
 | `key` | `string` |
 | `event` | `unknown` |
+
+#### Returns
+
+`void`
+
+***
+
+### onBack()
+
+```ts
+protected onBack(event): void;
+```
+
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:636](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L636)
+
+Returns to the declarative choice list.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `event` | `Event` | The click on the back button. |
+
+#### Returns
+
+`void`
+
+***
+
+### onSelectChoice()
+
+```ts
+protected onSelectChoice(event, choice): void;
+```
+
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:590](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L590)
+
+Selects a declarative choice from its button.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `event` | `Event` | The click on the choice button. |
+| `choice` | [`AiRailChoiceComponent`](Class.AiRailChoiceComponent) | The selected choice. |
+
+#### Returns
+
+`void`
+
+***
+
+### onSubmitConfiguration()
+
+```ts
+protected onSubmitConfiguration(event): void;
+```
+
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:611](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L611)
+
+Submits the active configurable choice.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `event` | `Event` | The click on the submit button. |
+
+#### Returns
+
+`void`
+
+***
+
+### onSubmitPrompt()
+
+```ts
+protected onSubmitPrompt(detail): void;
+```
+
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:601](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L601)
+
+Submits the active free-text prompt from the Prompt Box.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `detail` | `IPromptBoxSubmittedEventDetail` | The detail of the Prompt Box `promptSubmitted` event, which does not bubble. |
+
+#### Returns
+
+`void`
+
+***
+
+### onSwapConfiguration()
+
+```ts
+protected onSwapConfiguration(event): void;
+```
+
+Defined in: [libs/ui/src/components/ai-rail/AiRailComponent.ts:622](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/ai-rail/AiRailComponent.ts#L622)
+
+Exchanges compatible values without changing the other configuration fields.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `event` | `Event` | The click on the swap button. |
 
 #### Returns
 

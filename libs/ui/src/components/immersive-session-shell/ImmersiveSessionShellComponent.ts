@@ -31,6 +31,12 @@ import type { ImmersiveSessionRailState } from './ImmersiveSessionRailState';
 /**
  * Provides a responsive, business-agnostic shell for immersive sessions.
  *
+ * The shell fills its container and adapts to that container's size, not to the viewport: give it
+ * a container with a height — a full-height route outlet for a full-screen session, a dialog or a
+ * frame of a page for an embedded one. Its narrow layouts start below 64rem and 40rem (orb layout:
+ * 60rem and 37.5rem) of its own width, so a consumer that swaps the transcript rail for a sheet
+ * decides by the same width.
+ *
  * The component owns layout, phase presentation, rail attachment and modal focus. The consumer
  * controls session state, dismissal and all projected actions.
  *
@@ -173,6 +179,8 @@ import type { ImmersiveSessionRailState } from './ImmersiveSessionRailState';
             min-width: 0;
             min-height: 0;
             color: var(--mosaik-scheme-foreground);
+            // The shell sizes and lays itself out by its container, so it embeds anywhere.
+            container: ngp-immersive-session / size;
         }
 
         .shell {
@@ -183,7 +191,6 @@ import type { ImmersiveSessionRailState } from './ImmersiveSessionRailState';
             grid-template-rows: auto auto minmax(0, 1fr) auto;
             width: 100%;
             height: 100%;
-            min-height: 100dvh;
             overflow: hidden;
             background:
                 radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--mosaik-color-highlight-500) 9%, transparent), transparent 42%),
@@ -240,7 +247,7 @@ import type { ImmersiveSessionRailState } from './ImmersiveSessionRailState';
             min-height: 0;
             overflow: auto;
             place-items: center;
-            padding: clamp(1rem, 4vw, 3rem);
+            padding: clamp(1rem, 4cqw, 3rem);
             overscroll-behavior: contain;
         }
 
@@ -336,10 +343,10 @@ import type { ImmersiveSessionRailState } from './ImmersiveSessionRailState';
             pointer-events: auto;
         }
 
-        @media (width < 64rem) {
+        @container ngp-immersive-session (width < 64rem) {
             .shell--rail-open .body {
                 grid-template-columns: minmax(0, 1fr);
-                grid-template-rows: minmax(0, 1fr) minmax(12rem, 38dvh);
+                grid-template-rows: minmax(0, 1fr) minmax(12rem, 38cqh);
             }
 
             .rail {
@@ -348,7 +355,7 @@ import type { ImmersiveSessionRailState } from './ImmersiveSessionRailState';
             }
         }
 
-        @media (width < 40rem) {
+        @container ngp-immersive-session (width < 40rem) {
             .header {
                 align-items: flex-start;
                 flex-direction: column;

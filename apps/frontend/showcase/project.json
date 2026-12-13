@@ -1,0 +1,49 @@
+{
+    "name": "showcase",
+    "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot": "apps/frontend/showcase/src",
+    "projectType": "application",
+    "tags": ["app", "type:app", "showcase"],
+    "targets": {
+        "build": {
+            "executor": "@angular/build:application",
+            "dependsOn": [],
+            "outputs": ["{projectRoot}/dist"],
+            "options": {
+                "outputPath": "apps/frontend/showcase/dist",
+                "browser": "apps/frontend/showcase/src/main.ts",
+                "index": "apps/frontend/showcase/src/index.html",
+                "tsConfig": "apps/frontend/showcase/tsconfig.app.json",
+                "inlineStyleLanguage": "scss",
+                "styles": ["apps/frontend/showcase/src/styles.css"]
+            },
+            "configurations": {
+                "production": {
+                    "outputHashing": "all"
+                },
+                "development": {
+                    "optimization": false,
+                    "extractLicenses": false,
+                    "sourceMap": true
+                }
+            },
+            "defaultConfiguration": "production"
+        },
+        "serve": {
+            "executor": "@angular/build:dev-server",
+            "continuous": true,
+            "options": {
+                "buildTarget": "showcase:build:development",
+                "port": 4310
+            }
+        },
+        "typecheck": {
+            "executor": "nx:run-commands",
+            "cache": true,
+            "inputs": ["default", "^production"],
+            "options": {
+                "command": "tsc -p apps/frontend/showcase/tsconfig.app.json --noEmit"
+            }
+        }
+    }
+}
