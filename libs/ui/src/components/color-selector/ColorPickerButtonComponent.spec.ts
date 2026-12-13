@@ -5,8 +5,8 @@ import { ColorPickerButtonComponent } from './ColorPickerButtonComponent';
 vi.mock('@pixel-brewery/mosaik-elements-angular', () => ({ ColorPickerComponent: class ColorPickerComponent {} }));
 
 class ColorPickerButtonProbe extends ColorPickerButtonComponent {
-    public chooseColor(value: unknown): void {
-        this.onColorChange(value);
+    public chooseColor(color: string | null): void {
+        this.onColorChange(color === null ? null : { color });
     }
 }
 

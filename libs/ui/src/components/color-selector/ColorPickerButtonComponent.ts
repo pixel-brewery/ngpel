@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { ColorPickerComponent } from '@pixel-brewery/mosaik-elements-angular';
-import type { ColorEditorElementIntl } from '@pixel-brewery/mosaik-elements-foundation';
+import type { ColorEditorElementIntl, IColorChangedEventDetail } from '@pixel-brewery/mosaik-elements-foundation';
 import chroma from 'chroma-js';
 
 /** Opens Mosaik's color picker beside a preset palette and emits an opaque RGB hex value. @public */
@@ -82,7 +82,8 @@ export class ColorPickerButtonComponent {
 
     // #region Methods
 
-    protected onColorChange(value: unknown): void {
+    protected onColorChange(detail: IColorChangedEventDetail | null | undefined): void {
+        const value = detail?.color;
         if (this.disabled() || typeof value !== 'string' || !chroma.valid(value)) {
             return;
         }

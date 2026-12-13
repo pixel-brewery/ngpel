@@ -122,7 +122,7 @@ Current editor color, when chosen.
 ### onColorChange()
 
 ```ts
-protected onColorChange(value): void;
+protected onColorChange(detail): void;
 ```
 
 Defined in: [libs/ui/src/components/color-selector/ColorPickerButtonComponent.ts:85](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/color-selector/ColorPickerButtonComponent.ts#L85)
@@ -131,7 +131,7 @@ Defined in: [libs/ui/src/components/color-selector/ColorPickerButtonComponent.ts
 
 | Parameter | Type |
 | ------ | ------ |
-| `value` | `unknown` |
+| `detail` | `IColorChangedEventDetail` \| `null` \| `undefined` |
 
 #### Returns
 
