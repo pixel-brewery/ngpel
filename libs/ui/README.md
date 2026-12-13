@@ -71,7 +71,7 @@ import {
 | `@pixel-brewery/mosaik-elements`            | `>=0.1.255` _(optional)_        |
 | `@pixel-brewery/mosaik-elements-angular`    | `>=0.1.255` _(optional)_        |
 | `@pixel-brewery/mosaik-elements-foundation` | `>=0.1.255` _(optional)_        |
-| `@pixel-brewery/ngpel-core`                 | `0.0.46`                        |
+| `@pixel-brewery/ngpel-core`                 | `0.0.47`                        |
 | `marked`                                    | `>=18.0.0`                      |
 | `rxjs`                                      | `>=7.8.0 <8.0.0`                |
 
