@@ -5,13 +5,9 @@ editUrl: false
 ---
 # Interface: IFilterController
 
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:16](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L16)
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:15](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L15)
 
 Controller for list filter visibility, application and saved filters.
-
-## Extends
-
-- `IPresenterController`
 
 ## Properties
 
@@ -21,73 +17,9 @@ Controller for list filter visibility, application and saved filters.
 readonly activeFilters: Signal<FilterValues>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:20](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L20)
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:19](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L19)
 
 Active filter values.
-
-***
-
-### applyFilterCommand
-
-```ts
-readonly applyFilterCommand: Command<FilterValues>;
-```
-
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:50](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L50)
-
-Applies filter values.
-
-***
-
-### applySavedFilterCommand
-
-```ts
-readonly applySavedFilterCommand: Command<string>;
-```
-
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:60](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L60)
-
-Applies a saved filter.
-
-***
-
-### closeFilterCommand
-
-```ts
-readonly closeFilterCommand: Command<void>;
-```
-
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:45](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L45)
-
-Closes the filter panel.
-
-***
-
-### deleteSavedFilterCommand
-
-```ts
-readonly deleteSavedFilterCommand: Command<string>;
-```
-
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:65](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L65)
-
-Deletes a saved filter.
-
-***
-
-### host
-
-```ts
-readonly host: IPresenterControllerHostRef<IViewPresenter>;
-```
-
-Defined in: [libs/mvp/src/controllers/IPresenterController.ts:30](https://github.com/pixel-brewery/ngpel/blob/main/libs/mvp/src/controllers/IPresenterController.ts#L30)
-
-The presenter that owns the controller.
-
-#### Inherited from
-
-`IPresenterController.host`
 
 ***
 
@@ -97,7 +29,7 @@ The presenter that owns the controller.
 readonly isFilterActive: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:30](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L30)
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:29](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L29)
 
 Whether a filter is active.
 
@@ -109,7 +41,7 @@ Whether a filter is active.
 readonly isFilterVisible: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:25](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L25)
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:24](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L24)
 
 Whether the filter panel is visible.
 
@@ -121,71 +53,126 @@ Whether the filter panel is visible.
 readonly savedFilters: Signal<readonly ISavedFilter[]>;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:35](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L35)
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:34](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L34)
 
 Persisted saved filters.
 
-***
+## Methods
 
-### saveFilterCommand
-
-```ts
-readonly saveFilterCommand: Command<ISavedFilterCreateRequest>;
-```
-
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:55](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L55)
-
-Saves filter values.
-
-***
-
-### toggleFilterCommand
+### applyFilter()
 
 ```ts
-readonly toggleFilterCommand: Command<void>;
+applyFilter(values): void;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:40](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L40)
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:51](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L51)
+
+Applies filter values and persists them as the live preference when one is configured.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `values` | [`FilterValues`](TypeAlias.FilterValues) | The filter values to apply; an empty object clears the filter. |
+
+#### Returns
+
+`void`
+
+***
+
+### applySavedFilter()
+
+```ts
+applySavedFilter(id): void;
+```
+
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:65](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L65)
+
+Opens the filter panel and applies a saved filter; an unknown identifier is ignored.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `id` | `string` | The identifier of the saved filter. |
+
+#### Returns
+
+`void`
+
+***
+
+### closeFilter()
+
+```ts
+closeFilter(): void;
+```
+
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:44](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L44)
+
+Closes the filter panel; closing an already closed panel has no effect.
+
+#### Returns
+
+`void`
+
+***
+
+### deleteSavedFilter()
+
+```ts
+deleteSavedFilter(id): void;
+```
+
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:72](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L72)
+
+Deletes a saved filter.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `id` | `string` | The identifier of the saved filter. |
+
+#### Returns
+
+`void`
+
+***
+
+### saveFilter()
+
+```ts
+saveFilter(request): void;
+```
+
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:58](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L58)
+
+Saves filter values under a name.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `request` | [`ISavedFilterCreateRequest`](Interface.ISavedFilterCreateRequest) | The name and values to save. |
+
+#### Returns
+
+`void`
+
+***
+
+### toggleFilter()
+
+```ts
+toggleFilter(): void;
+```
+
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts:39](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/IFilterController.ts#L39)
 
 Toggles the filter panel.
 
-## Methods
-
-### presenterConnected()?
-
-```ts
-presenterConnected?(): void;
-```
-
-Defined in: [libs/mvp/src/controllers/IPresenterController.ts:42](https://github.com/pixel-brewery/ngpel/blob/main/libs/mvp/src/controllers/IPresenterController.ts#L42)
-
-Called once, immediately after the controller was created in the presenter's injection
-context.
-
 #### Returns
 
 `void`
-
-#### Inherited from
-
-`IPresenterController.presenterConnected`
-
-***
-
-### presenterDisconnected()?
-
-```ts
-presenterDisconnected?(): void;
-```
-
-Defined in: [libs/mvp/src/controllers/IPresenterController.ts:49](https://github.com/pixel-brewery/ngpel/blob/main/libs/mvp/src/controllers/IPresenterController.ts#L49)
-
-Called once, while the owning presenter is disposed.
-
-#### Returns
-
-`void`
-
-#### Inherited from
-
-`IPresenterController.presenterDisconnected`

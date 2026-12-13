@@ -86,4 +86,17 @@ describe('SignalPipe', () => {
         // Assert
         expect((fixture.nativeElement as HTMLElement).textContent?.trim()).toBe('7');
     });
+
+    it('renders a changed value on the next change detection', () => {
+        // Arrange
+        const fixture = TestBed.configureTestingModule({ imports: [HostComponent] }).createComponent(HostComponent);
+        fixture.detectChanges();
+        fixture.componentInstance.value.set(8);
+
+        // Act
+        fixture.detectChanges();
+
+        // Assert
+        expect((fixture.nativeElement as HTMLElement).textContent?.trim()).toBe('8');
+    });
 });

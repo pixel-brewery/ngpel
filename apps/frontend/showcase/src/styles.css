@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@import '@pixel-brewery/mosaik-themes/tailwind/v4/joy';
+
+/* The ngpel templates arrange themselves with Tailwind utilities; compile those of the library sources too. */
+@source '../../../../libs/ui/src';
+@source '../../../../libs/core/src';
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font: var(--mosaik-typography-body2);
+    color: var(--mosaik-scheme-foreground);
+    background: var(--mosaik-scheme-background);
+}
+
+.typography-headline4 {
+    margin: 0;
+    font: var(--mosaik-typography-headline4);
+}
+
+.typography-headline6 {
+    margin: 0;
+    font: var(--mosaik-typography-headline6);
+}
+
+.typography-subtitle2 {
+    margin: 0;
+    font: var(--mosaik-typography-subtitle2);
+}

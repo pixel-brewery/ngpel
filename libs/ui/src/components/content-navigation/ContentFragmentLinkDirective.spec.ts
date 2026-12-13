@@ -2,6 +2,8 @@
 
 import { DOCUMENT, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { NavigationEnd, NavigationStart, Router, type Event as RouterEvent } from '@angular/router';
+import { Subject } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ContentFragmentLinkDirective } from './ContentFragmentLinkDirective';
 import { ContentNavigationContext } from './ContentNavigationContext';
@@ -11,6 +13,8 @@ import { ContentNavigationContext } from './ContentNavigationContext';
 describe('ContentFragmentLinkDirective', () => {
     let context: ContentNavigationContext;
     let directive: ContentFragmentLinkDirective;
+    let location: { pathname: string; search: string };
+    let routerEvents: Subject<RouterEvent>;
 
     /** Reads the host binding the directive publishes. */
     function href(): string {
@@ -21,11 +25,15 @@ describe('ContentFragmentLinkDirective', () => {
         context = new ContentNavigationContext();
         context.register({ id: 'summary', label: 'Summary' });
 
+        location = { pathname: '/external/commercial-process/public-token', search: '?preview=1' };
+        routerEvents = new Subject<RouterEvent>();
+
         TestBed.configureTestingModule({
             providers: [
                 ContentFragmentLinkDirective,
                 { provide: ContentNavigationContext, useValue: context },
-                { provide: DOCUMENT, useValue: { location: { pathname: '/external/commercial-process/public-token', search: '?preview=1' } } },
+                { provide: DOCUMENT, useValue: { location } },
+                { provide: Router, useValue: { events: routerEvents } },
             ],
         });
 
@@ -41,6 +49,30 @@ describe('ContentFragmentLinkDirective', () => {
 
         // Assert
         expect(link).toBe('/external/commercial-process/public-token?preview=1#summary');
+    });
+
+    it('follows a completed navigation that keeps the directive alive', () => {
+        // Arrange
+        href();
+        location.search = '?preview=2';
+
+        // Act
+        routerEvents.next(new NavigationEnd(2, '/external/commercial-process/public-token?preview=2', '/external/commercial-process/public-token?preview=2'));
+
+        // Assert
+        expect(href()).toBe('/external/commercial-process/public-token?preview=2#summary');
+    });
+
+    it('keeps the link until a navigation completes', () => {
+        // Arrange
+        href();
+        location.search = '?preview=2';
+
+        // Act
+        routerEvents.next(new NavigationStart(2, '/external/commercial-process/public-token?preview=2'));
+
+        // Assert
+        expect(href()).toBe('/external/commercial-process/public-token?preview=1#summary');
     });
 
     it('activates the destination immediately, before the browser scrolls to it', () => {

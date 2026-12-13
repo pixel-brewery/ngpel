@@ -20,11 +20,11 @@ vi.mock('@pixel-brewery/mosaik-elements-angular', async () => {
     angular.Component({
         selector: 'mosaik-toggle-button',
         template: '<ng-content />',
-        inputs: ['appearance', 'ngpCommand', 'size', 'variant'],
+        inputs: ['appearance', 'disabled', 'size', 'variant'],
     })(ToggleButtonStub);
 
     class ButtonStub {}
-    angular.Component({ selector: 'mosaik-button', template: '', inputs: ['appearance', 'ngpCommand', 'size'] })(ButtonStub);
+    angular.Component({ selector: 'mosaik-button', template: '', inputs: ['appearance', 'disabled', 'size'] })(ButtonStub);
 
     class IconNameStub {}
     angular.Directive({ selector: '[iconName]', inputs: ['iconName'] })(IconNameStub);
@@ -145,18 +145,29 @@ describe('RailComponent', () => {
         ]).toEqual(['ai', false, true]);
     });
 
-    it('returns to the action state when the back command runs', () => {
+    it('returns to the action state when the back button is clicked', () => {
         // Arrange
         rail.activateContent('ai');
         detectChanges();
-        const { backCommand } = rail as unknown as { readonly backCommand: { execute(parameter: void): void } };
+        const back = host.querySelector('mosaik-toggle-button') as HTMLElement;
 
         // Act
-        backCommand.execute(undefined);
+        back.click();
         detectChanges();
 
         // Assert
         expect(rail.activeContentKey()).toBeNull();
+    });
+
+    it('disables the back button while no content is open', () => {
+        // Arrange
+        const back = () => getDebugNode(host.querySelector('mosaik-toggle-button'))?.componentInstance as { disabled: boolean };
+
+        // Act
+        detectChanges();
+
+        // Assert
+        expect(back().disabled).toBe(true);
     });
 
     it('uses a sheet in floating mode and clears the active content on close', () => {

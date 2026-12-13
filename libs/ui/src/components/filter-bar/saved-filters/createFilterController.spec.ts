@@ -3,28 +3,25 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { type IUserPreferenceStorage, provideUserPreferences, withUserPreferenceStorage } from '@pixel-brewery/ngpel-core/storage';
-import type { IPresenterControllerHostRef } from '@pixel-brewery/ngpel-mvp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { FilterValues } from '../IFilterDefinition';
 import { createFilterController } from './createFilterController';
 
 // #endregion
 
-vi.mock('@pixel-brewery/ngpel-mvp', () => ({
-    command: (execute: (value?: unknown) => void) => ({ execute }),
+const savedFilterController = vi.hoisted(() => ({
+    savedFilters: () => [],
+    save: vi.fn(),
+    remove: vi.fn(),
+    find: vi.fn(),
 }));
 
 vi.mock('./createSavedFilterController', () => ({
-    createSavedFilterController: () => ({
-        savedFilters: () => [],
-        save: () => undefined,
-        remove: () => undefined,
-        find: () => undefined,
-    }),
+    createSavedFilterController: () => savedFilterController,
 }));
 
 describe('createFilterController', () => {
     const liveKey = 'live-filter-test';
-    const host = {} as IPresenterControllerHostRef;
     const preferences = new Map<string, unknown>();
     const storage: IUserPreferenceStorage = {
         read: (key, codec) => codec.parse(preferences.get(key)),
@@ -38,27 +35,23 @@ describe('createFilterController', () => {
 
     afterEach(() => {
         preferences.clear();
+        vi.clearAllMocks();
         TestBed.resetTestingModule();
     });
 
     it('should close idempotently and reopen with the next toggle', () => {
-        const controller = createFilterController({
-            savedFilterStorageKey: 'filter-controller-test',
-            activeFilters: signal({}),
-            isFilterActive: signal(false),
-            applyFilterValues: () => undefined,
-        })({} as IPresenterControllerHostRef);
+        const controller = createController();
 
-        controller.toggleFilterCommand.execute();
+        controller.toggleFilter();
 
         expect(controller.isFilterVisible()).toBe(true);
 
-        controller.closeFilterCommand.execute();
-        controller.closeFilterCommand.execute();
+        controller.closeFilter();
+        controller.closeFilter();
 
         expect(controller.isFilterVisible()).toBe(false);
 
-        controller.toggleFilterCommand.execute();
+        controller.toggleFilter();
 
         expect(controller.isFilterVisible()).toBe(true);
     });
@@ -79,7 +72,7 @@ describe('createFilterController', () => {
                 activeFilters: signal(values),
                 isFilterActive: signal(true),
                 applyFilterValues,
-            })(host),
+            }),
         );
 
         // assert
@@ -100,13 +93,81 @@ describe('createFilterController', () => {
                 activeFilters: signal(values),
                 isFilterActive: signal(true),
                 applyFilterValues: vi.fn(),
-            })(host),
+            }),
         );
 
         // act
-        controller.applyFilterCommand.execute({});
+        controller.applyFilter({});
 
         // assert
         expect(preferences.has(liveKey)).toBe(false);
     });
+
+    it('opens the panel and applies the values of a saved filter', () => {
+        // Arrange
+        const applyFilterValues = vi.fn();
+        const values = { search: 'report' };
+        savedFilterController.find.mockReturnValue({ id: 'saved', name: 'Reports', values });
+        const controller = createController(applyFilterValues);
+
+        // Act
+        controller.applySavedFilter('saved');
+
+        // Assert
+        expect(controller.isFilterVisible()).toBe(true);
+        expect(applyFilterValues).toHaveBeenCalledExactlyOnceWith(values);
+    });
+
+    it('ignores an unknown saved filter', () => {
+        // Arrange
+        const applyFilterValues = vi.fn();
+        savedFilterController.find.mockReturnValue(undefined);
+        const controller = createController(applyFilterValues);
+
+        // Act
+        controller.applySavedFilter('missing');
+
+        // Assert
+        expect(controller.isFilterVisible()).toBe(false);
+        expect(applyFilterValues).not.toHaveBeenCalled();
+    });
+
+    it('saves and deletes named filters through the saved filter store', () => {
+        // Arrange
+        const controller = createController();
+        const values = { search: 'report' };
+
+        // Act
+        controller.saveFilter({ name: 'Reports', values });
+        controller.deleteSavedFilter('saved');
+
+        // Assert
+        expect(savedFilterController.save).toHaveBeenCalledExactlyOnceWith('Reports', values);
+        expect(savedFilterController.remove).toHaveBeenCalledExactlyOnceWith('saved');
+    });
+
+    it('requires an injection context', () => {
+        // Arrange
+        const create = (): unknown =>
+            createFilterController({
+                savedFilterStorageKey: 'outside',
+                activeFilters: signal({}),
+                isFilterActive: signal(false),
+                applyFilterValues: () => undefined,
+            });
+
+        // Act / Assert
+        expect(create).toThrow(/injection context/);
+    });
 });
+
+function createController(applyFilterValues: (values: FilterValues) => void = () => undefined) {
+    return TestBed.runInInjectionContext(() =>
+        createFilterController({
+            savedFilterStorageKey: 'filter-controller-test',
+            activeFilters: signal({}),
+            isFilterActive: signal(false),
+            applyFilterValues,
+        }),
+    );
+}

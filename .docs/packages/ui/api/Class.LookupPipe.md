@@ -9,7 +9,7 @@ Defined in: [libs/ui/src/pipes/logic/LookupPipe.ts:18](https://github.com/pixel-
 
 Resolves a key through a lookup table, which replaces the `@switch` ladders a template grows once
 a status, a severity or a kind has more than two branches:
-`[icon]="ticket.status | ngpLookup: statusIcons : 'help'"`.
+`[icon]="ticket.status | ngpLookup: statusIcons : 'info-circle'"`.
 
 A key that the table does not hold — including `null` and `undefined` — yields the fallback, so a
 value the backend adds later cannot render as an empty cell.

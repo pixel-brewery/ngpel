@@ -53,17 +53,17 @@ const LEVEL_STAGGER = 40;
                 } @else if (isCompact()) {
                     <div part="compact-path">
                         @if (parent(); as parent) {
-                            @if (parent.command; as command) {
+                            @if (parent.navigate) {
                                 @let accessibleBackLabel = backLabel() ?? parent.label;
                                 <mosaik-button
                                     part="back"
                                     [attr.test-id]="'page-path-back'"
                                     [label]="headerLayout() ? (accessibleBackLabel | format: parent.label) : parent.label"
                                     [attr.aria-label]="headerLayout() ? null : accessibleBackLabel"
-                                    [iconName]="headerLayout() ? 'chevronLeft' : 'chevron-left'"
+                                    iconName="chevron-left"
                                     [iconSize]="headerLayout() ? 'small' : undefined"
                                     [appearance]="'plain'"
-                                    [disabled]="!command.canExecute()"
+                                    [disabled]="!!parent.disabled"
                                     (click)="activate($event, parent)"
                                 >
                                     @if (headerLayout()) {
@@ -79,18 +79,19 @@ const LEVEL_STAGGER = 40;
                 } @else {
                     <mosaik-breadcrumb part="breadcrumb">
                         @for (crumb of trail(); track crumb.key; let last = $last) {
-                            @let command = last ? null : crumb.level.command;
+                            @let navigable = !last && !!crumb.level.navigate;
+                            @let available = navigable && !crumb.level.disabled;
                             <mosaik-breadcrumb-item
                                 #levelElement
                                 part="level"
-                                [class.is-link]="!!command"
+                                [class.is-link]="navigable"
                                 [label]="crumb.level.label"
                                 [isActive]="last"
-                                [underline]="command ? 'hover' : 'never'"
+                                [underline]="navigable ? 'hover' : 'never'"
                                 [attr.aria-current]="last ? 'page' : null"
-                                [attr.role]="command ? 'link' : null"
-                                [attr.aria-disabled]="command && !command.canExecute() ? 'true' : null"
-                                [attr.tabindex]="command ? (command.canExecute() ? 0 : -1) : null"
+                                [attr.role]="navigable ? 'link' : null"
+                                [attr.aria-disabled]="navigable && !available ? 'true' : null"
+                                [attr.tabindex]="navigable ? (available ? 0 : -1) : null"
                                 (click)="activate($event, crumb.level, last)"
                                 (keydown.enter)="activate($event, crumb.level, last)"
                             />
@@ -348,12 +349,20 @@ export class PagePathOutletComponent {
 
     // #region Methods
 
+    /**
+     * Navigates to an available parent level.
+     *
+     * @protected
+     * @param event - The click or Enter key on the level.
+     * @param level - The activated level.
+     * @param current - Whether the level names the current page.
+     */
     protected activate(event: Event, level: IPagePathLevel, current = false): void {
-        if (current || !level.command?.canExecute()) {
+        if (current || !level.navigate || level.disabled) {
             return;
         }
         event.preventDefault();
-        level.command.execute();
+        level.navigate();
     }
 
     private showLevels(): void {

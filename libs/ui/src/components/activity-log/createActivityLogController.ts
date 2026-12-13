@@ -1,7 +1,6 @@
 // #region Imports
 
 import { assertInInjectionContext, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
-import { command } from '@pixel-brewery/ngpel-mvp';
 import { defaultIfEmpty, defer, take, type Subscription } from 'rxjs';
 import type { ActivityLogState } from './ActivityLogState';
 import type { IActivityLogController } from './IActivityLogController';
@@ -59,8 +58,6 @@ class ActivityLogController<T> implements IActivityLogController<T> {
     public readonly state = this._state.asReadonly();
     public readonly moreState = this._moreState.asReadonly();
     public readonly hasMore = computed(() => this._offset() < this._total());
-    public readonly reloadCommand = command(() => this.load());
-    public readonly loadMoreCommand = command(() => this.loadMore());
 
     // #endregion
 
@@ -72,7 +69,7 @@ class ActivityLogController<T> implements IActivityLogController<T> {
 
     public ensureLoaded(): void {
         if (this._state() === 'idle') {
-            this.load();
+            this.reload();
         }
     }
 
@@ -81,7 +78,7 @@ class ActivityLogController<T> implements IActivityLogController<T> {
             return;
         }
         if (this._state() !== 'loaded') {
-            this.load();
+            this.reload();
             return;
         }
 
@@ -101,7 +98,7 @@ class ActivityLogController<T> implements IActivityLogController<T> {
         );
     }
 
-    private load(): void {
+    public reload(): void {
         this._state.set('loading');
         this._moreState.set('idle');
         this.request(
@@ -121,7 +118,7 @@ class ActivityLogController<T> implements IActivityLogController<T> {
         );
     }
 
-    private loadMore(): void {
+    public loadMore(): void {
         if (this._state() !== 'loaded' || this._moreState() === 'loading' || !this.hasMore()) {
             return;
         }
@@ -167,7 +164,7 @@ class ActivityLogController<T> implements IActivityLogController<T> {
         this._offset.set(0);
         this._total.set(0);
         if (this._state() !== 'idle') {
-            this.load();
+            this.reload();
         }
     }
 

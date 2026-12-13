@@ -14,7 +14,7 @@ The presentation layer: every component, directive and pipe the products share â
 
 | Entry point                           | Public symbols | Peer dependencies                                                                                                                                                                                                                             |
 | ------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@pixel-brewery/ngpel-ui`             | 294            | `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/cdk`, `@angular/platform-browser`, `@pixel-brewery/mosaik-elements`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation` |
+| `@pixel-brewery/ngpel-ui`             | 289            | `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/cdk`, `@angular/platform-browser`, `@pixel-brewery/mosaik-elements`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation` |
 | `@pixel-brewery/ngpel-ui/markdown`    | 9              | `marked`, `@pixel-brewery/markdowner-core`                                                                                                                                                                                                    |
 | `@pixel-brewery/ngpel-ui/google-maps` | 8              | `@angular/core`, `@angular/common`, `@angular/google-maps`, `@googlemaps/markerclusterer`, `@pixel-brewery/mosaik-elements-angular`, `rxjs`                                                                                                   |
 
@@ -40,11 +40,30 @@ export class FileRowComponent {}
 
 ## What stays in the application
 
-Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.250 or later and import the providers from their Angular component entry points, for example `provideCalendarIntl` from `@pixel-brewery/mosaik-elements-angular/components/calendar`. Import Signal Forms validators and status classes from `@pixel-brewery/mosaik-elements-angular`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
+Theme tokens, translation catalogues, product-specific layouts and domain views stay in the application. For Mosaik controls, use Mosaik Angular and Foundation 0.1.255 or later and import the providers from their Angular component entry points, for example `provideCalendarIntl` from `@pixel-brewery/mosaik-elements-angular/components/calendar`. Import Signal Forms validators and status classes from `@pixel-brewery/mosaik-elements-angular`. Import the providers for ngPEL components from ngPEL. Mosaik and CodeMirror are optional peers: install them only for the components that render through them.
+
+## Application providers
+
+Some building blocks rely on services the application registers once:
+
+- `ngp-rail-actions` animates through Mosaik's `mosaikAnimate`: add `provideAnimate()` from `@pixel-brewery/mosaik-elements-angular/cdk/animations`.
+- `ngp-ai-rail` and `ngpVoiceRecorder` dictate through the audio services of `ngpel-core`: add `provideAudioRecorder(...)` with a transcriber, and `provideAudioInputDevices()`.
+- `ngpExpandableMultiline` translates its action labels when Mosaik's `TranslateService` is provided and shows English labels otherwise.
 
 ## Standard-only filtering
 
 Bind `FilterBarComponent` with `[advancedModeEnabled]="false"` when a consumer supports only standard key/value filters. The default is `true`, preserving the Standard/Advanced mode selector. Standard-only bars keep the shared card, header, fields and footer, hide the mode selector and reject attempts to activate Advanced mode. Advanced values supplied through `value` or the active-filter preference reset the bar to empty Standard fields without emitting `filterChange`; they are not converted into a partial standard query. A later standard field edit or explicit reset emits normal standard values. Restricting a currently advanced bar also changes its displayed mode silently. Applications remain responsible for validating the filter shapes accepted by their query and saved-filter adapters.
+
+## Migrating from ngpel-mvp commands
+
+ngpel-ui no longer depends on `@pixel-brewery/ngpel-mvp`. Its components take inputs and emit outputs, and its controllers expose methods; bind your presenter's commands in the view.
+
+- `ngp-picker-create-action`: replace `[createCommand]="presenter.create"` with `[disabled]="!presenter.create.canExecute()" (create)="presenter.create.execute()"`.
+- `ngp-ai-rail-choice`: replace `[executeCommand]` with `(execute)` and `[configurationExecuteCommand]` with `(configurationExecute)`; both emit the value the command received. Bind `[disabled]` to the command's `canExecute()`. A choice without `disabled` is now enabled even when nothing listens to it.
+- `IPagePathLevel`: replace `command` with `navigate: () => command.execute()` and `disabled: !command.canExecute()`.
+- `createFilterController(config)` returns the `IFilterController` itself instead of a `usePresenterController` factory; create it in an injection context. `toggleFilterCommand`, `closeFilterCommand`, `applyFilterCommand`, `saveFilterCommand`, `applySavedFilterCommand` and `deleteSavedFilterCommand` are now the methods `toggleFilter()`, `closeFilter()`, `applyFilter(values)`, `saveFilter(request)`, `applySavedFilter(id)` and `deleteSavedFilter(id)`. The controller no longer has a `host`.
+- `IActivityLogController`: `reloadCommand.execute()` and `loadMoreCommand.execute()` are now `reload()` and `loadMore()`.
+- `ngp-page-toolbar` reads the disabled state of its actions from their reflected `disabled` attribute, so it works with any command directive or plain `[disabled]` binding.
 
 ## Migrating from ngpel-router
 
@@ -64,6 +83,11 @@ Bind `FilterBarComponent` with `[advancedModeEnabled]="false"` when a consumer s
 - Bind Dynamic Form with `[definition]`, `[value]` and `(valueChanged)`. Read `valid` and `canSubmit` as booleans on the native element. Provide initial answers in the model if the caller needs them before the first edit. Use the field template API when a field needs a custom editor.
 - Replace `ngp-activity-text-change` and `diffActivityText` with `mosaik-text-diff`: pass both texts as `beforeText` and `afterText`. Runs of unchanged paragraphs collapse into a disclosure, and its labels come from the element's `intl` instead of the `unchangedLabel`, `beforeLabel` and `afterLabel` inputs.
 - The dashboard widget grid has left ngpel: `@pixel-brewery/ngpel-ui/widget` and `WIDGET_TOUR_TARGETS` are gone. The widget registry, grid, layout algebra and codec are owned by the product that uses them.
+- `ngp-audit-log` has left ngpel: `AuditLogComponent`, `IAuditLogChange`, `IAuditLogChangeGroup` and the `AuditLog*` label, icon, value and side types are gone. Render each entry of `ngp-activity-log` with your own template through `ngpActivityLogEntry`, and compare long texts with `mosaik-text-diff`.
+- The image preview pipe is now named `ngpImagePreviewImage` like every other ngpel pipe: replace `| imagePreviewImage` with `| ngpImagePreviewImage`. The bare attribute `<div ngpImagePreviewGroup>` previews the descendant images.
+- ngpel components name their icons with the kebab-case alias vocabulary of `@pixel-brewery/mosaik-icons` (`close`, `chevron-left`, `microphone`, `volume-off`, â€¦). An application that registered camelCase names for them can drop those registrations.
+- `ngp-immersive-session-shell` fills its container and adapts to that container's size instead of the viewport. It no longer claims `100dvh` on its own: a full-screen session gives the shell a full-height container, and an embedded one gives it the frame it should fill. A transcript sheet that replaces the rail follows the shell's width (below 60rem in the orb layout).
+- `ngp-ai-rail` with an `emptyText` opens the result section with that message when a request ends without a result; without one, it returns to the section the request started from.
 - Condition Group reports `(removeGroupRequested)` for removal. `FilePreviewPipe` remains available from ngPEL for converting browser files into thumbnail previews with automatic object URL cleanup. `resolveDynamicFormLayoutClasses` remains available for caller-owned Tailwind layouts.
 
 ## API reference

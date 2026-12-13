@@ -19,10 +19,10 @@
     // The full-screen surface starts behind the iPhone status bar. Grow the grid row by its
     // safe inset so header controls remain inside the row and the stage starts below them.
     --ngp-immersive-session-header-height: calc(4rem + env(safe-area-inset-top, 0px));
-    // Reserve space below the centered orb when page zoom leaves less viewport height.
-    --ngp-immersive-session-orb-size: clamp(7rem, calc(60dvh - 15rem), 21.375rem);
+    // Reserve space below the centered orb when the shell is short, e.g. embedded or zoomed.
+    --ngp-immersive-session-orb-size: clamp(7rem, calc(60cqh - 15rem), 21.375rem);
     --ngp-immersive-session-orb-top: calc(50% - var(--ngp-immersive-session-header-height) / 2 - var(--ngp-immersive-session-orb-size) / 2);
-    --ngp-immersive-session-orb-stage-gap: clamp(0.75rem, calc(10dvh - 4rem), 2rem);
+    --ngp-immersive-session-orb-stage-gap: clamp(0.75rem, calc(10cqh - 4rem), 2rem);
     --ngp-immersive-session-dock-bottom: max(1.75rem, env(safe-area-inset-bottom));
     // Fits one row of default-size Mosaik controls with even padding.
     --ngp-immersive-session-dock-height: 3.25rem;
@@ -33,7 +33,6 @@
     grid-template-rows: var(--ngp-immersive-session-header-height) minmax(0, 1fr);
     width: 100%;
     height: 100%;
-    min-height: 100dvh;
     // Clipping instead of hiding keeps the surface from becoming a scroll container that focus or
     // scrollIntoView could shift.
     overflow: clip;
@@ -177,7 +176,7 @@
         width: min(47.5rem, 100% - 2rem);
         min-height: 0;
         margin-inline: auto;
-        padding-block: clamp(1.5rem, 8dvh, 4.375rem) 1.5rem;
+        padding-block: clamp(1.5rem, 8cqh, 4.375rem) 1.5rem;
         transition:
             opacity var(--mosaik-duration-short) var(--ngp-immersive-session-easing),
             transform var(--mosaik-duration-medium) var(--ngp-immersive-session-easing);
@@ -227,8 +226,8 @@
         position: absolute;
         z-index: 3;
         top: var(--ngp-immersive-session-orb-top);
-        right: clamp(1rem, 3.5vw, 3.125rem);
-        width: min(20.625rem, 24vw);
+        right: clamp(1rem, 3.5cqw, 3.125rem);
+        width: min(20.625rem, 24cqw);
         height: calc(var(--ngp-immersive-session-orb-size) + 1.5rem);
         overflow: clip;
         overflow-clip-margin: 1rem;
@@ -418,10 +417,16 @@
         overflow: visible;
     }
 
-    // Mosaik lt-md (< 960px): the consumer shows the transcript as a sheet; no rail, bubbles or handle.
-    @media (width < 60rem) {
+    // Mosaik lt-md (< 960px of the shell's width): the consumer shows the transcript as a sheet; no rail, bubbles or handle.
+    @container ngp-immersive-session (width < 60rem) {
         & {
-            --ngp-immersive-session-orb-size: clamp(7rem, min(34dvh, 70vw, calc(60dvh - 15rem)), 17rem);
+            --ngp-immersive-session-orb-size: clamp(7rem, min(34cqh, 70cqw, calc(60cqh - 15rem)), 17rem);
+            // Without a rail there is nothing to make room for: an open rail state keeps the stage centered.
+            --ngp-immersive-session-stage-shift: 0px;
+        }
+
+        &[data-rail] [part='status'] {
+            translate: none;
         }
 
         [part='header'] {
@@ -435,8 +440,8 @@
         }
     }
 
-    // Mosaik xs (< 600px): the dock spans the viewport.
-    @media (width < 37.5rem) {
+    // Mosaik xs (< 600px of the shell's width): the dock spans the shell.
+    @container ngp-immersive-session (width < 37.5rem) {
         & {
             --ngp-immersive-session-dock-bottom: max(0.5rem, env(safe-area-inset-bottom));
         }

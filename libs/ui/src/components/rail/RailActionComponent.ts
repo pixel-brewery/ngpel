@@ -9,8 +9,6 @@ import {
     TooltipDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
 import type { Appearance, Variant } from '@pixel-brewery/mosaik-elements-foundation';
-import { CommandDirective } from '@pixel-brewery/ngpel-mvp';
-import { command, type Command } from '@pixel-brewery/ngpel-mvp';
 import { RAIL_HOST } from './RailHostToken';
 
 // #endregion
@@ -23,7 +21,7 @@ import { RAIL_HOST } from './RailHostToken';
  */
 @Component({
     selector: 'ngp-rail-action',
-    imports: [CommandDirective, FloatingActionButtonComponent, IconNameDirective, SkeletonComponent, ToggleButtonComponent, TooltipDirective],
+    imports: [FloatingActionButtonComponent, IconNameDirective, SkeletonComponent, ToggleButtonComponent, TooltipDirective],
     template: `
         @if (visible()) {
             @if (loading()) {
@@ -43,9 +41,9 @@ import { RAIL_HOST } from './RailHostToken';
                     [variant]="variant()"
                     [appearance]="appearance()"
                     [size]="'large'"
-                    [disabled]="!activateCommand.canExecute()"
+                    [disabled]="!canActivate()"
                     [attr.test-id]="testId() || null"
-                    [ngpCommand]="{ click: activateCommand }"
+                    (click)="onActivate($event)"
                 >
                     <span slot="label" [class.sr-only]="!floatingLabel()">{{ floatingLabel() || label() }}</span>
                 </mosaik-fab>
@@ -58,9 +56,9 @@ import { RAIL_HOST } from './RailHostToken';
                     [variant]="variant()"
                     [appearance]="appearance()"
                     [size]="'small'"
-                    [disabled]="!activateCommand.canExecute()"
+                    [disabled]="!canActivate()"
                     [attr.test-id]="testId() || null"
-                    [ngpCommand]="{ click: activateCommand }"
+                    (click)="onActivate($event)"
                 />
             }
         }
@@ -75,18 +73,6 @@ export class RailActionComponent {
 
     protected readonly _railHost = inject(RAIL_HOST);
     protected readonly floatingAction = this._railHost.usesFloatingActions ?? (() => false);
-    private readonly _activateCommand: Command<void> = command(
-        () => {
-            const target = this.target();
-            if (target !== null) {
-                this._railHost.activateContent(target);
-            }
-        },
-        computed(() => {
-            const target = this.target();
-            return this.visible() && !this.loading() && !resolveBooleanState(this.disabled()) && (target === null || this._railHost.hasContent(target));
-        }),
-    );
 
     // #endregion
 
@@ -180,18 +166,38 @@ export class RailActionComponent {
     public readonly testId: InputSignal<string> = input('');
 
     /**
-     * Command that activates the configured target through the generic rail host.
+     * Whether the action is visible, settled, enabled and its target content exists.
      *
      * @protected
      * @readonly
      */
-    protected get activateCommand(): Command<void> {
-        return this._activateCommand;
-    }
+    protected readonly canActivate: Signal<boolean> = computed(() => {
+        const target = this.target();
+        return this.visible() && !this.loading() && !resolveBooleanState(this.disabled()) && (target === null || this._railHost.hasContent(target));
+    });
 
     // #endregion
 
     // #region Methods
+
+    /**
+     * Activates the configured target through the generic rail host.
+     *
+     * @protected
+     * @param event - The click on the action button.
+     */
+    protected onActivate(event: Event): void {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const target = this.target();
+        if (!this.canActivate() || target === null) {
+            return;
+        }
+
+        this._railHost.activateContent(target);
+    }
+
     // #endregion
 }
 

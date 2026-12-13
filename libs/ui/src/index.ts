@@ -58,15 +58,6 @@ export { AudioActivityOrbComponent } from './components/audio-activity-orb/Audio
 export type { AudioActivityState } from './components/audio-activity-orb/AudioActivityState';
 export type { AudioSignalQuality } from './components/audio-signal-quality-indicator/AudioSignalQuality';
 export { AudioSignalQualityIndicatorComponent } from './components/audio-signal-quality-indicator/AudioSignalQualityIndicatorComponent';
-export type { AuditLogChangeSide } from './components/audit-log/AuditLogChangeSide';
-export type { AuditLogChangeValueFormatter } from './components/audit-log/AuditLogChangeValueFormatterFn';
-export type { AuditLogChangeValueFormatterFn } from './components/audit-log/AuditLogChangeValueFormatterFn';
-export { AuditLogComponent } from './components/audit-log/AuditLogComponent';
-export type { AuditLogFieldIconResolverFn } from './components/audit-log/AuditLogFieldIconResolverFn';
-export type { AuditLogFieldLabelResolver } from './components/audit-log/AuditLogFieldLabelResolverFn';
-export type { AuditLogFieldLabelResolverFn } from './components/audit-log/AuditLogFieldLabelResolverFn';
-export type { IAuditLogChange } from './components/audit-log/IAuditLogChange';
-export type { IAuditLogChangeGroup } from './components/audit-log/IAuditLogChange';
 export { CollectionListComponent } from './components/collection-list/CollectionListComponent';
 export { CollectionListEmptyDirective } from './components/collection-list/CollectionListEmptyDirective';
 export { CollectionListItemDirective } from './components/collection-list/CollectionListItemDirective';
@@ -84,6 +75,8 @@ export { ContentIndicatorNavigationComponent } from './components/content-naviga
 export { ContentNavigationContext } from './components/content-navigation/ContentNavigationContext';
 export type { ContentNavigationScrollDirection } from './components/content-navigation/ContentNavigationContext';
 export { ContentTableOfContentsComponent } from './components/content-navigation/ContentTableOfContentsComponent';
+export { ContentTableOfContentsComponentIntl } from './components/content-navigation/ContentTableOfContentsComponentIntl';
+export { provideContentTableOfContentsComponentIntl } from './components/content-navigation/ContentTableOfContentsComponentIntl';
 export type { IContentNavigationItem } from './components/content-navigation/IContentNavigationItem';
 export type { IContentNavigationViewportState } from './components/content-navigation/ContentNavigationContext';
 export { resolveDynamicFormLayoutClasses } from './layout/resolveDynamicFormLayoutClasses';
@@ -172,6 +165,8 @@ export type { IPageToolbarDefaults } from './components/page-toolbar/IPageToolba
 export { PageToolbarComponent } from './components/page-toolbar/PageToolbarComponent';
 export { providePageToolbarDefaults } from './components/page-toolbar/providePageToolbarDefaults';
 export { PaperSurfaceComponent } from './components/paper-surface/PaperSurfaceComponent';
+export { PaperSurfaceComponentIntl } from './components/paper-surface/PaperSurfaceComponentIntl';
+export { providePaperSurfaceComponentIntl } from './components/paper-surface/PaperSurfaceComponentIntl';
 export { PickerCreateActionComponent } from './components/picker-create-action/PickerCreateActionComponent';
 export { PickerLoadingSkeletonComponent } from './components/picker-loading-skeleton/PickerLoadingSkeletonComponent';
 export type { IRailHost } from './components/rail/IRailHost';

@@ -7,7 +7,9 @@ import { resolveMosaikSelectionValue } from '../../events/resolveMosaikSelection
 // #endregion
 
 /**
- * Ignores initial and bound-value selections emitted while Mosaik reconciles items.
+ * Reports the selections the person makes on a Mosaik select and ignores those that only mirror
+ * its bound value, such as the ones Mosaik emits while it reconciles items or after the host
+ * changes the value.
  *
  * @public
  */
@@ -31,8 +33,9 @@ export class UserSelectDirective {
     public constructor() {
         const subscription = this._select.selectionChanged.subscribe((value) => {
             const selected = resolveMosaikSelectionValue(value);
-            const previous = typeof value === 'object' && value !== null && 'oldValue' in value ? (value as { oldValue: unknown }).oldValue : null;
-            if (previous === null || selected === null || selected === this._select.value()) {
+            // A selection that only mirrors the bound value came from the host, not the person. The
+            // first choice on a select without a value reports `oldValue: null` and still counts.
+            if (selected === null || selected === this._select.value()) {
                 return;
             }
             this.userSelected.emit(selected);

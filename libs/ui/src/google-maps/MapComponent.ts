@@ -44,7 +44,7 @@ import { MapScriptLoader } from './MapScriptLoader';
             [style.width]="width()"
         >
             @if (sdk.error()) {
-                <mosaik-error-state [icon]="'errorState'" part="error" class="flex h-full items-center justify-center" [header]="errorLabel()" />
+                <mosaik-error-state [icon]="'error-circle'" part="error" class="flex h-full items-center justify-center" [header]="errorLabel()" />
             } @else if (sdk.hasValue()) {
                 <google-map
                     part="map"

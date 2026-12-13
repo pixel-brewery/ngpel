@@ -67,7 +67,7 @@ const LABELS: IActivityLogLabels = {
                 @if (detail) {
                     <mosaik-error-state
                         role="alert"
-                        icon="errorState"
+                        icon="error-circle"
                         [header]="text.error"
                         [content]="text.errorDescription"
                         [attr.test-id]="prefix && prefix + '-error'"
@@ -75,15 +75,15 @@ const LABELS: IActivityLogLabels = {
                         <mosaik-button
                             slot="actions"
                             appearance="outline"
-                            icon="arrowReset"
+                            icon="reset"
                             [label]="text.retry"
                             [attr.test-id]="prefix && prefix + '-retry'"
-                            (click)="source.reloadCommand.execute()"
+                            (click)="source.reload()"
                         />
                     </mosaik-error-state>
                 } @else {
                     <p role="alert">{{ text.error }}</p>
-                    <mosaik-button [label]="text.retry" appearance="outline" (click)="source.reloadCommand.execute()" />
+                    <mosaik-button [label]="text.retry" appearance="outline" (click)="source.reload()" />
                 }
             }
             @case ('loaded') {
@@ -137,10 +137,10 @@ const LABELS: IActivityLogLabels = {
                                 <mosaik-button
                                     class="@max-[35rem]:min-h-[44px]"
                                     appearance="outline"
-                                    [icon]="failed ? 'arrowReset' : 'chevronDown'"
+                                    [icon]="failed ? 'reset' : 'chevronDown'"
                                     [label]="failed ? text.retry : text.loadMore"
                                     [attr.test-id]="prefix && prefix + (failed ? '-load-more-retry' : '-load-more')"
-                                    (click)="source.loadMoreCommand.execute()"
+                                    (click)="source.loadMore()"
                                 />
                             }
                         </div>
@@ -152,7 +152,7 @@ const LABELS: IActivityLogLabels = {
                             appearance="outline"
                             [label]="source.moreState() === 'failed' ? text.retry : text.loadMore"
                             [isBusy]="source.moreState() === 'loading'"
-                            (click)="source.loadMoreCommand.execute()"
+                            (click)="source.loadMore()"
                         />
                     }
                 }

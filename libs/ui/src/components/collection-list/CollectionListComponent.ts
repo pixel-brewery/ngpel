@@ -192,7 +192,7 @@ import type { ICollectionListMenuSelection } from './ICollectionListMenuSelectio
                                         [class.shrink-0]="compact()"
                                         [attr.test-id]="itemTestIdPrefix() ? itemTestIdPrefix() + '-actions-' + itemKey()(item) : null"
                                         [label]="compact() ? undefined : contextMenuLabel()"
-                                        [iconName]="compact() ? 'moreHorizontal' : undefined"
+                                        [iconName]="compact() ? 'more-horizontal' : undefined"
                                         [attr.aria-label]="compact() ? contextMenuLabel() : null"
                                         [ngpStopEventPropagation]="compact() ? true : ['click']"
                                         [mosaikContextMenuFor]="context"

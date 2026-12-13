@@ -13,7 +13,6 @@ import {
     TooltipDirective,
 } from '@pixel-brewery/mosaik-elements-angular';
 import type { Appearance } from '@pixel-brewery/mosaik-elements-foundation';
-import { CommandDirective } from '@pixel-brewery/ngpel-mvp';
 import { compactViewportSignal } from '../navigation/compactViewportSignal';
 import { PAGE_TOOLBAR_DEFAULTS } from './PAGE_TOOLBAR_DEFAULTS';
 
@@ -112,11 +111,6 @@ export class PageToolbarComponent {
     private readonly _tooltipsByElement = computed(
         () => new Map(this._tooltipElements().map((element, index) => [element.nativeElement, this._tooltips()[index]])),
     );
-    private readonly _commands = contentChildren(CommandDirective, { descendants: true });
-    private readonly _commandElements = contentChildren(CommandDirective, { descendants: true, read: ElementRef<HTMLElement> });
-    private readonly _commandsByElement = computed(
-        () => new Map(this._commandElements().map((element, index) => [element.nativeElement, this._commands()[index]])),
-    );
     private readonly _overflow = signal<ReadonlyArray<IToolbarAction>>([]);
     private readonly _attributesChanged = signal(0);
     private readonly _display = new Map<HTMLElement, { readonly value: string; readonly priority: string }>();
@@ -212,13 +206,16 @@ export class PageToolbarComponent {
     /** Overrides the compact breakpoint. Leave it unset to follow the application's breakpoints. */
     public readonly compact = input<boolean | null>(null);
 
-    /** Overrides the accessible label of the menu for overflow actions. */
-    protected readonly _moreActionsLabel = input<string | undefined>(undefined, { alias: 'moreActionsLabel' });
+    /**
+     * Overrides the accessible label of the menu for overflow actions; bound as `moreActionsLabel`.
+     * Read {@link moreActionsLabel} for the label in effect.
+     */
+    public readonly moreActionsLabelOverride = input<string | undefined>(undefined, { alias: 'moreActionsLabel' });
 
     /** Accessible label of the menu for overflow actions. */
     public readonly moreActionsLabel = computed(() => {
         const defaultLabel = this._defaults?.moreActionsLabel;
-        return this._moreActionsLabel() ?? (typeof defaultLabel === 'function' ? defaultLabel() : defaultLabel) ?? 'More actions';
+        return this.moreActionsLabelOverride() ?? (typeof defaultLabel === 'function' ? defaultLabel() : defaultLabel) ?? 'More actions';
     });
 
     /** Icon displayed on the button for overflow actions. */
@@ -369,8 +366,7 @@ export class PageToolbarComponent {
     }
 
     private isDisabled(action: IToolbarAction): boolean {
-        const command = this._commandsByElement().get(action.element)?.command()['click'];
-        return Boolean(action.control.disabled() || action.control.isBusy() || action.element.hasAttribute('disabled') || command?.canExecute() === false);
+        return Boolean(action.control.disabled() || action.control.isBusy() || action.element.hasAttribute('disabled'));
     }
 
     private hide(element: HTMLElement): void {

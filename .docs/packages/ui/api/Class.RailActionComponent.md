@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: RailActionComponent
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:73](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L73)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:71](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L71)
 
 Renders one compact action that either activates independently declared rail content
 or hosts another action directive when no target is supplied.
@@ -30,7 +30,7 @@ new RailActionComponent(): RailActionComponent;
 protected readonly _railHost: IRailHost;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:76](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L76)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:74](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L74)
 
 ***
 
@@ -40,9 +40,21 @@ Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:76](https://gith
 readonly appearance: InputSignal<Appearance>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:140](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L140)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:126](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L126)
 
 Visual Mosaik appearance of the action.
+
+***
+
+### canActivate
+
+```ts
+protected readonly canActivate: Signal<boolean>;
+```
+
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:174](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L174)
+
+Whether the action is visible, settled, enabled and its target content exists.
 
 ***
 
@@ -52,7 +64,7 @@ Visual Mosaik appearance of the action.
 readonly disabled: InputSignal<boolean | Signal<boolean>>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:156](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L156)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:142](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L142)
 
 Indicates whether the action is currently unavailable.
 
@@ -64,7 +76,7 @@ Indicates whether the action is currently unavailable.
 protected readonly floatingAction: Signal<boolean> | (() => false);
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:77](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L77)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:75](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L75)
 
 ***
 
@@ -74,7 +86,7 @@ Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:77](https://gith
 readonly floatingLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:116](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L116)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:102](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L102)
 
 Short visual label used when the action floats.
 
@@ -86,7 +98,7 @@ Short visual label used when the action floats.
 readonly icon: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:124](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L124)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:110](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L110)
 
 Mosaik icon rendered by the compact action.
 
@@ -98,7 +110,7 @@ Mosaik icon rendered by the compact action.
 readonly label: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:113](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L113)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:99](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L99)
 
 Accessible label and tooltip for the compact action.
 
@@ -110,7 +122,7 @@ Accessible label and tooltip for the compact action.
 readonly loading: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:164](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L164)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:150](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L150)
 
 Replaces the action with a size-preserving skeleton while its feature initializes.
 
@@ -122,7 +134,7 @@ Replaces the action with a size-preserving skeleton while its feature initialize
 readonly skeletonTestId: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:172](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L172)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:158](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L158)
 
 Optional test identifier applied to the loading skeleton.
 
@@ -134,7 +146,7 @@ Optional test identifier applied to the loading skeleton.
 readonly target: InputSignal<string | null>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:105](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L105)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:91](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L91)
 
 Stable key of the rail content activated by this action. Omit the target
 when a host directive handles the action instead.
@@ -147,7 +159,7 @@ when a host directive handles the action instead.
 readonly testId: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:180](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L180)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:166](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L166)
 
 Optional stable test identifier applied to the interactive action.
 
@@ -159,7 +171,7 @@ Optional stable test identifier applied to the interactive action.
 readonly variant: InputSignal<Variant>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:132](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L132)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:118](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L118)
 
 Visual Mosaik variant of the action.
 
@@ -171,24 +183,28 @@ Visual Mosaik variant of the action.
 readonly visible: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:148](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L148)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:134](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L134)
 
 Indicates whether the action participates in the current rail.
 
-## Accessors
+## Methods
 
-### activateCommand
-
-#### Get Signature
+### onActivate()
 
 ```ts
-get protected activateCommand(): Command<void>;
+protected onActivate(event): void;
 ```
 
-Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:188](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L188)
+Defined in: [libs/ui/src/components/rail/RailActionComponent.ts:189](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/rail/RailActionComponent.ts#L189)
 
-Command that activates the configured target through the generic rail host.
+Activates the configured target through the generic rail host.
 
-##### Returns
+#### Parameters
 
-`Command`\<`void`\>
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `event` | `Event` | The click on the action button. |
+
+#### Returns
+
+`void`

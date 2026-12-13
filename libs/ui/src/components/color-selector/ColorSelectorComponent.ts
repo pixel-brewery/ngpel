@@ -83,7 +83,7 @@ export interface IColorSelectedEvent {
                         <mosaik-divider orientation="vertical" class="h-6" />
                         <div class="relative">
                             <mosaik-button
-                                [iconName]="'eyeDropper'"
+                                [iconName]="'eye-dropper'"
                                 [attr.aria-label]="eyeDropperLabel() || null"
                                 [disabled]="isInteractionDisabled()"
                                 ngpEyeDropper

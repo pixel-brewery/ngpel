@@ -104,6 +104,21 @@ describe('PageToolbarComponent', () => {
         expect(primary.getAttribute('aria-label')).toBeNull();
     });
 
+    it('disables an overflow action whose element reflects a disabled attribute', async () => {
+        // Arrange
+        const { component, secondary } = createToolbar();
+        const access = component as unknown as {
+            overflowActions(): ReadonlyArray<{ readonly testId: string | null; readonly disabled: boolean }>;
+        };
+
+        // Act
+        secondary.setAttribute('disabled', '');
+        await Promise.resolve();
+
+        // Assert
+        expect(access.overflowActions()[0]?.disabled).toBe(true);
+    });
+
     it('activates the original enabled action and ignores disabled or removed actions', () => {
         const { component, primary, secondary, secondaryDisabled, removeSecondary, render } = createToolbar();
         const click = vi.fn();
@@ -178,12 +193,10 @@ function createToolbar(
         compact,
         _toolbar: signal(new ElementRef(toolbar)),
         _more: signal(new ElementRef(more)),
-        _moreActionsLabel: moreActionsLabel,
+        moreActionsLabelOverride: moreActionsLabel,
         _buttons: buttons,
         _toggles: signal([]),
         _dividers: signal([]),
-        _commands: signal([]),
-        _commandElements: signal([]),
         _tooltips: signal([]),
         _tooltipElements: signal([]),
     });

@@ -11,7 +11,7 @@ import type { IImagePreviewImage } from './IImagePreviewImage';
  * @public
  */
 @Pipe({
-    name: 'imagePreviewImage',
+    name: 'ngpImagePreviewImage',
 })
 export class ImagePreviewImagePipe implements PipeTransform {
     // #region Methods

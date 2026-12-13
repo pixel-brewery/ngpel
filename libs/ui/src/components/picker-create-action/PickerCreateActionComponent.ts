@@ -1,9 +1,7 @@
 // #region Imports
 
-import { ChangeDetectionStrategy, Component, input, type InputSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, type InputSignal, type OutputEmitterRef } from '@angular/core';
 import { ButtonComponent, IconNameDirective } from '@pixel-brewery/mosaik-elements-angular';
-import { CommandDirective } from '@pixel-brewery/ngpel-mvp';
-import type { Command } from '@pixel-brewery/ngpel-mvp';
 
 // #endregion
 
@@ -22,7 +20,8 @@ import type { Command } from '@pixel-brewery/ngpel-mvp';
                 [iconName]="'add'"
                 [appearance]="'solid'"
                 [variant]="'primary'"
-                [ngpCommand]="{ click: createCommand() }"
+                [disabled]="disabled()"
+                (click)="onCreate($event)"
             />
         </div>
     `,
@@ -30,7 +29,7 @@ import type { Command } from '@pixel-brewery/ngpel-mvp';
     host: {
         class: 'sticky top-0 z-10 block shrink-0',
     },
-    imports: [ButtonComponent, CommandDirective, IconNameDirective],
+    imports: [ButtonComponent, IconNameDirective],
 })
 export class PickerCreateActionComponent {
     // #region Fields
@@ -44,12 +43,20 @@ export class PickerCreateActionComponent {
     public readonly label: InputSignal<string> = input.required<string>();
 
     /**
-     * Command opening the entity create workflow.
+     * Whether the create action is currently unavailable.
      *
      * @public
      * @readonly
      */
-    public readonly createCommand: InputSignal<Command<void>> = input.required<Command<void>>();
+    public readonly disabled: InputSignal<boolean> = input(false);
+
+    /**
+     * Emits when the user requests the entity create workflow.
+     *
+     * @public
+     * @readonly
+     */
+    public readonly create: OutputEmitterRef<void> = output<void>();
 
     // #endregion
 
@@ -62,6 +69,23 @@ export class PickerCreateActionComponent {
     // #endregion
 
     // #region Methods
+
+    /**
+     * Requests the create workflow without letting the click reach the picker that hosts the action.
+     *
+     * @protected
+     * @param event - The click on the create button.
+     */
+    protected onCreate(event: Event): void {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (this.disabled()) {
+            return;
+        }
+
+        this.create.emit();
+    }
 
     // #endregion
 }

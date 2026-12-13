@@ -5,7 +5,7 @@ editUrl: false
 ---
 # Class: PageToolbarComponent
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:100](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L100)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:99](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L99)
 
 Hosts a Mosaik page toolbar. In compact mode secondary start actions and end actions that
 overflow appear in a menu. A menu choice activates the original projected control.
@@ -21,7 +21,7 @@ link buttons stay visible automatically.
 new PageToolbarComponent(): PageToolbarComponent;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:129](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L129)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:123](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L123)
 
 Observes projected controls and reconciles the compact overflow layout.
 
@@ -31,25 +31,13 @@ Observes projected controls and reconciles the compact overflow layout.
 
 ## Properties
 
-### \_moreActionsLabel
-
-```ts
-protected readonly _moreActionsLabel: InputSignal<string | undefined>;
-```
-
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:216](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L216)
-
-Overrides the accessible label of the menu for overflow actions.
-
-***
-
 ### ariaLabel
 
 ```ts
 readonly ariaLabel: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:210](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L210)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:204](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L204)
 
 Accessible name that describes the actions offered by the toolbar.
 
@@ -61,7 +49,7 @@ Accessible name that describes the actions offered by the toolbar.
 readonly compact: InputSignal<boolean | null>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:213](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L213)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:207](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L207)
 
 Overrides the compact breakpoint. Leave it unset to follow the application's breakpoints.
 
@@ -73,7 +61,7 @@ Overrides the compact breakpoint. Leave it unset to follow the application's bre
 readonly compactPrimaryLabel: InputSignal<string | undefined>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:234](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L234)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:231](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L231)
 
 Optional short label for the primary start button in compact mode.
 
@@ -85,7 +73,7 @@ Optional short label for the primary start button in compact mode.
 readonly isCompact: Signal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:237](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L237)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:234](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L234)
 
 Whether the toolbar currently uses its compact layout.
 
@@ -97,7 +85,7 @@ Whether the toolbar currently uses its compact layout.
 readonly moreActionsAppearance: InputSignal<Appearance>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:228](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L228)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:225](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L225)
 
 Appearance of the button for overflow actions.
 
@@ -109,7 +97,7 @@ Appearance of the button for overflow actions.
 readonly moreActionsIconName: InputSignal<string>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:225](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L225)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:222](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L222)
 
 Icon displayed on the button for overflow actions.
 
@@ -121,7 +109,7 @@ Icon displayed on the button for overflow actions.
 readonly moreActionsIconOnly: InputSignal<boolean>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:231](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L231)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:228](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L228)
 
 Shows the overflow button label in a tooltip instead of on the button.
 
@@ -133,9 +121,22 @@ Shows the overflow button label in a tooltip instead of on the button.
 readonly moreActionsLabel: Signal<string>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:219](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L219)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:216](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L216)
 
 Accessible label of the menu for overflow actions.
+
+***
+
+### moreActionsLabelOverride
+
+```ts
+readonly moreActionsLabelOverride: InputSignal<string | undefined>;
+```
+
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:213](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L213)
+
+Overrides the accessible label of the menu for overflow actions; bound as `moreActionsLabel`.
+Read [moreActionsLabel](#moreactionslabel) for the label in effect.
 
 ***
 
@@ -152,7 +153,7 @@ protected readonly overflowActions: Signal<{
 }[]>;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:239](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L239)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:236](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L236)
 
 ## Methods
 
@@ -162,7 +163,7 @@ Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:239](ht
 protected activate(element, menu): void;
 ```
 
-Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:259](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L259)
+Defined in: [libs/ui/src/components/page-toolbar/PageToolbarComponent.ts:256](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/page-toolbar/PageToolbarComponent.ts#L256)
 
 #### Parameters
 

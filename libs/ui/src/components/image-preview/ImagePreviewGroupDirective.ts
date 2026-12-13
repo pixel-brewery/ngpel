@@ -1,6 +1,6 @@
 // #region Imports
 
-import { contentChildren, Directive, HostListener, inject, input, type InputSignal } from '@angular/core';
+import { contentChildren, Directive, HostListener, inject, input, type InputSignal, type InputSignalWithTransform } from '@angular/core';
 import { ImageComponent } from '@pixel-brewery/mosaik-elements-angular';
 import type { IImagePreviewConfig } from './IImagePreviewConfig';
 import type { IImagePreviewImage } from './IImagePreviewImage';
@@ -36,12 +36,18 @@ export class ImagePreviewGroupDirective {
     public readonly config: InputSignal<IImagePreviewConfig> = input<IImagePreviewConfig>({});
 
     /**
-     * Optional image collection replacing descendant Mosaik image metadata.
+     * Optional image collection replacing descendant Mosaik image metadata. The bare attribute
+     * (`<div ngpImagePreviewGroup>`) previews the descendant images.
      *
      * @public
      * @readonly
      */
-    public readonly ngpImagePreviewGroup: InputSignal<ReadonlyArray<IImagePreviewImage> | undefined> = input<ReadonlyArray<IImagePreviewImage>>();
+    public readonly ngpImagePreviewGroup: InputSignalWithTransform<
+        ReadonlyArray<IImagePreviewImage> | undefined,
+        ReadonlyArray<IImagePreviewImage> | '' | undefined
+    > = input<ReadonlyArray<IImagePreviewImage> | undefined, ReadonlyArray<IImagePreviewImage> | '' | undefined>(undefined, {
+        transform: (images) => (images === '' ? undefined : images),
+    });
 
     // #endregion
 

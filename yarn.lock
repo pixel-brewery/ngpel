@@ -202,6 +202,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@alloc/quick-lru@npm:^5.2.0":
+  version: 5.3.0
+  resolution: "@alloc/quick-lru@npm:5.3.0"
+  checksum: 10c0/de92309b58674d17e627e43b73db9744a7f47d1987f1e3995ed0b3bb218b25df61940cc311a3c83429bc482e140f3d90851725cac5250222f9a9a5e5ec8a4343
+  languageName: node
+  linkType: hard
+
 "@ampproject/remapping@npm:2.3.0, @ampproject/remapping@npm:^2.3.0":
   version: 2.3.0
   resolution: "@ampproject/remapping@npm:2.3.0"
@@ -3374,7 +3381,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@emnapi/core@npm:^1.1.0":
+"@emnapi/core@npm:^1.1.0, @emnapi/core@npm:^1.11.3":
   version: 1.11.3
   resolution: "@emnapi/core@npm:1.11.3"
   dependencies:
@@ -3420,7 +3427,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@emnapi/runtime@npm:^1.1.0":
+"@emnapi/runtime@npm:^1.1.0, @emnapi/runtime@npm:^1.11.3":
   version: 1.11.3
   resolution: "@emnapi/runtime@npm:1.11.3"
   dependencies:
@@ -3447,7 +3454,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@emnapi/wasi-threads@npm:1.2.3":
+"@emnapi/wasi-threads@npm:1.2.3, @emnapi/wasi-threads@npm:^1.2.3":
   version: 1.2.3
   resolution: "@emnapi/wasi-threads@npm:1.2.3"
   dependencies:
@@ -4905,6 +4912,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@napi-rs/wasm-runtime@npm:^1.2.2":
+  version: 1.3.0
+  resolution: "@napi-rs/wasm-runtime@npm:1.3.0"
+  dependencies:
+    "@tybys/wasm-util": "npm:^0.10.3"
+  peerDependencies:
+    "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+    "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
+  checksum: 10c0/5b8472b42d289ef7a74e8092a6fb071ad593f10b19a1ee6072f8c4badb55d0ea471fcafab25a1bf645e6e6448c716ccb733e80527e560673299cb28ce514e69c
+  languageName: node
+  linkType: hard
+
 "@napi-rs/wasm-runtime@npm:~1.2.7":
   version: 1.2.7
   resolution: "@napi-rs/wasm-runtime@npm:1.2.7"
@@ -5865,14 +5884,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-elements-angular@npm:0.1.250":
-  version: 0.1.250
-  resolution: "@pixel-brewery/mosaik-elements-angular@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements-angular%2F0.1.250%2Fb2a4eaf31a124ad492081fe91c3744e5f1a5dbfc"
+"@pixel-brewery/mosaik-elements-angular@npm:0.1.255":
+  version: 0.1.255
+  resolution: "@pixel-brewery/mosaik-elements-angular@npm:0.1.255::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements-angular%2F0.1.255%2F0760e66908b5edbdb0f5388ad21e57a7c832318c"
   dependencies:
-    "@pixel-brewery/mosaik-elements": "npm:^0.1.250"
-    "@pixel-brewery/mosaik-elements-foundation": "npm:^0.1.250"
-    "@pixel-brewery/mosaik-icons": "npm:^0.1.250"
-    "@pixel-brewery/mosaik-themes": "npm:^0.1.250"
+    "@pixel-brewery/mosaik-elements": "npm:^0.1.255"
+    "@pixel-brewery/mosaik-elements-foundation": "npm:^0.1.255"
+    "@pixel-brewery/mosaik-icons": "npm:^0.1.255"
+    "@pixel-brewery/mosaik-themes": "npm:^0.1.255"
     tslib: "npm:^2.9.1"
   peerDependencies:
     "@angular/cdk": ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0
@@ -5929,18 +5948,18 @@ __metadata:
     rxjs: ^7.0.0
     signature_pad: ^5.0.0
     three: ^0.187.0
-  checksum: 10c0/52bcf66f00b3d29decaba1617db33b58488e6338bdd01effa1a5677a26d723aaf912943bc52a2ba6191d211bf65f1953b415ef3a6ddf2d0888e09654b45f5a83
+  checksum: 10c0/126404e550b3d14b707b1b02ec9f6ee3f5cdea262e3595e24ad136ca10b07d4e700004bbc54f378ebac58e927a47c741647cb6a92c5756e33b3881b20fda42a3
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-elements-foundation@npm:0.1.250, @pixel-brewery/mosaik-elements-foundation@npm:^0.1.250":
-  version: 0.1.250
-  resolution: "@pixel-brewery/mosaik-elements-foundation@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements-foundation%2F0.1.250%2F103960e3ddb978bd6d79f59610df4c5044c6299c"
+"@pixel-brewery/mosaik-elements-foundation@npm:0.1.255, @pixel-brewery/mosaik-elements-foundation@npm:^0.1.255":
+  version: 0.1.255
+  resolution: "@pixel-brewery/mosaik-elements-foundation@npm:0.1.255::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements-foundation%2F0.1.255%2Ff21fb2035a722ec1c57e5132864ee9b425a90b65"
   dependencies:
     "@dagrejs/dagre": "npm:^3.1.4"
-    "@pixel-brewery/mosaik-elements": "npm:^0.1.250"
-    "@pixel-brewery/mosaik-icons": "npm:^0.1.250"
-    "@pixel-brewery/mosaik-themes": "npm:^0.1.250"
+    "@pixel-brewery/mosaik-elements": "npm:^0.1.255"
+    "@pixel-brewery/mosaik-icons": "npm:^0.1.255"
+    "@pixel-brewery/mosaik-themes": "npm:^0.1.255"
     elkjs: "npm:^0.12.2"
     reflect-metadata: "npm:^0.2.2"
     tslib: "npm:^2.9.1"
@@ -6000,34 +6019,34 @@ __metadata:
     rxjs: ^7.0.0
     signature_pad: ^5.0.0
     three: ^0.187.0
-  checksum: 10c0/720738eba64097fd0a204a82f38d00ceb1d1e2862134244b3798a7810a683c5f05c21597c6ff9925750c2f4860dc11c6b7671bb5c0ac2ae6f22a7347ec526d40
+  checksum: 10c0/cdfc849bd8839333626cdd1ffd3eecb349c78bc05e5b888e01b33b88d7777bbe531fdb166ed5d79942ea9700eb1f81c7e49e6c4babd810a7ee16851ad9e60b00
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-elements@npm:0.1.250, @pixel-brewery/mosaik-elements@npm:^0.1.250":
-  version: 0.1.250
-  resolution: "@pixel-brewery/mosaik-elements@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements%2F0.1.250%2F6ceca7c1abf2b32f962eb1eb6ea70e0dc4bd38e8"
+"@pixel-brewery/mosaik-elements@npm:0.1.255, @pixel-brewery/mosaik-elements@npm:^0.1.255":
+  version: 0.1.255
+  resolution: "@pixel-brewery/mosaik-elements@npm:0.1.255::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-elements%2F0.1.255%2F5c4c078d1699b5634bf208ba0c7e340a08fe741a"
   dependencies:
     tslib: "npm:^2.9.1"
     type-fest: "npm:^6.0.3"
-  checksum: 10c0/448871073405320a4dd1547c1b764941a85259efa4f43a18a096379d6e6c8ce1886bc0705c1a209a030160304cd4f86e4f6f97e879601e622d9cbb7d0d5343c6
+  checksum: 10c0/763c1d9fcc26f4334083b25e78854d689d55a37d898eed05bf69b589db25c8bb0ab3ee35a6ed9637c7cd4974f3f3e60e81000fada24530e296aace139a977f31
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-icons@npm:0.1.250, @pixel-brewery/mosaik-icons@npm:^0.1.250":
-  version: 0.1.250
-  resolution: "@pixel-brewery/mosaik-icons@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-icons%2F0.1.250%2F4e389a6f9b4181a5af35a16f1a88a99e01878c90"
+"@pixel-brewery/mosaik-icons@npm:0.1.255, @pixel-brewery/mosaik-icons@npm:^0.1.255":
+  version: 0.1.255
+  resolution: "@pixel-brewery/mosaik-icons@npm:0.1.255::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-icons%2F0.1.255%2F80201f919dc5919a3f8f1b0efe39545c7c49f969"
   dependencies:
     tslib: "npm:^2.9.1"
-  checksum: 10c0/7f248487fcecf07ccc6deaa143a948c15cb8e4fa2f0a56f9ec7c67dcec0838a245da142708a2ea9f1e05ed8eca628dc039ef28bf277b183e8c9a547240a99573
+  checksum: 10c0/4c19ffe37d5baec4cd6fbea77b7379eca21486658fe88043059c900ceacc28f922053fd17337178aa7de8f9025da66f579a41ff7907469a40818c030bc9ae0b1
   languageName: node
   linkType: hard
 
-"@pixel-brewery/mosaik-themes@npm:0.1.250, @pixel-brewery/mosaik-themes@npm:^0.1.250":
-  version: 0.1.250
-  resolution: "@pixel-brewery/mosaik-themes@npm:0.1.250::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-themes%2F0.1.250%2F2d6d659a5eaf200d81bce29ac5288e50eed5aaac"
+"@pixel-brewery/mosaik-themes@npm:0.1.255, @pixel-brewery/mosaik-themes@npm:^0.1.255":
+  version: 0.1.255
+  resolution: "@pixel-brewery/mosaik-themes@npm:0.1.255::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40pixel-brewery%2Fmosaik-themes%2F0.1.255%2Fc377dc827586b1e83104edd774cd60d3e9f5b64b"
   dependencies:
-    "@pixel-brewery/mosaik-elements": "npm:^0.1.250"
+    "@pixel-brewery/mosaik-elements": "npm:^0.1.255"
     tslib: "npm:^2.9.1"
   peerDependencies:
     "@google/design.md": ^0.4.0
@@ -6035,7 +6054,7 @@ __metadata:
     typescript: ^5.0.0 || ^6.0.0
   bin:
     mosaik-design-md: bin/design-md.mjs
-  checksum: 10c0/be0f907cc90f829e1722999fbd140d5e9955025cecc46333d543af16bf4c30cf77d6baccecddfc6dc82b22bcdc50b95e6dc87edfed35200eb2fd308e5d6c647d
+  checksum: 10c0/5f5b4a63b09c97d818ada60d745506b84fea8fe8e9bc70a1c45d2c92d8f224997afe5a50471f7e300c0cc6c7d8e84cc0122977f6d21a2c8379710bca6af8397f
   languageName: node
   linkType: hard
 
@@ -6085,11 +6104,11 @@ __metadata:
     "@lit-labs/virtualizer": "npm:^2.1.1"
     "@lit/context": "npm:^1.1.6"
     "@lit/task": "npm:^1.0.3"
-    "@pixel-brewery/mosaik-elements": "npm:0.1.250"
-    "@pixel-brewery/mosaik-elements-angular": "npm:0.1.250"
-    "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.250"
-    "@pixel-brewery/mosaik-icons": "npm:0.1.250"
-    "@pixel-brewery/mosaik-themes": "npm:0.1.250"
+    "@pixel-brewery/mosaik-elements": "npm:0.1.255"
+    "@pixel-brewery/mosaik-elements-angular": "npm:0.1.255"
+    "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.255"
+    "@pixel-brewery/mosaik-icons": "npm:0.1.255"
+    "@pixel-brewery/mosaik-themes": "npm:0.1.255"
     "@types/chroma-js": "npm:^3.1.3"
     chroma-js: "npm:^3.3.0"
     lit: "npm:^3.3.3"
@@ -6113,6 +6132,15 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@pixel-brewery/ngpel-showcase@workspace:apps/frontend/showcase":
+  version: 0.0.0-use.local
+  resolution: "@pixel-brewery/ngpel-showcase@workspace:apps/frontend/showcase"
+  dependencies:
+    "@tailwindcss/postcss": "npm:^4.3.5"
+    tailwindcss: "npm:^4.3.5"
+  languageName: unknown
+  linkType: soft
+
 "@pixel-brewery/ngpel-ui@workspace:libs/ui":
   version: 0.0.0-use.local
   resolution: "@pixel-brewery/ngpel-ui@workspace:libs/ui"
@@ -6129,11 +6157,10 @@ __metadata:
     "@angular/router": ">=22.0.0 <23.0.0"
     "@googlemaps/markerclusterer": ">=2.6.2 <3"
     "@pixel-brewery/markdowner-core": ">=0.1.204"
-    "@pixel-brewery/mosaik-elements": ">=0.1.250"
-    "@pixel-brewery/mosaik-elements-angular": ">=0.1.250"
-    "@pixel-brewery/mosaik-elements-foundation": ">=0.1.250"
+    "@pixel-brewery/mosaik-elements": ">=0.1.255"
+    "@pixel-brewery/mosaik-elements-angular": ">=0.1.255"
+    "@pixel-brewery/mosaik-elements-foundation": ">=0.1.255"
     "@pixel-brewery/ngpel-core": 0.0.46
-    "@pixel-brewery/ngpel-mvp": 0.0.46
     marked: ">=18.0.0"
     rxjs: ">=7.8.0 <8.0.0"
   peerDependenciesMeta:
@@ -7200,6 +7227,170 @@ __metadata:
   dependencies:
     "@swc/counter": "npm:^0.1.3"
   checksum: 10c0/7f2e959a7ee000ec4216acc6b7634e2d2fbe404b6ad3adf72bb91970a67359d7d429f60556342784dbe66912c7c987426683159e749332581a87e04de0524357
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/node@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/node@npm:4.3.5"
+  dependencies:
+    "@jridgewell/remapping": "npm:^2.3.5"
+    enhanced-resolve: "npm:^5.24.5"
+    jiti: "npm:^2.7.0"
+    lightningcss: "npm:1.33.0"
+    magic-string: "npm:^1.1.0"
+    source-map-js: "npm:^1.2.1"
+    tailwindcss: "npm:4.3.5"
+  checksum: 10c0/f5c53a990c9b7c7c79cc65a1d005493df59e34491a277c39dcfddc3654393070d1cd7b0eca4e87d8abdc1c8e5701fba1b2991e8d9af34dbd6cbfdd09f0eea4a4
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-android-arm64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-android-arm64@npm:4.3.5"
+  conditions: os=android & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-darwin-arm64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-darwin-arm64@npm:4.3.5"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-darwin-x64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-darwin-x64@npm:4.3.5"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-freebsd-x64@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-freebsd-x64@npm:4.3.5"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm-gnueabihf@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm-gnueabihf@npm:4.3.5"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm64-gnu@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm64-gnu@npm:4.3.5"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-arm64-musl@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-arm64-musl@npm:4.3.5"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-x64-gnu@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-x64-gnu@npm:4.3.5"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-linux-x64-musl@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-linux-x64-musl@npm:4.3.5"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-wasm32-wasi@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-wasm32-wasi@npm:4.3.5"
+  dependencies:
+    "@emnapi/core": "npm:^1.11.3"
+    "@emnapi/runtime": "npm:^1.11.3"
+    "@emnapi/wasi-threads": "npm:^1.2.3"
+    "@napi-rs/wasm-runtime": "npm:^1.2.2"
+    "@tybys/wasm-util": "npm:^0.10.3"
+    tslib: "npm:^2.8.1"
+  checksum: 10c0/2665ca791752e436ba6062665633b9d17b7072bfeabf44bc717a7f6d15680af1aa26dc9c39ddda825af07acb733ad96f05eadb88576fa77a2ea6901b05d00d5a
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-win32-arm64-msvc@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-win32-arm64-msvc@npm:4.3.5"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide-win32-x64-msvc@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide-win32-x64-msvc@npm:4.3.5"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/oxide@npm:4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/oxide@npm:4.3.5"
+  dependencies:
+    "@tailwindcss/oxide-android-arm64": "npm:4.3.5"
+    "@tailwindcss/oxide-darwin-arm64": "npm:4.3.5"
+    "@tailwindcss/oxide-darwin-x64": "npm:4.3.5"
+    "@tailwindcss/oxide-freebsd-x64": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm-gnueabihf": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm64-gnu": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-arm64-musl": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-x64-gnu": "npm:4.3.5"
+    "@tailwindcss/oxide-linux-x64-musl": "npm:4.3.5"
+    "@tailwindcss/oxide-wasm32-wasi": "npm:4.3.5"
+    "@tailwindcss/oxide-win32-arm64-msvc": "npm:4.3.5"
+    "@tailwindcss/oxide-win32-x64-msvc": "npm:4.3.5"
+  dependenciesMeta:
+    "@tailwindcss/oxide-android-arm64":
+      optional: true
+    "@tailwindcss/oxide-darwin-arm64":
+      optional: true
+    "@tailwindcss/oxide-darwin-x64":
+      optional: true
+    "@tailwindcss/oxide-freebsd-x64":
+      optional: true
+    "@tailwindcss/oxide-linux-arm-gnueabihf":
+      optional: true
+    "@tailwindcss/oxide-linux-arm64-gnu":
+      optional: true
+    "@tailwindcss/oxide-linux-arm64-musl":
+      optional: true
+    "@tailwindcss/oxide-linux-x64-gnu":
+      optional: true
+    "@tailwindcss/oxide-linux-x64-musl":
+      optional: true
+    "@tailwindcss/oxide-wasm32-wasi":
+      optional: true
+    "@tailwindcss/oxide-win32-arm64-msvc":
+      optional: true
+    "@tailwindcss/oxide-win32-x64-msvc":
+      optional: true
+  checksum: 10c0/eda2c7787fe4e4226656cd8c4800662cc47ab431f9c0ecd85dc11bdd0301aab6f4ddb8c4d5a81d3b2c0ae80d50f67db66deb5d68e2fb0bd556c337a03f6c56a1
+  languageName: node
+  linkType: hard
+
+"@tailwindcss/postcss@npm:^4.3.5":
+  version: 4.3.5
+  resolution: "@tailwindcss/postcss@npm:4.3.5"
+  dependencies:
+    "@alloc/quick-lru": "npm:^5.2.0"
+    "@tailwindcss/node": "npm:4.3.5"
+    "@tailwindcss/oxide": "npm:4.3.5"
+    postcss: "npm:^8.5.25"
+    tailwindcss: "npm:4.3.5"
+  checksum: 10c0/fe739b6cc968c05b9a22ba4e56f2f0ca3c71398804afdd0023645eb23ef974c10089e4032f0ad682830a9ba9e0021173790a81a88e6681f89f6612429626c2a8
   languageName: node
   linkType: hard
 
@@ -10594,6 +10785,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"enhanced-resolve@npm:^5.24.5":
+  version: 5.27.2
+  resolution: "enhanced-resolve@npm:5.27.2"
+  dependencies:
+    graceful-fs: "npm:^4.2.4"
+    tapable: "npm:^2.3.3"
+  checksum: 10c0/b7a071da3866549b688a8283406f6a3416147a7394157f231177e09a407086f390adbe5ef28be33d81483ce14aa1c6d5c47149c5a1fd75db6a17bdd211bb9246
+  languageName: node
+  linkType: hard
+
 "entities@npm:^4.5.0":
   version: 4.5.0
   resolution: "entities@npm:4.5.0"
@@ -11462,6 +11663,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"graceful-fs@npm:^4.2.4":
+  version: 4.2.12
+  resolution: "graceful-fs@npm:4.2.12"
+  checksum: 10c0/a4e2ccd9fe7ed384ed0d466363028978c1b1537f0719db826dfa6a850abd8fc418596f14d9a9609f830ba8137df3da1acc1132a6afd635d8633fbe53530c3e6d
+  languageName: node
+  linkType: hard
+
 "gray-matter@npm:4.0.3":
   version: 4.0.3
   resolution: "gray-matter@npm:4.0.3"
@@ -11971,7 +12179,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jiti@npm:^2.6.1":
+"jiti@npm:^2.6.1, jiti@npm:^2.7.0":
   version: 2.7.0
   resolution: "jiti@npm:2.7.0"
   bin:
@@ -12300,7 +12508,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lightningcss@npm:^1.33.0":
+"lightningcss@npm:1.33.0, lightningcss@npm:^1.33.0":
   version: 1.33.0
   resolution: "lightningcss@npm:1.33.0"
   dependencies:
@@ -12574,7 +12782,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"magic-string@npm:1.4.5, magic-string@npm:^1.4.5":
+"magic-string@npm:1.4.5, magic-string@npm:^1.1.0, magic-string@npm:^1.4.5":
   version: 1.4.5
   resolution: "magic-string@npm:1.4.5"
   dependencies:
@@ -13526,10 +13734,10 @@ __metadata:
     "@nx/vitest": "npm:24.1.1"
     "@nx/web": "npm:24.1.1"
     "@pixel-brewery/markdowner-core": "npm:0.1.231"
-    "@pixel-brewery/mosaik-elements": "npm:0.1.250"
-    "@pixel-brewery/mosaik-elements-angular": "npm:0.1.250"
-    "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.250"
-    "@pixel-brewery/mosaik-themes": "npm:0.1.250"
+    "@pixel-brewery/mosaik-elements": "npm:0.1.255"
+    "@pixel-brewery/mosaik-elements-angular": "npm:0.1.255"
+    "@pixel-brewery/mosaik-elements-foundation": "npm:0.1.255"
+    "@pixel-brewery/mosaik-themes": "npm:0.1.255"
     "@replit/codemirror-lang-svelte": "npm:^6.0.0"
     "@schematics/angular": "npm:22.3.0"
     "@simplewebauthn/browser": "npm:14.0.0"
@@ -14367,6 +14575,17 @@ __metadata:
     picocolors: "npm:^1.1.1"
     source-map-js: "npm:^1.2.1"
   checksum: 10c0/2bdafc00d96bd57b6649a52e458864a4bf58ee56cfdbe4aea1472b5cccc127e6c1ad653bd0bec50d211e650eb0b9270c80e1e72aff2e2fa40d9e7363234d6e43
+  languageName: node
+  linkType: hard
+
+"postcss@npm:^8.5.25":
+  version: 8.5.35
+  resolution: "postcss@npm:8.5.35"
+  dependencies:
+    nanoid: "npm:^3.3.20"
+    picocolors: "npm:^1.1.1"
+    source-map-js: "npm:^1.3.0"
+  checksum: 10c0/18ccb23e09799740b784e8ed2d17c0a925f5f200b333da39527b6d97ffeac062eff782215c4421f38cfa7b9d1bc7fbe3e9a7a4f211429e62dd6b3b245d95f70a
   languageName: node
   linkType: hard
 
@@ -15792,6 +16011,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"source-map-js@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "source-map-js@npm:1.3.0"
+  checksum: 10c0/c74634dba914a96d6da21a7adb0a9830f5c42d23e9f63ab7d07d13c1668ea152544ae5ea84de0b111e8c7f1830beb6293587c5649c7e896cb06743b23aba4545
+  languageName: node
+  linkType: hard
+
 "source-map-support@npm:0.5.21, source-map-support@npm:^0.5.21":
   version: 0.5.21
   resolution: "source-map-support@npm:0.5.21"
@@ -16058,6 +16284,20 @@ __metadata:
   version: 1.0.0
   resolution: "tagged-tag@npm:1.0.0"
   checksum: 10c0/91d25c9ffb86a91f20522cefb2cbec9b64caa1febe27ad0df52f08993ff60888022d771e868e6416cf2e72dab68449d2139e8709ba009b74c6c7ecd4000048d1
+  languageName: node
+  linkType: hard
+
+"tailwindcss@npm:4.3.5, tailwindcss@npm:^4.3.5":
+  version: 4.3.5
+  resolution: "tailwindcss@npm:4.3.5"
+  checksum: 10c0/a02a1759cc3aaad5d9b5da7919bc2d5570432960e0f933be752185ced814fc8a193885effd9628bc3067c81552c13293e469b8e46e5a43b148dbfc97f00b5994
+  languageName: node
+  linkType: hard
+
+"tapable@npm:^2.3.3":
+  version: 2.3.6
+  resolution: "tapable@npm:2.3.6"
+  checksum: 10c0/68452c4d7aa5c43d7fca2e6ae6e34681f6a82aa6f3aaf1ce3d61d56aa1450ee3bd1c3d5d6abb515b498ab1bcb5edc7ef433d016373b55ea6f8f34dabab34064a
   languageName: node
   linkType: hard
 

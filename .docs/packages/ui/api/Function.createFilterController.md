@@ -6,12 +6,13 @@ editUrl: false
 # Function: createFilterController()
 
 ```ts
-function createFilterController(config): (host) => IFilterController;
+function createFilterController(config): IFilterController;
 ```
 
-Defined in: [libs/ui/src/components/filter-bar/saved-filters/createFilterController.ts:195](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/createFilterController.ts#L195)
+Defined in: [libs/ui/src/components/filter-bar/saved-filters/createFilterController.ts:145](https://github.com/pixel-brewery/ngpel/blob/main/libs/ui/src/components/filter-bar/saved-filters/createFilterController.ts#L145)
 
-Creates the shared controller for list filter interactions.
+Creates the shared controller for list filter interactions. Create in the host's injection context,
+for example in a field initializer of the presenter or component that owns the list.
 
 ## Parameters
 
@@ -21,4 +22,6 @@ Creates the shared controller for list filter interactions.
 
 ## Returns
 
-(`host`) => [`IFilterController`](Interface.IFilterController)
+[`IFilterController`](Interface.IFilterController)
+
+The filter controller.

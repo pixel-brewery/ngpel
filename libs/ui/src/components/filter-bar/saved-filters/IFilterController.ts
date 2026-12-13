@@ -1,7 +1,6 @@
 // #region Imports
 
 import type { Signal } from '@angular/core';
-import type { Command, IPresenterController } from '@pixel-brewery/ngpel-mvp';
 import type { FilterValues } from '../IFilterDefinition';
 import type { ISavedFilter } from './ISavedFilter';
 import type { ISavedFilterCreateRequest } from './ISavedFilterCreateRequest';
@@ -13,7 +12,7 @@ import type { ISavedFilterCreateRequest } from './ISavedFilterCreateRequest';
  *
  * @public
  */
-export interface IFilterController extends IPresenterController {
+export interface IFilterController {
     /**
      * Active filter values.
      */
@@ -37,30 +36,38 @@ export interface IFilterController extends IPresenterController {
     /**
      * Toggles the filter panel.
      */
-    readonly toggleFilterCommand: Command<void>;
+    toggleFilter(): void;
 
     /**
-     * Closes the filter panel.
+     * Closes the filter panel; closing an already closed panel has no effect.
      */
-    readonly closeFilterCommand: Command<void>;
+    closeFilter(): void;
 
     /**
-     * Applies filter values.
+     * Applies filter values and persists them as the live preference when one is configured.
+     *
+     * @param values - The filter values to apply; an empty object clears the filter.
      */
-    readonly applyFilterCommand: Command<FilterValues>;
+    applyFilter(values: FilterValues): void;
 
     /**
-     * Saves filter values.
+     * Saves filter values under a name.
+     *
+     * @param request - The name and values to save.
      */
-    readonly saveFilterCommand: Command<ISavedFilterCreateRequest>;
+    saveFilter(request: ISavedFilterCreateRequest): void;
 
     /**
-     * Applies a saved filter.
+     * Opens the filter panel and applies a saved filter; an unknown identifier is ignored.
+     *
+     * @param id - The identifier of the saved filter.
      */
-    readonly applySavedFilterCommand: Command<string>;
+    applySavedFilter(id: string): void;
 
     /**
      * Deletes a saved filter.
+     *
+     * @param id - The identifier of the saved filter.
      */
-    readonly deleteSavedFilterCommand: Command<string>;
+    deleteSavedFilter(id: string): void;
 }

@@ -16,7 +16,6 @@ export default defineConfig(() => ({
             { find: '@pixel-brewery/ngpel-core/audio', replacement: path.resolve(import.meta.dirname, '../core/src/audio/index.ts') },
             { find: '@pixel-brewery/ngpel-core/rx', replacement: path.resolve(import.meta.dirname, '../core/src/rx/index.ts') },
             { find: '@pixel-brewery/ngpel-core', replacement: path.resolve(import.meta.dirname, '../core/src/index.ts') },
-            { find: '@pixel-brewery/ngpel-mvp', replacement: path.resolve(import.meta.dirname, '../mvp/src/index.ts') },
             { find: '@pixel-brewery/ngpel-ui', replacement: path.resolve(import.meta.dirname, './src/index.ts') },
         ],
     },
