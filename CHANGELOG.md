@@ -1,3 +1,9 @@
+## 0.0.48 (2026-12-13)
+
+### 🩹 Fixes
+
+- **ui:** read the color from Mosaik's colorChanged detail ([#74](https://github.com/pixel-brewery/ngpel/pull/74), [#73](https://github.com/pixel-brewery/ngpel/issues/73))
+
 ## 0.0.47 (2026-12-13)
 
 ### 🚀 Features
