@@ -7004,10 +7004,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@simplewebauthn/browser@npm:14.0.0":
-  version: 14.0.0
-  resolution: "@simplewebauthn/browser@npm:14.0.0"
-  checksum: 10c0/5af1ac7761478dd33ac4cafdc4aede160d322c2097c57778e9fe568a52283aa81cff89b2515d2d91b75909ad68a69cc21e17f6dae5d74fbb0b2f4aa669d0c6f5
+"@simplewebauthn/browser@npm:14.2.0":
+  version: 14.2.0
+  resolution: "@simplewebauthn/browser@npm:14.2.0"
+  checksum: 10c0/4174f3a20a4dcaf38478c834bfb2fc1da13222a985611c8de3b668764d45fe04d75b7c1f5de2014c7eb05a1b05b27787875dc3db97145a919369dfb8fb2aa172
   languageName: node
   linkType: hard
 
@@ -13763,7 +13763,7 @@ __metadata:
     "@pixel-brewery/mosaik-themes": "npm:0.1.255"
     "@replit/codemirror-lang-svelte": "npm:^6.0.0"
     "@schematics/angular": "npm:22.3.1"
-    "@simplewebauthn/browser": "npm:14.0.0"
+    "@simplewebauthn/browser": "npm:14.2.0"
     "@stylistic/eslint-plugin": "npm:6.0.1"
     "@swc-node/register": "npm:1.12.1"
     "@swc/core": "npm:1.16.22"
