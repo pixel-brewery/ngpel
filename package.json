@@ -135,7 +135,7 @@
         "@pixel-brewery/mosaik-themes": "0.1.255",
         "@replit/codemirror-lang-svelte": "^6.0.0",
         "@schematics/angular": "22.3.1",
-        "@simplewebauthn/browser": "14.0.0",
+        "@simplewebauthn/browser": "14.2.0",
         "@stylistic/eslint-plugin": "6.0.1",
         "@swc-node/register": "1.12.1",
         "@swc/core": "1.16.22",
