@@ -7394,12 +7394,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tiptap/core@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/core@npm:3.35.1"
+"@tiptap/core@npm:3.35.2":
+  version: 3.35.2
+  resolution: "@tiptap/core@npm:3.35.2"
   peerDependencies:
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/2aea2f685deade17c971c43f218338325d52a6362bc77a89485098e018fa8bcbb3c17ff2cb5937d674e68c37d06b956e054c1d25920ebeb76d3fa4405fd94c3f
+    "@tiptap/pm": 3.35.2
+  checksum: 10c0/fa28a88b1f2ab35be4477ec1994b422f58afaa0f105a199c0dd6fb0328cec0bf458263101a1620c74bb771f76859b83218a762e90fb1944701f3baaffe049cff
   languageName: node
   linkType: hard
 
@@ -13745,7 +13745,7 @@ __metadata:
     "@swc-node/register": "npm:1.12.1"
     "@swc/core": "npm:1.16.22"
     "@swc/helpers": "npm:0.5.24"
-    "@tiptap/core": "npm:3.35.1"
+    "@tiptap/core": "npm:3.35.2"
     "@tiptap/extension-bold": "npm:3.35.1"
     "@tiptap/extension-code": "npm:3.35.1"
     "@tiptap/extension-document": "npm:3.35.1"
