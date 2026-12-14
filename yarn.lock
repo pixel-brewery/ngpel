@@ -6079,7 +6079,7 @@ __metadata:
   dependencies:
     "@types/node": "npm:26.6.11"
     gray-matter: "npm:4.0.3"
-    mermaid: "npm:^12.4.0"
+    mermaid: "npm:^12.4.1"
     vitepress: "npm:1.6.4"
     vitepress-mermaid-renderer: "npm:^1.2.3"
     vue: "npm:3.5.46"
@@ -13023,9 +13023,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mermaid@npm:^12.4.0":
-  version: 12.4.0
-  resolution: "mermaid@npm:12.4.0"
+"mermaid@npm:^12.4.1":
+  version: 12.4.1
+  resolution: "mermaid@npm:12.4.1"
   dependencies:
     "@braintree/sanitize-url": "npm:^7.1.2"
     "@iconify/utils": "npm:^3.0.2"
@@ -13049,7 +13049,7 @@ __metadata:
     roughjs: "npm:^4.6.6"
     stylis: "npm:^4.3.6"
     ts-dedent: "npm:^2.2.0"
-  checksum: 10c0/84a24519b420ddfd37f6cf71f6a0676c106b8c86d31deb22177ba7effc176e41c36137066800618d8573db629853dcd3568834b0515c767937b182b31db418bb
+  checksum: 10c0/aee93c74dddadb2d1884807be1370ee3eabf68b55a3cb2b70cd286539e8d2321f569df3b07182ceee75628a3dae21b14c15d4e013cc046ce8ec39a4896b08e31
   languageName: node
   linkType: hard
 
