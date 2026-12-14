@@ -111,7 +111,7 @@
         "@codemirror/state": "^6.7.6",
         "@codemirror/view": "^6.44.2",
         "@commitlint/cli": "21.2.4",
-        "@commitlint/config-conventional": "21.2.4",
+        "@commitlint/config-conventional": "21.3.0",
         "@eslint/js": "10.0.1",
         "@floating-ui/dom": "^1.8.0",
         "@google/design.md": "^0.4.0",
