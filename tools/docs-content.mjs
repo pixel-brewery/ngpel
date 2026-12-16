@@ -42,42 +42,6 @@ export const appConfig: ApplicationConfig = { providers: [provideTheme(withPalet
         productSide:
             'Environment values, API roots, themes, translation keys, permission catalogues and every product feature registration stay in the application.',
     },
-    mvp: {
-        tagline:
-            'The Model-View-Presenter pattern as a package: a presenter base class, behaviors that compose onto it, the view host that resolves the presenter, and the command and ref primitives they are built from.',
-        features: [
-            '**Presenters** — `ViewPresenter` owns the lifecycle: an `initialize()`/`dispose()` pair, a loading counter, an abort signal per run and subscription bookkeeping.',
-            '**Behaviors** — `Closeable`, `Hydratable`, `Lockable`, `Pageable`, `Refreshable`, `Mentionable` and `Trackable` add composable capabilities; `withUndoRedo` connects a tracked model to undo/redo commands.',
-            '**Views** — `View` resolves its presenter through `VIEW_PRESENTER`, so a component never constructs one itself.',
-            '**Commands** — `command`, `asyncCommand`, `asyncAwaitCommand` and `compositeCommand`: an executable with a `canExecute` signal that reports its own loading state.',
-            '**Controllers** — `usePresenterController` binds a behavior-only unit to the presenter that created it, `useController` does the same for a component.',
-            '**Mentions** — `ViewMentionRegistry` registers selectable view context, supports contributor sources and removes registrations with their presenter.',
-            '**Item actions** — `ViewItemActionRegistry` composes feature actions for a mentionable view. `ViewItemActionable` resolves current items and checks availability and choice state at activation.',
-            '**Signals** — `SignalSubject`, signal `pipe`/`map` and `trackableSignal` provide observation, derived state and bounded undo/redo history.',
-            '**Refs** — `LoadingRef`, `AbortRef`, `DisposableRef`, `InitializableRef` and `LockRef`, the structural vocabulary presenters, behaviors and commands share.',
-        ],
-        quickStart: `import { Component, Injectable, signal } from '@angular/core';
-import { command, type Command, View, VIEW_PRESENTER, ViewPresenter } from '@pixel-brewery/ngpel-mvp';
-
-@Injectable()
-export class OrderListViewPresenter extends ViewPresenter {
-    private readonly _orders = signal<ReadonlyArray<IOrder>>([]);
-
-    public readonly reload: Command<void> = command(() => this.load());
-
-    public get orders(): Signal<ReadonlyArray<IOrder>> {
-        return this._orders.asReadonly();
-    }
-}
-
-@Component({
-    selector: 'app-order-list',
-    providers: [{ provide: VIEW_PRESENTER, useClass: OrderListViewPresenter }],
-    template: \`<button type="button" (click)="presenter.reload.execute()">Reload</button>\`,
-})
-export class OrderListView extends View<OrderListViewPresenter> {}`,
-        productSide: 'The presenters themselves, their API calls and every view template stay in the application; this package only supplies the pattern.',
-    },
     ui: {
         tagline:
             'The presentation layer: every component, directive and pipe the products share — the AI surfaces, the media tools, the collection view and the guided tour — plus a safe markdown pipeline.',
@@ -128,9 +92,10 @@ Bind \`FilterBarComponent\` with \`[advancedModeEnabled]="false"\` when a consum
 
 ## Migrating from ngpel-mvp commands
 
-ngpel-ui no longer depends on \`@pixel-brewery/ngpel-mvp\`. Its components take inputs and emit outputs, and its controllers expose methods; bind your presenter's commands in the view.
+ngpel-mvp has left ngpel. Import views, presenters, behaviors and commands from \`@pixel-brewery/presenter-angular\`, which keeps their names and behavior; the command binding \`[ngpCommand]\` becomes \`[presenterCommand]\`, and its \`ngpCommand*\` inputs become \`presenterCommand*\`.
 
-- \`ngp-picker-create-action\`: replace \`[createCommand]="presenter.create"\` with \`[disabled]="!presenter.create.canExecute()" (create)="presenter.create.execute()"\`.
+ngpel-ui never depended on the MVP package. Its components take inputs and emit outputs, and its controllers expose methods; bind your presenter's commands in the view.
+
 - \`ngp-ai-rail-choice\`: replace \`[executeCommand]\` with \`(execute)\` and \`[configurationExecuteCommand]\` with \`(configurationExecute)\`; both emit the value the command received. Bind \`[disabled]\` to the command's \`canExecute()\`. A choice without \`disabled\` is now enabled even when nothing listens to it.
 - \`IPagePathLevel\`: replace \`command\` with \`navigate: () => command.execute()\` and \`disabled: !command.canExecute()\`.
 - \`createFilterController(config)\` returns the \`IFilterController\` itself instead of a \`usePresenterController\` factory; create it in an injection context. \`toggleFilterCommand\`, \`closeFilterCommand\`, \`applyFilterCommand\`, \`saveFilterCommand\`, \`applySavedFilterCommand\` and \`deleteSavedFilterCommand\` are now the methods \`toggleFilter()\`, \`closeFilter()\`, \`applyFilter(values)\`, \`saveFilter(request)\`, \`applySavedFilter(id)\` and \`deleteSavedFilter(id)\`. The controller no longer has a \`host\`.

@@ -6,7 +6,7 @@
  *
  * All project-specific values (package names, scopes) are derived from the
  * NX project graph and each library's package.json. ngpel project names carry
- * no prefix (`core`, `mvp`, ...), so `packagePrefix` is normally empty and the
+ * no prefix (`core`, `ui`, ...), so `packagePrefix` is normally empty and the
  * npm name of a package directory that is not in the graph is derived as
  * `@pixel-brewery/ngpel-<projectName>`.
  */

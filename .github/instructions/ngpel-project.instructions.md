@@ -30,7 +30,7 @@ libs/<name>/
 
 ## Layering
 
-- Project tag `layer:N`; a project may depend only on projects of a strictly lower layer. `core` and `mvp` (layer 0) import nothing from ngpel; `ui` is layer 1 and depends on `core` only. `ui` never imports `mvp`: components take inputs and emit outputs, controllers expose methods, and the application binds its commands. Routing, context overlays and the application shell come from Mosaik.
+- Project tag `layer:N`; a project may depend only on projects of a strictly lower layer. `core` (layer 0) imports nothing from ngpel; `ui` is layer 1 and depends on `core` only. `ui` never imports a presenter library such as `@pixel-brewery/presenter-angular`: components take inputs and emit outputs, controllers expose methods, and the application binds its commands. Routing, context overlays and the application shell come from Mosaik.
 - Mosaik (`@pixel-brewery/mosaik-elements-angular`, `-foundation`), `@angular/cdk` and the CodeMirror packages are **optional peers of `ui` only**. No other package may import Mosaik or CodeMirror; `tools/postbuild-package.mjs` enforces it.
 - `@pixel-brewery/mosaik-themes` ships SCSS only and stays a devDependency: `ui` sets `inlineStyleLanguage: 'scss'`, so the theme mixins are compiled into the published stylesheet.
 - Internal dependencies are declared as `peerDependencies` on `@pixel-brewery/ngpel-<dep>` (fixed release group keeps versions aligned).
@@ -61,10 +61,10 @@ libs/<name>/
 
 ## Source conventions
 
-See `frontend-coding-standards.instructions.md` and `viewpresenter-behaviors.instructions.md`:
+See `frontend-coding-standards.instructions.md`:
 one public export per file, `I`-prefixed interfaces, `_`-prefixed private fields, `#region Fields/Ctor/Properties/Methods`,
 TSDoc on public members, standalone components with inline templates and inline styles, signals, `inject()`.
-Selector prefix is `ngp` (`[ngpCommand]`, `ngp-ai-rail`, `ngpBytes`) — and so are CSS custom properties,
+Selector prefix is `ngp` (`ngp-ai-rail`, `ngpBytes`, `[ngpVoiceRecorder]`) — and so are CSS custom properties,
 animation names and `data-` attributes.
 
 Specs run just in time, and the JIT compiler never sees an `input()` initialiser: `ComponentRef.setInput` and a

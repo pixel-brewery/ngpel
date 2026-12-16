@@ -173,12 +173,6 @@ export const SHOWCASE_ROUTES: Routes = [
         loadComponent: () => import('./pointer-and-scroll/PointerAndScrollPageComponent').then((module) => module.PointerAndScrollPageComponent),
     },
     {
-        path: 'commands',
-        title: 'Commands',
-        data: { navigation: { label: 'Commands', group: DemoGroup.Behavior, icon: 'play' } },
-        loadComponent: () => import('./commands/CommandsPageComponent').then((module) => module.CommandsPageComponent),
-    },
-    {
         path: 'pipes',
         title: 'Pipes',
         data: { navigation: { label: 'Pipes', group: DemoGroup.Formatting, icon: 'text' } },

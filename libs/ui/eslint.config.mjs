@@ -24,7 +24,7 @@ export default [
         },
     },
     {
-        // ngpel-ui is independent of the MVP layer: components take inputs and emit outputs, and controllers expose
+        // ngpel-ui is independent of any presenter library: components take inputs and emit outputs, and controllers expose
         // methods, so any presenter library can bind them. Specs are included so no test reintroduces the coupling.
         files: ['src/**/*.ts'],
         rules: {
@@ -33,8 +33,9 @@ export default [
                 {
                     patterns: [
                         {
-                            group: ['@pixel-brewery/ngpel-mvp', '@pixel-brewery/ngpel-mvp/*'],
-                            message: 'ngpel-ui must not depend on ngpel-mvp. Expose inputs, outputs or methods and let the application bind its commands.',
+                            group: ['@pixel-brewery/presenter-*', '@pixel-brewery/presenter-*/*'],
+                            message:
+                                'ngpel-ui must not depend on a presenter library. Expose inputs, outputs or methods and let the application bind its commands.',
                         },
                     ],
                 },

@@ -10,7 +10,6 @@ import { ToggleButtonComponent } from '@pixel-brewery/mosaik-elements-angular/co
 import { ToggleSwitchComponent } from '@pixel-brewery/mosaik-elements-angular/components/toggle-switch';
 import { AnimationPlayer } from '@pixel-brewery/mosaik-elements-foundation/animations';
 import type { Appearance } from '@pixel-brewery/mosaik-elements-foundation/controls';
-import { command, CommandDirective, type Command } from '@pixel-brewery/ngpel-mvp';
 import { PagePathComponent, PagePathOutletComponent, PagePathRegistry, PageToolbarComponent, type IPagePathLevel } from '@pixel-brewery/ngpel-ui';
 import { DemoPageComponent } from '../layout/DemoPageComponent';
 import { DemoSectionComponent } from '../layout/DemoSectionComponent';
@@ -34,7 +33,6 @@ const UNAVAILABLE_LEVEL = 1;
     imports: [
         ButtonComponent,
         CardComponent,
-        CommandDirective,
         DemoPageComponent,
         DemoSectionComponent,
         DividerComponent,
@@ -141,7 +139,7 @@ const UNAVAILABLE_LEVEL = 1;
 
             <app-demo-section
                 heading="3. Page toolbar"
-                description="In the compact layout every secondary start action moves into the More menu, and end actions follow while the toolbar still overflows. The primary action, link buttons and actions marked to stay remain visible. A menu choice activates the original control. Archive is gated by a command."
+                description="In the compact layout every secondary start action moves into the More menu, and end actions follow while the toolbar still overflows. The primary action, link buttons and actions marked to stay remain visible. A menu choice activates the original control. Archive is gated by a switch."
             >
                 <mosaik-segment appDemoControls aria-label="Toolbar layout">
                     @for (option of compactModes; track option.value) {
@@ -215,7 +213,7 @@ const UNAVAILABLE_LEVEL = 1;
                         />
                         <mosaik-button slot="end" appearance="plain" label="Share" icon="share" (click)="toolbarReport.set('Share')" />
                         <mosaik-button slot="end" appearance="plain" label="Export" icon="download" (click)="toolbarReport.set('Export')" />
-                        <mosaik-button slot="end" appearance="plain" label="Archive" icon="folder" [ngpCommand]="{ click: archiveCommand }" />
+                        <mosaik-button slot="end" appearance="plain" label="Archive" icon="folder" [disabled]="!archiveAllowed()" (click)="archive()" />
                         <mosaik-button slot="end" appearance="plain" label="Guide" icon="link" href="https://angular.dev/overview" target="_blank" />
                         <mosaik-button
                             slot="end"
@@ -357,7 +355,7 @@ export class PagePathPageComponent {
     protected readonly shortPrimary = signal(true);
 
     /**
-     * Whether the archive command can run.
+     * Whether the archive action can run.
      */
     protected readonly archiveAllowed = signal(true);
 
@@ -371,14 +369,18 @@ export class PagePathPageComponent {
      */
     protected readonly toolbarReport = signal('none');
 
-    /**
-     * Archives the project while the archive switch allows it.
-     */
-    protected readonly archiveCommand: Command<void> = command<void>(() => this.toolbarReport.set('Archive'), this.archiveAllowed);
-
     // #endregion
 
     // #region Methods
+
+    /**
+     * Archives the project while the archive switch allows it.
+     */
+    protected archive(): void {
+        if (this.archiveAllowed()) {
+            this.toolbarReport.set('Archive');
+        }
+    }
 
     /**
      * Navigates the sample page to a parent level.

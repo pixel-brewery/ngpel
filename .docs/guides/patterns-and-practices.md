@@ -1,36 +1,39 @@
 ---
 title: Migrating presentation and reactive helpers
-description: Import mapping and compatibility contracts for adopting the ngpel MVP and RxJS packages.
+description: Import mapping and compatibility contracts for adopting Presenter and the ngpel RxJS helpers.
 ---
 
 # Migrating presentation and reactive helpers
 
-Applications adopting ngpel can use `@pixel-brewery/ngpel-mvp` for presentation and
-`@pixel-brewery/ngpel-core/rx` for reactive helpers. Use the mapping below to split imports and
-check the compatibility contracts before removing the previous implementation.
+Views, presenters, behaviors and commands are no longer part of ngpel. They live in
+`@pixel-brewery/presenter-angular`, which keeps the names and behavior of the former
+`@pixel-brewery/ngpel-mvp`. Reactive helpers stay in `@pixel-brewery/ngpel-core/rx`. Use the mapping
+below to split imports and check the compatibility contracts before removing the previous implementation.
 
 ## Import mapping
 
-| Existing exports                                                                                                        | ngpel entry point              |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `ViewPresenter`, `IViewPresenter`, `View`, `IView`, `VIEW_PRESENTER`                                                    | `@pixel-brewery/ngpel-mvp`     |
-| Commands, their factories and `onAsyncAwaitResult`                                                                      | `@pixel-brewery/ngpel-mvp`     |
-| Controllers, host interfaces, `PresenterControllerFactory`, `useController`, `usePresenterController`                   | `@pixel-brewery/ngpel-mvp`     |
-| `AbortRef`, `LoadingRef`, `LockRef`, `DisposableRef`, `InitializableRef`                                                | `@pixel-brewery/ngpel-mvp`     |
-| All seven presenter behaviors, their interfaces, behavior constructor types, `DEFAULT_PAGE_SIZE`, `withUndoRedo`        | `@pixel-brewery/ngpel-mvp`     |
-| `ViewMentionRegistry`, `IViewMentionSource`, `IViewMentionOption`                                                       | `@pixel-brewery/ngpel-mvp`     |
-| `SignalSubject`, `SignalOperator`, signal `pipe`/`map`, `trackableSignal`, `TrackableSignalOptions`, `ITrackableSignal` | `@pixel-brewery/ngpel-mvp`     |
-| `onceOn`, `guardImplicitCloseAttempts`, `IAttentionRequestRef`, `IPreventableCloseAttempt`                              | `@pixel-brewery/ngpel-core/rx` |
+| Existing exports                                                                                                        | Entry point                        |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `ViewPresenter`, `IViewPresenter`, `View`, `IView`, `VIEW_PRESENTER`                                                    | `@pixel-brewery/presenter-angular` |
+| Commands, their factories, `CommandDirective` and `onAsyncAwaitResult`                                                  | `@pixel-brewery/presenter-angular` |
+| Controllers, host interfaces, `PresenterControllerFactory`, `useController`, `usePresenterController`                   | `@pixel-brewery/presenter-angular` |
+| `AbortRef`, `LoadingRef`, `LockRef`, `DisposableRef`, `InitializableRef`                                                | `@pixel-brewery/presenter-angular` |
+| All presenter behaviors, their interfaces, behavior constructor types, `DEFAULT_PAGE_SIZE`, `withUndoRedo`              | `@pixel-brewery/presenter-angular` |
+| `ViewMentionRegistry`, `IViewMentionSource`, `IViewMentionOption`                                                       | `@pixel-brewery/presenter-angular` |
+| `SignalSubject`, `SignalOperator`, signal `pipe`/`map`, `trackableSignal`, `TrackableSignalOptions`, `ITrackableSignal` | `@pixel-brewery/presenter-angular` |
+| `onceOn`, `guardImplicitCloseAttempts`, `IAttentionRequestRef`, `IPreventableCloseAttempt`                              | `@pixel-brewery/ngpel-core/rx`     |
 
 Split imports that combine presentation APIs and Rx helpers:
 
 ```typescript
-import { command, Mentionable, Pageable, Refreshable, ViewPresenter } from '@pixel-brewery/ngpel-mvp';
+import { command, Mentionable, Pageable, Refreshable, ViewPresenter } from '@pixel-brewery/presenter-angular';
 import { guardImplicitCloseAttempts, onceOn } from '@pixel-brewery/ngpel-core/rx';
 ```
 
-`mvp` remains independent of other ngpel packages. Its Angular peers are `@angular/core`,
-`@angular/common` and `rxjs`; `@angular/common` supplies the `Location` used by the mention registry.
+The command binding moves with it: `[ngpCommand]` becomes `[presenterCommand]`, and the inputs
+`ngpCommandParameter`, `ngpCommandParameterFromEvent`, `ngpCommandPreventDefault` and
+`ngpCommandStopPropagation` become `presenterCommandParameter`, `presenterCommandParameterFromEvent`,
+`presenterCommandPreventDefault` and `presenterCommandStopPropagation`.
 
 ## Compatibility contracts
 
@@ -52,7 +55,7 @@ import { guardImplicitCloseAttempts, onceOn } from '@pixel-brewery/ngpel-core/rx
 
 ## Application replacement
 
-1. Install compatible ngpel packages and split the existing imports using the mapping above.
+1. Install `@pixel-brewery/presenter-angular` and compatible ngpel packages, and split the existing imports using the mapping above.
 2. Keep feature presenters, mention contributors, view templates and application providers in the
    application. A routed Angular application already supplies the mention registry's `Location`.
 3. Run the application's typecheck, tests and Angular build against the installed packages.

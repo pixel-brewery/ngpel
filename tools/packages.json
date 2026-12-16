@@ -47,18 +47,6 @@
             }
         },
         {
-            "name": "mvp",
-            "layer": 0,
-            "category": "Presentation",
-            "featured": true,
-            "description": "The Model-View-Presenter pattern as a package: the ViewPresenter base class, composable presenter behaviors, the View host and the command and ref primitives they are built from.",
-            "keywords": ["mvp", "presenter", "view", "command", "controller", "signals"],
-            "dependsOn": [],
-            "entryPoints": {
-                ".": ["@angular/core", "@angular/common", "rxjs"]
-            }
-        },
-        {
             "name": "ui",
             "layer": 1,
             "category": "UI",

@@ -56,9 +56,10 @@ Bind `FilterBarComponent` with `[advancedModeEnabled]="false"` when a consumer s
 
 ## Migrating from ngpel-mvp commands
 
-ngpel-ui no longer depends on `@pixel-brewery/ngpel-mvp`. Its components take inputs and emit outputs, and its controllers expose methods; bind your presenter's commands in the view.
+ngpel-mvp has left ngpel. Import views, presenters, behaviors and commands from `@pixel-brewery/presenter-angular`, which keeps their names and behavior; the command binding `[ngpCommand]` becomes `[presenterCommand]`, and its `ngpCommand*` inputs become `presenterCommand*`.
 
-- `ngp-picker-create-action`: replace `[createCommand]="presenter.create"` with `[disabled]="!presenter.create.canExecute()" (create)="presenter.create.execute()"`.
+ngpel-ui never depended on the MVP package. Its components take inputs and emit outputs, and its controllers expose methods; bind your presenter's commands in the view.
+
 - `ngp-ai-rail-choice`: replace `[executeCommand]` with `(execute)` and `[configurationExecuteCommand]` with `(configurationExecute)`; both emit the value the command received. Bind `[disabled]` to the command's `canExecute()`. A choice without `disabled` is now enabled even when nothing listens to it.
 - `IPagePathLevel`: replace `command` with `navigate: () => command.execute()` and `disabled: !command.canExecute()`.
 - `createFilterController(config)` returns the `IFilterController` itself instead of a `usePresenterController` factory; create it in an injection context. `toggleFilterCommand`, `closeFilterCommand`, `applyFilterCommand`, `saveFilterCommand`, `applySavedFilterCommand` and `deleteSavedFilterCommand` are now the methods `toggleFilter()`, `closeFilter()`, `applyFilter(values)`, `saveFilter(request)`, `applySavedFilter(id)` and `deleteSavedFilter(id)`. The controller no longer has a `host`.

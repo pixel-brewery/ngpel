@@ -111,7 +111,6 @@ function getPackageIcon(name, tags = []) {
         ui: '🎨',
         routing: '🛣️',
         audio: '🎙️',
-        mvp: '🖼️',
         navigation: '🧭',
         search: '🔍',
         notification: '🔔',
