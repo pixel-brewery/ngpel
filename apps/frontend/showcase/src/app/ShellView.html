@@ -1,0 +1,17 @@
+<mosaik-app class="h-full" [hasNav]="true" [isNavOpen]="presenter.isNavigationOpen()" (changed)="presenter.changeAppCommand.execute($event)">
+    <mosaik-app-header slot="header" [isToggled]="presenter.isNavigationOpen()">
+        <span slot="brand" class="typography-subtitle2">ngpel showcase</span>
+        <div slot="actions" class="flex items-center gap-2">
+            <mosaik-button
+                appearance="plain"
+                [icon]="presenter.isDark() ? 'sun' : 'moon'"
+                [attr.aria-label]="presenter.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+                [presenterCommand]="{ click: presenter.toggleModeCommand }"
+            />
+        </div>
+    </mosaik-app-header>
+    <app-demo-navigation slot="nav" />
+    <main slot="content" class="min-w-0">
+        <router-outlet />
+    </main>
+</mosaik-app>

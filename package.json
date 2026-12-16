@@ -132,6 +132,7 @@
         "@pixel-brewery/mosaik-elements-angular": "0.1.255",
         "@pixel-brewery/mosaik-elements-foundation": "0.1.255",
         "@pixel-brewery/mosaik-themes": "0.1.255",
+        "@pixel-brewery/presenter-angular": "0.1.2",
         "@replit/codemirror-lang-svelte": "^6.0.0",
         "@schematics/angular": "22.3.1",
         "@simplewebauthn/browser": "14.2.0",

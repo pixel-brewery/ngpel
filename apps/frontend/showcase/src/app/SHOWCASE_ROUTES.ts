@@ -29,7 +29,7 @@ export const SHOWCASE_ROUTES: Routes = [
         path: 'filter-bar',
         title: 'Filter bar',
         data: { navigation: { label: 'Filter bar', group: DemoGroup.Collections, icon: 'filter' } },
-        loadComponent: () => import('./filter-bar/FilterBarPageComponent').then((module) => module.FilterBarPageComponent),
+        loadComponent: () => import('./filter-bar/FilterBarPageView').then((module) => module.FilterBarPageView),
     },
     {
         path: 'side-navigation',
@@ -102,7 +102,7 @@ export const SHOWCASE_ROUTES: Routes = [
         title: 'Saved filters',
         data: { navigation: { label: 'Saved filters', group: DemoGroup.Inputs, icon: 'save' } },
         providers: [provideDrawers(), provideDialogs(), provideToasts(), provideForms()],
-        loadComponent: () => import('./saved-filters/SavedFiltersPageComponent').then((module) => module.SavedFiltersPageComponent),
+        loadComponent: () => import('./saved-filters/SavedFiltersPageView').then((module) => module.SavedFiltersPageView),
     },
     {
         path: 'markdown',
