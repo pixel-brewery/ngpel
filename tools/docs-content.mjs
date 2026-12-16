@@ -13,15 +13,15 @@ export const CONTENT = {
             '**Result envelope** — `IApiResult` with RFC 9457 problem details, `isProblemDetail` detecting both the problem media type and a problem-shaped body, and `ApiResultError` for the throwing path.',
             '**Event hub** — `provideEventHub` scopes typed events and their listeners to an Angular injector. A configured set of event keys can expose their latest payload through a read-only signal.',
             '**RxJS collection and result helpers** — `loadCompleteOffsetCollection` reads all offset pages sequentially with cancellation and configurable page and item limits. `unwrapApiResultOrThrow` exposes successful data or raises `ApiResultError` with its problem details.',
-            '**State helpers** — `BusyScope` for named busy states, `destroyBag` for teardown, `ENV` and `TOAST_VISIBILITY` as host-supplied contracts.',
-            '**Cache registrars** — a signal-backed and an RxJS-backed registry with change notifications.',
+            '**State helpers** — `destroyBag` for teardown, `ENV` and `TOAST_VISIBILITY` as host-supplied contracts.',
+            '**Cache registrar** — `ReactiveCacheRegistrar`, an RxJS-backed registry with change notifications.',
             '**Calendar days** — `toCalendarDate`, `fromCalendarDate` and `normalizeCalendarDate` preserve date-only fields and read older ISO values.',
             '**Image uploads** — `ImageUploadPreparationService` preserves files within the byte limit and resizes and encodes larger images in the browser.',
             '**Audio** — `AudioLevelMonitor` measures a borrowed microphone stream without stopping its tracks; the worklet loader can use a same-origin asset.',
             '**Contextual create actions** — `provideQuickCreate` and `withQuickCreateItems` collect feature actions and resolve what is available at the time of lookup or execution.',
             '**Operation queue** — `provideOperationQueue` gives Angular applications delayed optimistic operations with rollback, retry, lifecycle events and a stable idempotency key.',
             '**Search** — provider results can arrive progressively in registry order. Cancellation discards superseded results, and activation rechecks availability and access.',
-            '**Concerns as subpaths** — RxJS operators, storage, browser ports, notifications, updates, audio, search and the operation queue, each tree-shakable on its own.',
+            '**Concerns as subpaths** — RxJS operators, storage, browser ports, notifications, audio, search and the operation queue, each tree-shakable on its own.',
         ],
         quickStart: `import { type ApplicationConfig } from '@angular/core';
 import { composeProviders, createFeature, featureKind, type IFeature } from '@pixel-brewery/ngpel-core';
@@ -160,6 +160,8 @@ ngpel-ui no longer depends on \`@pixel-brewery/ngpel-mvp\`. Its components take 
 - ngpel components name their icons with the kebab-case alias vocabulary of \`@pixel-brewery/mosaik-icons\` (\`close\`, \`chevron-left\`, \`microphone\`, \`volume-off\`, …). An application that registered camelCase names for them can drop those registrations.
 - \`ngp-immersive-session-shell\` fills its container and adapts to that container's size instead of the viewport. It no longer claims \`100dvh\` on its own: a full-screen session gives the shell a full-height container, and an embedded one gives it the frame it should fill. A transcript sheet that replaces the rail follows the shell's width (below 60rem in the orb layout).
 - \`ngp-ai-rail\` with an \`emptyText\` opens the result section with that message when a request ends without a result; without one, it returns to the section the request started from.
-- Condition Group reports \`(removeGroupRequested)\` for removal. \`FilePreviewPipe\` remains available from ngPEL for converting browser files into thumbnail previews with automatic object URL cleanup. \`resolveDynamicFormLayoutClasses\` remains available for caller-owned Tailwind layouts.`,
+- Condition Group reports \`(removeGroupRequested)\` for removal.
+- \`ngp-ai-beam\`, \`ngp-action-strip\`, \`ngp-picker-create-action\`, the dynamic-size virtual scroll directives, \`resolveDynamicFormLayoutClasses\` and the \`Chunk\`, \`HashBrush*\`, \`FilePreview\`, \`Boolean\`, \`Lookup\` and \`Signal\` pipes have left ngpel. Use Mosaik's beam, actionbar and popup, and the virtualization of \`cdk/rendering\`; keep a pipe or layout helper in the application that needs it.
+- \`@pixel-brewery/ngpel-core/update\`, the signal cache registrar, \`BusyScope\`, \`BusyScopeService\` and \`matchResult\` have left ngpel-core. An application that needs an update flow, a signal cache or a busy scope keeps its own; \`LoadingRef\` from Presenter covers busy states.`,
     },
 };

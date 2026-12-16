@@ -10,7 +10,6 @@
         "@angular/forms": ">=22.0.0 <23.0.0",
         "@angular/router": ">=22.0.0 <23.0.0",
         "@angular/platform-browser": ">=22.0.0 <23.0.0",
-        "@angular/service-worker": ">=22.0.0 <23.0.0",
         "rxjs": ">=7.8.0 <8.0.0",
         "marked": ">=18.0.0",
         "@pixel-brewery/markdowner-core": ">=0.1.204",
@@ -22,7 +21,6 @@
     "optionalPeers": [
         "@angular/cdk",
         "@angular/google-maps",
-        "@angular/service-worker",
         "@googlemaps/markerclusterer",
         "@pixel-brewery/mosaik-elements",
         "@pixel-brewery/mosaik-elements-angular",
@@ -43,7 +41,6 @@
                 "storage": ["@angular/core"],
                 "browser": ["@angular/core"],
                 "notification": ["@angular/core", "rxjs"],
-                "update": ["@angular/core", "@angular/service-worker", "rxjs"],
                 "audio": ["@angular/core", "rxjs"],
                 "search": ["@angular/core", "rxjs"],
                 "operation-queue": ["@angular/core", "rxjs"]

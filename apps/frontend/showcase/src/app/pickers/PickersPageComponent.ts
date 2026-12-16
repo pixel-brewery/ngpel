@@ -8,7 +8,7 @@ import { ListComponent, ListItemComponent } from '@pixel-brewery/mosaik-elements
 import { SelectComponent, SelectItemComponent } from '@pixel-brewery/mosaik-elements-angular/components/select';
 import { TextComponent } from '@pixel-brewery/mosaik-elements-angular/components/text';
 import { ToggleSwitchComponent } from '@pixel-brewery/mosaik-elements-angular/components/toggle-switch';
-import { PickerCreateActionComponent, PickerLoadingSkeletonComponent, UserSelectDirective } from '@pixel-brewery/ngpel-ui';
+import { PickerLoadingSkeletonComponent, UserSelectDirective } from '@pixel-brewery/ngpel-ui';
 import { DemoPageComponent } from '../layout/DemoPageComponent';
 import { DemoSectionComponent } from '../layout/DemoSectionComponent';
 import type { IPickerProject } from './IPickerProject';
@@ -20,7 +20,7 @@ import { PICKER_PROJECTS } from './PICKER_PROJECTS';
 /**
  * The picker building blocks, one section per use case:
  *
- * - a project picker with `ngp-picker-create-action` above its results and `ngp-picker-loading-skeleton` while it loads;
+ * - a project picker with `ngp-picker-loading-skeleton` while it loads;
  * - `ngpUserSelect` on two selects, one with and one without an initial value, next to changes made by code.
  */
 @Component({
@@ -34,7 +34,6 @@ import { PICKER_PROJECTS } from './PICKER_PROJECTS';
         EmptyStateComponent,
         ListComponent,
         ListItemComponent,
-        PickerCreateActionComponent,
         PickerLoadingSkeletonComponent,
         SelectComponent,
         SelectItemComponent,
@@ -45,24 +44,12 @@ import { PICKER_PROJECTS } from './PICKER_PROJECTS';
     template: `
         <app-demo-page
             heading="Pickers"
-            description="Building blocks of entity pickers: the create action that stays above the scrolling results, the placeholder shown while results load, and a select that reports only what the person chose."
+            description="Building blocks of entity pickers: the placeholder shown while results load and a select that reports only what the person chose."
         >
-            <app-demo-section
-                heading="1. Create action and loading placeholder"
-                description="Scroll the results: the create action stays on top. It emits create; turn creating off and its disabled input stops it. Loading replaces the results with the placeholder."
-            >
+            <app-demo-section heading="1. Loading placeholder" description="Loading replaces the results with the placeholder.">
                 <mosaik-toggle-switch appDemoControls label="Loading" [isChecked]="loading()" (checked)="loading.set(true)" (unchecked)="loading.set(false)" />
-                <mosaik-toggle-switch
-                    appDemoControls
-                    label="Creating allowed"
-                    [isChecked]="canCreate()"
-                    (checked)="canCreate.set(true)"
-                    (unchecked)="canCreate.set(false)"
-                />
-                <mosaik-button appDemoControls label="Remove created projects" appearance="plain" (click)="created.set([])" />
                 <mosaik-card class="max-w-md" header="Move to project">
                     <div class="flex h-80 min-w-0 flex-col overflow-y-auto">
-                        <ngp-picker-create-action label="New project" [disabled]="!canCreate()" (create)="createProject()" />
                         @if (loading()) {
                             <ngp-picker-loading-skeleton />
                         } @else {
@@ -75,13 +62,12 @@ import { PICKER_PROJECTS } from './PICKER_PROJECTS';
                                         </div>
                                     </mosaik-list-item>
                                 } @empty {
-                                    <mosaik-empty-state icon="folder" header="No projects" content="Create the first project with the action above." />
+                                    <mosaik-empty-state icon="folder" header="No projects" content="There are no projects to pick." />
                                 }
                             </mosaik-list>
                         }
                     </div>
                 </mosaik-card>
-                <mosaik-text [text]="createReport()" [readonly]="true" [wrap]="true" />
                 <mosaik-text [text]="pickedReport()" [readonly]="true" />
             </app-demo-section>
 
@@ -138,16 +124,6 @@ export class PickersPageComponent {
     protected readonly loading = signal(false);
 
     /**
-     * Whether the create action is enabled.
-     */
-    protected readonly canCreate = signal(true);
-
-    /**
-     * The projects created through the create action, newest first.
-     */
-    protected readonly created = signal<ReadonlyArray<IPickerProject>>([]);
-
-    /**
      * The project picked last.
      */
     protected readonly picked = signal<IPickerProject | undefined>(undefined);
@@ -161,23 +137,9 @@ export class PickersPageComponent {
     });
 
     /**
-     * How often the create action ran.
+     * The results of the picker.
      */
-    protected readonly createCount = signal(0);
-
-    /**
-     * The results of the picker: created projects first.
-     */
-    protected readonly projects = computed(() => [...this.created(), ...PICKER_PROJECTS]);
-
-    /**
-     * Describes the runs of the create action.
-     */
-    protected readonly createReport = computed(() => {
-        const count = this.createCount();
-        const state = this.canCreate() ? 'Creating is allowed.' : 'Creating is not allowed, so the action is disabled.';
-        return count === 0 ? `${state} It has not run yet.` : `${state} It ran ${count} ${count === 1 ? 'time' : 'times'}.`;
-    });
+    protected readonly projects = signal<ReadonlyArray<IPickerProject>>(PICKER_PROJECTS);
 
     /**
      * The people both selects offer.
@@ -232,15 +194,6 @@ export class PickersPageComponent {
     // #endregion
 
     // #region Methods
-
-    /**
-     * Creates an untitled project.
-     */
-    protected createProject(): void {
-        this.createCount.update((count) => count + 1);
-        const number = this.createCount();
-        this.created.update((projects) => [{ id: `untitled-${number}`, name: `Untitled project ${number}`, owner: 'Ada Lovelace' }, ...projects]);
-    }
 
     /**
      * Takes over the owner the person chose.

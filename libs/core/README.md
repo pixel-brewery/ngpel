@@ -8,30 +8,30 @@ Application foundation: the composition kernel every other package builds on, th
 - **Result envelope** — `IApiResult` with RFC 9457 problem details, `isProblemDetail` detecting both the problem media type and a problem-shaped body, and `ApiResultError` for the throwing path.
 - **Event hub** — `provideEventHub` scopes typed events and their listeners to an Angular injector. A configured set of event keys can expose their latest payload through a read-only signal.
 - **RxJS collection and result helpers** — `loadCompleteOffsetCollection` reads all offset pages sequentially with cancellation and configurable page and item limits. `unwrapApiResultOrThrow` exposes successful data or raises `ApiResultError` with its problem details.
-- **State helpers** — `BusyScope` for named busy states, `destroyBag` for teardown, `ENV` and `TOAST_VISIBILITY` as host-supplied contracts.
-- **Cache registrars** — a signal-backed and an RxJS-backed registry with change notifications.
+- **State helpers** — `destroyBag` for teardown, `ENV` and `TOAST_VISIBILITY` as host-supplied contracts.
+- **Cache registrar** — `ReactiveCacheRegistrar`, an RxJS-backed registry with change notifications.
 - **Calendar days** — `toCalendarDate`, `fromCalendarDate` and `normalizeCalendarDate` preserve date-only fields and read older ISO values.
 - **Image uploads** — `ImageUploadPreparationService` preserves files within the byte limit and resizes and encodes larger images in the browser.
 - **Audio** — `AudioLevelMonitor` measures a borrowed microphone stream without stopping its tracks; the worklet loader can use a same-origin asset.
 - **Contextual create actions** — `provideQuickCreate` and `withQuickCreateItems` collect feature actions and resolve what is available at the time of lookup or execution.
 - **Operation queue** — `provideOperationQueue` gives Angular applications delayed optimistic operations with rollback, retry, lifecycle events and a stable idempotency key.
 - **Search** — provider results can arrive progressively in registry order. Cancellation discards superseded results, and activation rechecks availability and access.
-- **Concerns as subpaths** — RxJS operators, storage, browser ports, notifications, updates, audio, search and the operation queue, each tree-shakable on its own.
+- **Concerns as subpaths** — RxJS operators, storage, browser ports, notifications, audio, search and the operation queue, each tree-shakable on its own.
 
 ## Import Options
 
 ```typescript
-// @pixel-brewery/ngpel-core — 40 exports
-import { ApiResultError, BusyScope, BusyScopeService, composeProviders, composeWithBase, createFeature /* … */ } from '@pixel-brewery/ngpel-core';
+// @pixel-brewery/ngpel-core — 35 exports
+import { ApiResultError, composeProviders, composeWithBase, createFeature, destroyBag, DestroyBag /* … */ } from '@pixel-brewery/ngpel-core';
 
-// @pixel-brewery/ngpel-core/rx — 13 exports
+// @pixel-brewery/ngpel-core/rx — 11 exports
 import {
     guardImplicitCloseAttempts,
     IAttentionRequestRef,
-    IMatchHandlers,
     IOffsetCollectionLimits,
     IOffsetCollectionPage,
-    IPreventableCloseAttempt /* … */,
+    IPreventableCloseAttempt,
+    IReactiveCacheChange /* … */,
 } from '@pixel-brewery/ngpel-core/rx';
 
 // @pixel-brewery/ngpel-core/storage — 35 exports
@@ -63,16 +63,6 @@ import {
     IConsoleNotificationInterceptorConfig,
     INotification /* … */,
 } from '@pixel-brewery/ngpel-core/notification';
-
-// @pixel-brewery/ngpel-core/update — 31 exports
-import {
-    DEFAULT_UPDATE_INTL,
-    DefaultUpdateHandlerStrategy,
-    IUpdateConfig,
-    IUpdateEvent,
-    IUpdateHandlerStrategy,
-    IUpdateIntl /* … */,
-} from '@pixel-brewery/ngpel-core/update';
 
 // @pixel-brewery/ngpel-core/audio — 52 exports
 import {
@@ -107,11 +97,10 @@ import {
 
 ## Peer Dependencies
 
-| Package                   | Range                           |
-| ------------------------- | ------------------------------- |
-| `@angular/core`           | `>=22.0.0 <23.0.0`              |
-| `@angular/service-worker` | `>=22.0.0 <23.0.0` _(optional)_ |
-| `rxjs`                    | `>=7.8.0 <8.0.0`                |
+| Package         | Range              |
+| --------------- | ------------------ |
+| `@angular/core` | `>=22.0.0 <23.0.0` |
+| `rxjs`          | `>=7.8.0 <8.0.0`   |
 
 ## Quick Start
 

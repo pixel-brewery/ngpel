@@ -14,7 +14,7 @@ The presentation layer: every component, directive and pipe the products share â
 
 | Entry point                           | Public symbols | Peer dependencies                                                                                                                                                                                                                             |
 | ------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@pixel-brewery/ngpel-ui`             | 289            | `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/cdk`, `@angular/platform-browser`, `@pixel-brewery/mosaik-elements`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation` |
+| `@pixel-brewery/ngpel-ui`             | 264            | `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/cdk`, `@angular/platform-browser`, `@pixel-brewery/mosaik-elements`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation` |
 | `@pixel-brewery/ngpel-ui/markdown`    | 9              | `marked`, `@pixel-brewery/markdowner-core`                                                                                                                                                                                                    |
 | `@pixel-brewery/ngpel-ui/google-maps` | 8              | `@angular/core`, `@angular/common`, `@angular/google-maps`, `@googlemaps/markerclusterer`, `@pixel-brewery/mosaik-elements-angular`, `rxjs`                                                                                                   |
 
@@ -88,7 +88,9 @@ ngpel-ui no longer depends on `@pixel-brewery/ngpel-mvp`. Its components take in
 - ngpel components name their icons with the kebab-case alias vocabulary of `@pixel-brewery/mosaik-icons` (`close`, `chevron-left`, `microphone`, `volume-off`, â€¦). An application that registered camelCase names for them can drop those registrations.
 - `ngp-immersive-session-shell` fills its container and adapts to that container's size instead of the viewport. It no longer claims `100dvh` on its own: a full-screen session gives the shell a full-height container, and an embedded one gives it the frame it should fill. A transcript sheet that replaces the rail follows the shell's width (below 60rem in the orb layout).
 - `ngp-ai-rail` with an `emptyText` opens the result section with that message when a request ends without a result; without one, it returns to the section the request started from.
-- Condition Group reports `(removeGroupRequested)` for removal. `FilePreviewPipe` remains available from ngPEL for converting browser files into thumbnail previews with automatic object URL cleanup. `resolveDynamicFormLayoutClasses` remains available for caller-owned Tailwind layouts.
+- Condition Group reports `(removeGroupRequested)` for removal.
+- `ngp-ai-beam`, `ngp-action-strip`, `ngp-picker-create-action`, the dynamic-size virtual scroll directives, `resolveDynamicFormLayoutClasses` and the `Chunk`, `HashBrush*`, `FilePreview`, `Boolean`, `Lookup` and `Signal` pipes have left ngpel. Use Mosaik's beam, actionbar and popup, and the virtualization of `cdk/rendering`; keep a pipe or layout helper in the application that needs it.
+- `@pixel-brewery/ngpel-core/update`, the signal cache registrar, `BusyScope`, `BusyScopeService` and `matchResult` have left ngpel-core. An application that needs an update flow, a signal cache or a busy scope keeps its own; `LoadingRef` from Presenter covers busy states.
 
 ## API reference
 

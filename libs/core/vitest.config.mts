@@ -10,7 +10,6 @@ export default defineConfig(() => ({
             { find: '@pixel-brewery/ngpel-core/notification', replacement: path.resolve(import.meta.dirname, './src/notification/index.ts') },
             { find: '@pixel-brewery/ngpel-core/storage', replacement: path.resolve(import.meta.dirname, './src/storage/index.ts') },
             { find: '@pixel-brewery/ngpel-core/browser', replacement: path.resolve(import.meta.dirname, './src/browser/index.ts') },
-            { find: '@pixel-brewery/ngpel-core/update', replacement: path.resolve(import.meta.dirname, './src/update/index.ts') },
             { find: '@pixel-brewery/ngpel-core/search', replacement: path.resolve(import.meta.dirname, './src/search/index.ts') },
             { find: '@pixel-brewery/ngpel-core/audio', replacement: path.resolve(import.meta.dirname, './src/audio/index.ts') },
             { find: '@pixel-brewery/ngpel-core/rx', replacement: path.resolve(import.meta.dirname, './src/rx/index.ts') },
