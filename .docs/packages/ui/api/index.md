@@ -9,13 +9,8 @@ editUrl: false
 
 | Class | Description |
 | ------ | ------ |
-| [ActionStripComponent](Class.ActionStripComponent) | Hosts one item-anchored action strip whose actions are declared as projected HTML. |
-| [ActionStripContentDirective](Class.ActionStripContentDirective) | Marks the declarative HTML template rendered inside an action strip. |
-| [ActionStripTriggerDirective](Class.ActionStripTriggerDirective) | Shows a declarative action strip while an item is hovered or contains keyboard focus. |
 | [ActivityLogComponent](Class.ActivityLogComponent) | Renders caller-projected entries with paging, load feedback and an optional unread boundary. |
 | [ActivityLogEntryDirective](Class.ActivityLogEntryDirective) | Marks a projected entry template. Bind the controller's entries to infer the item type. |
-| [AiBeamComponent](Class.AiBeamComponent) | Renders an animated border around arbitrary projected content, the visual language products use to mark that something is being produced by an AI. |
-| [AiBeamDirective](Class.AiBeamDirective) | Structural shorthand that wraps its template in an [AiBeamComponent](Class.AiBeamComponent), so a single element gains an AI beam without an extra wrapper in the template. |
 | [AiDirective](Class.AiDirective) | Marks an element as AI-enhanced and applies the configured presentation to it. |
 | [AiRailActionComponent](Class.AiRailActionComponent) | Consistent compact action that opens the dialog AI rail. |
 | [AiRailChoiceComponent](Class.AiRailChoiceComponent) | Declares one headless interaction choice consumed and rendered by an AI rail. |
@@ -23,9 +18,7 @@ editUrl: false
 | [AiRailComponentIntl](Class.AiRailComponentIntl) | Internationalization labels for the AI rail component. |
 | [AudioActivityOrbComponent](Class.AudioActivityOrbComponent) | Renders the central audio activity surface for listening and speaking experiences. |
 | [AudioSignalQualityIndicatorComponent](Class.AudioSignalQualityIndicatorComponent) | Displays an accessible, business-agnostic audio signal quality state. |
-| [BooleanPipe](Class.BooleanPipe) | Chooses between two values by a condition, which keeps the two-branch decisions a template makes over and over out of the component: `[icon]="task.isDone \| ngpBoolean: 'check' : 'clock'"`, `[variant]="isCritical \| ngpBoolean: 'danger' : 'default'"`. |
 | [BytesPipe](Class.BytesPipe) | Renders a byte count as a human readable size: <code v-pre>{{ file.size \&#124; ngpBytes }}</code>. |
-| [ChunkPipe](Class.ChunkPipe) | Splits a list into rows of a fixed length, which is what a template needs to lay a flat collection out as a grid: `@for (row of items() \| ngpChunk: 3; track $index)`. |
 | [CloseDescendantMenusDirective](Class.CloseDescendantMenusDirective) | Closes the Mosaik drop-down menus inside its host, so a contextual menu does not stay open over a collection row while the row runs its primary action. |
 | [CollapsibleNavigationPanelComponent](Class.CollapsibleNavigationPanelComponent) | A page-level navigation panel with independent scrolling and a compact rail. Both navigation views stay mounted. On narrow viewports the expanded panel overlays adjacent content. |
 | [CollectionExportService](Class.CollectionExportService) | Lets the user configure an export in the user interface of the application. Features call [open](Class.CollectionExportService#open) and do not know where the export opens; the application decides that with `provideCollectionExport()`. |
@@ -44,19 +37,13 @@ editUrl: false
 | [ContentTableOfContentsComponent](Class.ContentTableOfContentsComponent) | Renders an accessible fragment-link navigation for registered page content. |
 | [ContentTableOfContentsComponentIntl](Class.ContentTableOfContentsComponentIntl) | Internationalization labels for the content table of contents component. |
 | [DrawerExteriorPlacementDirective](Class.DrawerExteriorPlacementDirective) | Places contextual drawer content outside the drawer on its leading backdrop edge. |
-| [DynamicSizeVirtualScrollDirective](Class.DynamicSizeVirtualScrollDirective) | Provides dynamic-size virtualization to a CDK viewport. |
-| [DynamicSizeVirtualScrollItemDirective](Class.DynamicSizeVirtualScrollItemDirective) | Marks one rendered item so the dynamic virtual-scroll strategy can measure it by stable key. |
-| [DynamicSizeVirtualScrollStrategy](Class.DynamicSizeVirtualScrollStrategy) | Virtual-scroll strategy for lists whose rendered items have different and changing block sizes. |
 | [ExpandableMultilineDirective](Class.ExpandableMultilineDirective) | - |
 | [EyeDropperDirective](Class.EyeDropperDirective) | - |
-| [FilePreviewPipe](Class.FilePreviewPipe) | Creates a lifecycle-safe Mosaik thumbnail preview for a browser file. |
 | [FilterBarComponent](Class.FilterBarComponent) | A configurable, reusable filter bar for list views. Renders filter controls from [IFilterDefinition](Interface.IFilterDefinition) items and emits active filter values whenever the Signal Form changes. |
 | [FilterBarComponentIntl](Class.FilterBarComponentIntl) | Internationalization labels for the filter bar component. |
 | [FloatingHostComponent](Class.FloatingHostComponent) | Generic floating host container that can be positioned anywhere on screen. Supports drag-to-move and resize functionality. Use content projection for header and body content. |
 | [FocusTargetDirective](Class.FocusTargetDirective) | Scrolls to and focuses a descendant of the host whenever a focus key is requested. |
 | [GlidingIndicatorDirective](Class.GlidingIndicatorDirective) | Measures the active descendant of the host, so one shared indicator can glide from the previous to the next one instead of every descendant painting its own. |
-| [HashBrushBackgroundPipe](Class.HashBrushBackgroundPipe) | Derives a stable background colour from a value, which gives avatars, tags and legend swatches a recognisable tint without storing one: `[style.background-color]="tag.name \| ngpHashBrushBackground"`. |
-| [HashBrushForegroundPipe](Class.HashBrushForegroundPipe) | Picks the readable text colour for a background colour, and pairs with [HashBrushBackgroundPipe](Class.HashBrushBackgroundPipe): `[style.color]="(tag.name \| ngpHashBrushBackground) \| ngpHashBrushForeground"`. |
 | [ImagePreviewComponent](Class.ImagePreviewComponent) | Renders a keyboard-accessible overlay for zoomable images and playable videos. |
 | [ImagePreviewDialogSurfaceDirective](Class.ImagePreviewDialogSurfaceDirective) | Makes the owning Mosaik dialog an invisible interaction host for the full-screen preview. |
 | [ImagePreviewDirective](Class.ImagePreviewDirective) | Opens image-bearing controls and elements in the shared image preview. |
@@ -70,7 +57,6 @@ editUrl: false
 | [InitialsPipe](Class.InitialsPipe) | Reduces a display name to at most two upper-case initials for avatar fallbacks: <code v-pre>{{ user.displayName \&#124; ngpInitials }}</code> renders `AW` for `Andre Wehlert`. |
 | [InputHistoryNavigationDirective](Class.InputHistoryNavigationDirective) | Adds shell-like submitted-value history navigation to `mosaik-chat-prompt-box` elements. |
 | [InputSuggestionsDirective](Class.InputSuggestionsDirective) | Adds whole-field suggestions to an editable input, shown in Mosaik's `mosaik-suggestion-menu`. Selection emits the original option; the caller owns writing the selected value to its form. |
-| [LookupPipe](Class.LookupPipe) | Resolves a key through a lookup table, which replaces the `@switch` ladders a template grows once a status, a severity or a kind has more than two branches: `[icon]="ticket.status \| ngpLookup: statusIcons : 'info-circle'"`. |
 | [MailPipe](Class.MailPipe) | Turns an email address into a `mailto:` link target: `[href]="contact.email \| ngpMail"`. |
 | [MapComponent](Class.MapComponent) | Composes Angular Google Maps with lazy SDK loading and deferred native overlays. |
 | [MapContentDirective](Class.MapContentDirective) | Defers Angular map overlays until the SDK and their owning GoogleMap exist. |
@@ -96,7 +82,6 @@ editUrl: false
 | [PageToolbarComponent](Class.PageToolbarComponent) | Hosts a Mosaik page toolbar. In compact mode secondary start actions and end actions that overflow appear in a menu. A menu choice activates the original projected control. |
 | [PaperSurfaceComponent](Class.PaperSurfaceComponent) | Responsive paper-like content surface that grows with its projected content. |
 | [PaperSurfaceComponentIntl](Class.PaperSurfaceComponentIntl) | Internationalization labels for the paper surface component. |
-| [PickerCreateActionComponent](Class.PickerCreateActionComponent) | Sticky primary action rendered above an entity picker list. |
 | [PickerLoadingSkeletonComponent](Class.PickerLoadingSkeletonComponent) | Shared layout-preserving loading state for picker result lists. |
 | [PointerIdleDirective](Class.PointerIdleDirective) | Reports pointer inactivity on its host. |
 | [PseudoLinkDirective](Class.PseudoLinkDirective) | Removes the user-agent link styling from an anchor element while preserving every link capability: routing, `href`, context menu, middle-click and keyboard activation. Use it when an anchor wraps composed content such as cards, brand marks or table cells; text-only hyperlinks keep the regular anchor styling. |
@@ -109,7 +94,6 @@ editUrl: false
 | [SavedFilterDrawerComponent](Class.SavedFilterDrawerComponent) | Drawer used to name and review a saved filter. |
 | [ScrollToErrorDirective](Class.ScrollToErrorDirective) | Defines a generic validation scope and reveals its first visible invalid control. |
 | [ScrollToErrorTriggerDirective](Class.ScrollToErrorTriggerDirective) | Triggers error navigation for a validation scope associated through the same Signal Forms state. |
-| [SignalPipe](Class.SignalPipe) | Wraps a template expression in a signal, so a plain value can be handed to an input, a directive or a helper that expects one: `<ngp-chart [series]="rows() \| ngpSignal" />`. |
 | [StopEventPropagationDirective](Class.StopEventPropagationDirective) | Stops the propagation of pointer, mouse and keyboard events at the host element, so nested interactive controls (a delete button inside a clickable row, for instance) do not trigger the surrounding handlers. |
 | [SubmitOnEnterDirective](Class.SubmitOnEnterDirective) | Submits the containing form when Enter is pressed on a marked input. |
 | [TelPipe](Class.TelPipe) | Turns a phone number into a `tel:` link target: `[href]="contact.phone \| ngpTel"`. |
@@ -126,8 +110,6 @@ editUrl: false
 
 | Interface | Description |
 | ------ | ------ |
-| [IActionStripContentContext](Interface.IActionStripContentContext) | Template context supplied to declarative action-strip content. |
-| [IActionStripShowRequest](Interface.IActionStripShowRequest) | Information required to show an action strip for one item. |
 | [IActivityLogController](Interface.IActivityLogController) | State and actions of an activity log whose data source is supplied by its host. |
 | [IActivityLogControllerOptions](Interface.IActivityLogControllerOptions) | Data and identity supplied by the host for a paged activity log. |
 | [IActivityLogEntryContext](Interface.IActivityLogEntryContext) | Data provided to the caller's projected activity entry template. |
@@ -215,10 +197,6 @@ editUrl: false
 | [ActivityLogState](TypeAlias.ActivityLogState) | Lifecycle of a paged activity request. |
 | [AdvancedFilterNode](TypeAlias.AdvancedFilterNode) | Advanced filter tree node. |
 | [AiAttention](TypeAlias.AiAttention) | Optional visual attention treatment for an AI-enhanced element. |
-| [AiBeamPalette](TypeAlias.AiBeamPalette) | Color palette rendered by an AI beam. |
-| [AiBeamPreset](TypeAlias.AiBeamPreset) | Visual and motion preset rendered by an AI beam. |
-| [AiBeamResolvedTheme](TypeAlias.AiBeamResolvedTheme) | The theme the rendering engine works with, once `auto` has been resolved against the browser's preferred color scheme. |
-| [AiBeamTheme](TypeAlias.AiBeamTheme) | Theme used to tune an AI beam for its background. `auto` follows the browser's preferred color scheme. |
 | [AiRailBadgeVariant](TypeAlias.AiRailBadgeVariant) | Defines the supported badge variants for an AI rail result. |
 | [AiRailChoiceType](TypeAlias.AiRailChoiceType) | Represents a supported AI rail choice type. |
 | [AiRailSection](TypeAlias.AiRailSection) | Represents an internally rendered AI rail section. |
@@ -278,7 +256,6 @@ editUrl: false
 | [addAdvancedFilterNode](Function.addAdvancedFilterNode) | Adds a node to a target group. |
 | [buildFilterDefinitions](Function.buildFilterDefinitions) | Builds filter definitions by resolving [IFilterColumnBinding](Interface.IFilterColumnBinding) entries against column definitions. The column's `title` is used as the filter label. |
 | [byteSize](Function.byteSize) | Formats a byte count as a human readable size. |
-| [colorFromString](Function.colorFromString) | Derives a stable colour from text, so the same tenant, tag or user always shows the same tint without anybody storing a colour for it. |
 | [createActivityLogController](Function.createActivityLogController) | Owns paging and cancellation for one activity view. Create in the host's injection context. |
 | [createAdvancedFilterGroup](Function.createAdvancedFilterGroup) | Creates an advanced filter group. |
 | [createAdvancedFilterRule](Function.createAdvancedFilterRule) | Creates an advanced filter rule. |
@@ -302,7 +279,6 @@ editUrl: false
 | [flattenAdvancedFilterTree](Function.flattenAdvancedFilterTree) | Flattens a filter tree for list-like rendering. |
 | [getBooleanFilterValue](Function.getBooleanFilterValue) | Resolves a boolean filter value. |
 | [getCalendarDateFilterRange](Function.getCalendarDateFilterRange) | Resolves a calendar-day filter to the selected `YYYY-MM-DD` value at both bounds. |
-| [getContrastingTextColor](Function.getContrastingTextColor) | Picks the text colour that stays readable on a background colour, using the YIQ brightness of the background: dark text on a light ground, light text on a dark one. |
 | [getDateFilterRange](Function.getDateFilterRange) | Resolves a date filter to a full-day UTC range. |
 | [getDateFilterValue](Function.getDateFilterValue) | Reads the raw selected value of a date filter from a simple filter or the first matching equality or on-date rule in an advanced filter. Callers choose how to interpret the stored date. |
 | [getLocalDayFilterRange](Function.getLocalDayFilterRange) | Resolves a filter on an instant to the inclusive boundaries of the selected browser-local day. Each boundary is an RFC 3339 date-time with its own local offset. |
@@ -326,7 +302,6 @@ editUrl: false
 | [renderMarkdown](Function.renderMarkdown) | Renders untrusted GitHub-flavored Markdown into Mosaik element markup without raw HTML pass-through: embedded HTML degrades to literal text, every interpolated value is escaped for the attribute it lands in and only http(s) targets become links. |
 | [renderPlainMarkdown](Function.renderPlainMarkdown) | Renders untrusted GitHub-flavored Markdown to plain HTML. A dense preview wants a few clipped lines of text rather than the element compositions the default renderer builds, and a host's own HTML sanitizer stays active on this path because no custom elements are involved. |
 | [resolveDeclarativeTourTargetElements](Function.resolveDeclarativeTourTargetElements) | Collects the first rendered element for every declarative tour target value. |
-| [resolveDynamicFormLayoutClasses](Function.resolveDynamicFormLayoutClasses) | Resolves semantic grid placement into statically discoverable Tailwind classes. |
 | [resolveMosaikSelectionValue](Function.resolveMosaikSelectionValue) | Resolves the string value selected by a Mosaik selector. |
 | [toStopEventPropagationEvents](Function.toStopEventPropagationEvents) | Normalises the value bound to `ngpStopEventPropagation` into the shape the directive evaluates. |
 | [translateIntl](Function.translateIntl) | Replaces the labels of an internationalization instance with the application's translations, resolved through Mosaik's translate service. |

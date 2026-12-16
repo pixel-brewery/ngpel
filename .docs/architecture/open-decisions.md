@@ -17,7 +17,7 @@ blocks so it can be closed before that surface freezes.
 | 3   | Resolved: `onceOn` keeps its subscription active until completion, error or cancellation, and returns a cancellable `Subscription` with an `.observable` handle. | `core`    | A caller that needs exactly one emission passes `source.pipe(take(1))`.                                      |
 | 4   | ngpel does not currently ship an `EventHub`. Archipel has a typed `EventHub` for backend use.                                                                    | `core`    | Any frontend equivalent needs a contract and a home package.                                                 |
 | 5   | `rxjs` is a hard peer of `core` although only `./rx` imports it.                                                                                                 | `core`    | Making it optional would spare consumers of `.` and `./angular`; the peer allow-list currently forbids that. |
-| 6   | `BusyScopeService` is root-provided; the products previously wired it through `provideCore()`.                                                                   | `core`    | Confirm the default or revert to an explicit provider.                                                       |
+| 6   | Resolved: `BusyScope` and `BusyScopeService` have left ngpel; an application keeps its own busy scope or uses Presenter's `LoadingRef`.                          | `core`    | None.                                                                                                        |
 
 ## Markdown
 

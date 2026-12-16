@@ -30,13 +30,7 @@
     },
     "peerDependencies": {
         "@angular/core": ">=22.0.0 <23.0.0",
-        "@angular/service-worker": ">=22.0.0 <23.0.0",
         "rxjs": ">=7.8.0 <8.0.0"
-    },
-    "peerDependenciesMeta": {
-        "@angular/service-worker": {
-            "optional": true
-        }
     },
     "ngpel": {
         "category": "Foundation",

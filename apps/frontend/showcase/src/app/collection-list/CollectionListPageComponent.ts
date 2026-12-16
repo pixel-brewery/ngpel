@@ -10,7 +10,6 @@ import {
     CollectionListComponent,
     CollectionListEmptyDirective,
     CollectionListItemDirective,
-    LookupPipe,
     type ICollectionListMenu,
     type ICollectionListMenuSelection,
 } from '@pixel-brewery/ngpel-ui';
@@ -45,7 +44,6 @@ const SHOW_ARCHIVED = 'archived';
         DemoPageComponent,
         DemoSectionComponent,
         EmptyStateComponent,
-        LookupPipe,
         TextComponent,
         ToggleSwitchComponent,
     ],
@@ -85,12 +83,7 @@ const SHOW_ARCHIVED = 'archived';
                                     <mosaik-text [text]="project.name" [truncate]="true" />
                                     <mosaik-text [text]="project.owner + ' · ' + project.updated" [readonly]="true" [truncate]="true" />
                                 </div>
-                                <mosaik-chip
-                                    [label]="project.status"
-                                    size="small"
-                                    appearance="soft"
-                                    [variant]="project.status | ngpLookup: statusVariants : 'neutral'"
-                                />
+                                <mosaik-chip [label]="project.status" size="small" appearance="soft" [variant]="statusVariants[project.status]" />
                             </div>
                         } @else {
                             <li class="flex min-w-0 items-center justify-between gap-3 px-2 py-2">
@@ -98,12 +91,7 @@ const SHOW_ARCHIVED = 'archived';
                                     <mosaik-text [text]="project.name" [truncate]="true" />
                                     <mosaik-text [text]="project.owner + ' · ' + project.updated" [readonly]="true" [truncate]="true" />
                                 </div>
-                                <mosaik-chip
-                                    [label]="project.status"
-                                    size="small"
-                                    appearance="soft"
-                                    [variant]="project.status | ngpLookup: statusVariants : 'neutral'"
-                                />
+                                <mosaik-chip [label]="project.status" size="small" appearance="soft" [variant]="statusVariants[project.status]" />
                             </li>
                         }
                     </ng-template>

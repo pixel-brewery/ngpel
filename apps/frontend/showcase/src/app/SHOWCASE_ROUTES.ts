@@ -56,12 +56,6 @@ export const SHOWCASE_ROUTES: Routes = [
         loadComponent: () => import('./content-navigation/ContentNavigationPageComponent').then((module) => module.ContentNavigationPageComponent),
     },
     {
-        path: 'action-strip',
-        title: 'Action strip',
-        data: { navigation: { label: 'Action strip', group: DemoGroup.Navigation, icon: 'more-horizontal' } },
-        loadComponent: () => import('./action-strip/ActionStripPageComponent').then((module) => module.ActionStripPageComponent),
-    },
-    {
         path: 'placement',
         title: 'Floating and placement',
         data: { navigation: { label: 'Floating and placement', group: DemoGroup.Navigation, icon: 'pin' } },
@@ -129,28 +123,10 @@ export const SHOWCASE_ROUTES: Routes = [
         loadComponent: () => import('./surfaces/SurfacesPageComponent').then((module) => module.SurfacesPageComponent),
     },
     {
-        path: 'file-preview',
-        title: 'File preview',
-        data: { navigation: { label: 'File preview', group: DemoGroup.Media, icon: 'attach' } },
-        loadComponent: () => import('./file-preview/FilePreviewPageComponent').then((module) => module.FilePreviewPageComponent),
-    },
-    {
-        path: 'virtual-scroll',
-        title: 'Dynamic size virtual scroll',
-        data: { navigation: { label: 'Virtual scroll', group: DemoGroup.Media, icon: 'list-bullet' } },
-        loadComponent: () => import('./virtual-scroll/VirtualScrollPageComponent').then((module) => module.VirtualScrollPageComponent),
-    },
-    {
         path: 'map',
         title: 'Map',
         data: { navigation: { label: 'Map', group: DemoGroup.Media, icon: 'location' } },
         loadComponent: () => import('./map/MapPageComponent').then((module) => module.MapPageComponent),
-    },
-    {
-        path: 'ai-beam',
-        title: 'AI beam',
-        data: { navigation: { label: 'AI beam', group: DemoGroup.Ai, icon: 'sparkles' } },
-        loadComponent: () => import('./ai-beam/AiBeamPageComponent').then((module) => module.AiBeamPageComponent),
     },
     {
         path: 'ai-rail',

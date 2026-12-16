@@ -7,7 +7,6 @@
             "@pixel-brewery/ngpel-core/storage": ["libs/core/dist/types/pixel-brewery-ngpel-core-storage.d.ts"],
             "@pixel-brewery/ngpel-core/browser": ["libs/core/dist/types/pixel-brewery-ngpel-core-browser.d.ts"],
             "@pixel-brewery/ngpel-core/notification": ["libs/core/dist/types/pixel-brewery-ngpel-core-notification.d.ts"],
-            "@pixel-brewery/ngpel-core/update": ["libs/core/dist/types/pixel-brewery-ngpel-core-update.d.ts"],
             "@pixel-brewery/ngpel-core/audio": ["libs/core/dist/types/pixel-brewery-ngpel-core-audio.d.ts"],
             "@pixel-brewery/ngpel-core/search": ["libs/core/dist/types/pixel-brewery-ngpel-core-search.d.ts"]
         },

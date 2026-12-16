@@ -1,6 +1,3 @@
-export type { ISignalCacheChange } from './cache/ISignalCacheChange';
-export { SignalCacheChangedReason } from './cache/SignalCacheChangedReason';
-export { SignalCacheRegistrar } from './cache/SignalCacheRegistrar';
 export { endOfLocalDay } from './date/endOfLocalDay';
 export { fromCalendarDate } from './date/fromCalendarDate';
 export { normalizeCalendarDate } from './date/normalizeCalendarDate';
@@ -30,8 +27,6 @@ export { isProblemDetail } from './results/isProblemDetail';
 export { PROBLEM_DETAIL_MEDIA_TYPE } from './results/PROBLEM_DETAIL_MEDIA_TYPE';
 export { toApiFailure } from './results/toApiFailure';
 export { toApiSuccess } from './results/toApiSuccess';
-export { BusyScope } from './state/BusyScope';
-export { BusyScopeService } from './state/BusyScopeService';
 export { destroyBag } from './state/DestroyBag';
 export type { DestroyBag } from './state/DestroyBag';
 export type { DestroyBagTeardown } from './state/DestroyBagTeardown';
