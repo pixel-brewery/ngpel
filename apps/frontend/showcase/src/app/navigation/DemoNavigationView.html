@@ -1,0 +1,9 @@
+<mosaik-menu label="Demos">
+    @for (group of presenter.groups; track group.header) {
+        <mosaik-menu-item-group [header]="group.header">
+            @for (link of group.links; track link.key) {
+                <mosaik-menu-item [ngpNav]="link" [label]="link.label" [icon]="link.icon ?? ''" />
+            }
+        </mosaik-menu-item-group>
+    }
+</mosaik-menu>

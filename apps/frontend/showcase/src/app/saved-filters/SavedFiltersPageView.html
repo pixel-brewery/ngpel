@@ -8,28 +8,28 @@
     >
         <mosaik-segment appDemoControls aria-label="Presentation">
             @for (option of presenter.presentations; track option.value) {
-            <mosaik-segment-item
-                [label]="option.label"
-                [value]="option.value"
-                [isChecked]="presenter.presentation() === option.value"
-                (checked)="presenter.selectPresentationCommand.execute(option.value)"
-            />
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.presentation() === option.value"
+                    (checked)="presenter.selectPresentationCommand.execute(option.value)"
+                />
             }
         </mosaik-segment>
         <mosaik-button appDemoControls label="Remove saved copies" appearance="plain" [presenterCommand]="{ click: presenter.removeCopiesCommand }" />
         <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
             @for (filter of presenter.filters(); track filter.id) {
-            <mosaik-card [header]="filter.name" [subHeader]="filter | appSavedFilterSummary">
-                <div slot="actions" class="flex min-w-0 justify-end">
-                    <mosaik-button
-                        label="Save a copy"
-                        icon="save"
-                        appearance="outline"
-                        [presenterCommand]="{ click: presenter.saveCopyCommand }"
-                        [presenterCommandParameter]="filter"
-                    />
-                </div>
-            </mosaik-card>
+                <mosaik-card [header]="filter.name" [subHeader]="filter | appSavedFilterSummary">
+                    <div slot="actions" class="flex min-w-0 justify-end">
+                        <mosaik-button
+                            label="Save a copy"
+                            icon="save"
+                            appearance="outline"
+                            [presenterCommand]="{ click: presenter.saveCopyCommand }"
+                            [presenterCommandParameter]="filter"
+                        />
+                    </div>
+                </mosaik-card>
             }
         </div>
         <mosaik-text [text]="presenter.closeReport()" [readonly]="true" [wrap]="true" />

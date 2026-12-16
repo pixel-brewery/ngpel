@@ -1,0 +1,117 @@
+<app-demo-page
+    heading="Markdown"
+    description="Safe Markdown rendering as semantic Angular DOM. Raw HTML and script links stay inert text; the extended dialect adds callouts, details, cards, buttons, splits, steps and tabs."
+>
+    <app-demo-section
+        heading="1. Editor with live preview"
+        description="The ngpMarkdownPreview directive hands the Mosaik code editor its preview renderer. Edit the source and watch the preview beside it; the preview toggle of the toolbar does the same as the switch."
+    >
+        <mosaik-segment appDemoControls aria-label="Sample source">
+            @for (sample of presenter.samples; track sample.id) {
+                <mosaik-segment-item
+                    [label]="sample.label"
+                    [value]="sample.id"
+                    [isChecked]="presenter.sampleId() === sample.id"
+                    (checked)="presenter.selectSampleCommand.execute(sample.id)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Preview"
+            [isChecked]="presenter.preview()"
+            (checked)="presenter.setPreviewCommand.execute(true)"
+            (unchecked)="presenter.setPreviewCommand.execute(false)"
+        />
+        <mosaik-code-editor
+            #editor="appHostValue"
+            appHostValue
+            ngpMarkdownPreview
+            label="Markdown source"
+            language="markdown"
+            [value]="presenter.editorValue()"
+            [preview]="presenter.preview()"
+            [toolbar]="true"
+            [statusBar]="true"
+            [lineWrapping]="true"
+            [minLines]="12"
+            [maxLines]="24"
+            (input)="presenter.changeSourceCommand.execute(editor.read())"
+        />
+        <mosaik-text [text]="presenter.sourceSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Rendered document"
+        description="The same source rendered by ngp-markdown. Presets change density and type scale; inline mode keeps only inline content; line breaks turn single newlines into breaks; standard only drops the extended blocks. The link resolver routes guide.md and leaves every other .md link inert."
+    >
+        <mosaik-segment appDemoControls aria-label="Preset">
+            @for (option of presenter.presets; track option) {
+                <mosaik-segment-item
+                    [label]="option"
+                    [value]="option"
+                    [isChecked]="presenter.preset() === option"
+                    (checked)="presenter.selectPresetCommand.execute(option)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Mode">
+            @for (option of presenter.modes; track option) {
+                <mosaik-segment-item
+                    [label]="option"
+                    [value]="option"
+                    [isChecked]="presenter.mode() === option"
+                    (checked)="presenter.selectModeCommand.execute(option)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Line breaks"
+            [isChecked]="presenter.breaks()"
+            (checked)="presenter.setBreaksCommand.execute(true)"
+            (unchecked)="presenter.setBreaksCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Standard only"
+            [isChecked]="presenter.sanitize()"
+            (checked)="presenter.setSanitizeCommand.execute(true)"
+            (unchecked)="presenter.setSanitizeCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Resolve document links"
+            [isChecked]="presenter.resolveLinks()"
+            (checked)="presenter.setResolveLinksCommand.execute(true)"
+            (unchecked)="presenter.setResolveLinksCommand.execute(false)"
+        />
+        <ngp-markdown
+            #rendered
+            [text]="presenter.source()"
+            [preset]="presenter.preset()"
+            [mode]="presenter.mode()"
+            [breaks]="presenter.breaks()"
+            [sanitize]="presenter.sanitize()"
+            [linkResolver]="presenter.linkResolver()"
+        />
+        <mosaik-text [text]="presenter.linkSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Derived HTML and escaped text"
+        description="renderedHtml is the standard HTML of the source for consumers that need markup; safeMarkdownText escapes the source for a text-only binding. renderedHtml follows the line breaks switch above."
+    >
+        <mosaik-code-editor
+            label="renderedHtml"
+            language="html"
+            [value]="rendered.renderedHtml()"
+            [readonly]="true"
+            [lineWrapping]="true"
+            [foldGutter]="false"
+            [highlightActiveLine]="false"
+            [maxLines]="16"
+        />
+        <mosaik-text [text]="rendered.safeMarkdownText()" [readonly]="true" [wrap]="true" [maxLines]="6" />
+    </app-demo-section>
+</app-demo-page>

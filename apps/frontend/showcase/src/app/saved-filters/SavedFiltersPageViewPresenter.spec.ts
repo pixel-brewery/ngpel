@@ -16,6 +16,14 @@ function setup(): { presenter: SavedFiltersPageViewPresenter; open: ReturnType<t
     return { presenter: TestBed.inject(SavedFiltersPageViewPresenter), open, closed };
 }
 
+function itemAt<T>(items: ReadonlyArray<T>, index: number): T {
+    const item = items[index];
+    if (item === undefined) {
+        throw new Error(`No item at index ${index}.`);
+    }
+    return item;
+}
+
 describe('SavedFiltersPageViewPresenter', () => {
     it('opens the overlay in the chosen presentation for the values of the filter', () => {
         // arrange
@@ -23,16 +31,16 @@ describe('SavedFiltersPageViewPresenter', () => {
         presenter.selectPresentationCommand.execute('dialog');
 
         // act
-        presenter.saveCopyCommand.execute(SAVED_FILTERS[0]);
+        presenter.saveCopyCommand.execute(itemAt(SAVED_FILTERS, 0));
 
         // assert
-        expect(open).toHaveBeenCalledWith('dialog', { filters: TASK_FILTERS, values: SAVED_FILTERS[0].values });
+        expect(open).toHaveBeenCalledWith('dialog', { filters: TASK_FILTERS, values: itemAt(SAVED_FILTERS, 0).values });
     });
 
     it('adds a copy when the overlay closes with a name', () => {
         // arrange
         const { presenter, closed } = setup();
-        presenter.saveCopyCommand.execute(SAVED_FILTERS[0]);
+        presenter.saveCopyCommand.execute(itemAt(SAVED_FILTERS, 0));
 
         // act
         closed.next({ reason: 'positive', result: { name: 'Mine', values: { status: 'open' } } });
@@ -44,7 +52,7 @@ describe('SavedFiltersPageViewPresenter', () => {
     it('reports a close without a result and adds nothing', () => {
         // arrange
         const { presenter, closed } = setup();
-        presenter.saveCopyCommand.execute(SAVED_FILTERS[0]);
+        presenter.saveCopyCommand.execute(itemAt(SAVED_FILTERS, 0));
 
         // act
         closed.next({ reason: 'negative' });
@@ -56,7 +64,7 @@ describe('SavedFiltersPageViewPresenter', () => {
     it('removes the saved copies', () => {
         // arrange
         const { presenter, closed } = setup();
-        presenter.saveCopyCommand.execute(SAVED_FILTERS[0]);
+        presenter.saveCopyCommand.execute(itemAt(SAVED_FILTERS, 0));
         closed.next({ reason: 'positive', result: { name: 'Mine', values: {} } });
 
         // act

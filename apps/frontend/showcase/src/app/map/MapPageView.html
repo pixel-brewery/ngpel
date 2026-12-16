@@ -1,0 +1,94 @@
+<app-demo-page
+    heading="Map"
+    description="Angular Google Maps with an on-demand SDK, a loading placeholder, a failure state and deferred overlays. Google Maps needs an API key that the application registers with provideMap; this showcase has none, so it shows every state up to the point where the SDK would load."
+>
+    <app-demo-section
+        heading="1. Load states"
+        description="Missing key runs the real loader: without provideMap it fails at once with a configuration error. Loading and Network failure replace the script loader to show the placeholder and a failed download. Marker clustering also loads the clustering library first."
+    >
+        <mosaik-segment appDemoControls aria-label="Loader answer">
+            @for (option of presenter.scenarios; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.scenario() === option.value"
+                    (checked)="presenter.selectScenarioCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Marker clustering"
+            [isChecked]="presenter.markerClustering()"
+            (checked)="presenter.setMarkerClusteringCommand.execute(true)"
+            (unchecked)="presenter.setMarkerClusteringCommand.execute(false)"
+        />
+        <mosaik-button appDemoControls label="Load again" icon="redo" appearance="soft" [presenterCommand]="{ click: presenter.reloadCommand }" />
+        @for (attempt of presenter.attempts(); track attempt) {
+            <ngp-map
+                label="Office locations"
+                loadingLabel="Loading the map"
+                errorLabel="The map is unavailable"
+                height="320px"
+                [markerClustering]="presenter.markerClustering()"
+                [options]="presenter.options()"
+                (loadError)="presenter.reportLoadErrorCommand.execute($event)"
+                (mapInitialized)="presenter.reportEventCommand.execute('mapInitialized reported the native map.')"
+                (mapClick)="presenter.reportEventCommand.execute('mapClick reported a click on the map.')"
+                (authFailure)="presenter.reportEventCommand.execute('authFailure reported a rejected API key.')"
+            />
+        }
+        <mosaik-text [text]="presenter.loadSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Camera, size and overlays"
+        description="The region sets the center and zoom inputs and the bounds of ngpMapViewport, which an ngpMapContent template places on the loaded map; the viewport then reports the visible bounds. Height and width reserve the space of the placeholder, the failure state and the map alike."
+    >
+        <mosaik-segment appDemoControls aria-label="Region">
+            @for (option of presenter.regions; track option.id) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.id"
+                    [isChecked]="presenter.region().id === option.id"
+                    (checked)="presenter.selectRegionCommand.execute(option.id)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Size">
+            @for (option of presenter.sizes; track option.label) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.label"
+                    [isChecked]="presenter.size().label === option.label"
+                    (checked)="presenter.selectSizeCommand.execute(option.label)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Fit to bounds"
+            [isChecked]="presenter.fitBounds()"
+            (checked)="presenter.setFitBoundsCommand.execute(true)"
+            (unchecked)="presenter.setFitBoundsCommand.execute(false)"
+        />
+        <ngp-map
+            [label]="`${presenter.region().label} map`"
+            loadingLabel="Loading the map"
+            errorLabel="Google Maps is not available here"
+            [height]="presenter.size().height"
+            [width]="presenter.size().width"
+            [center]="presenter.region().center"
+            [zoom]="presenter.region().zoom"
+            [options]="presenter.options()"
+        >
+            <ng-template ngpMapContent>
+                <ng-container
+                    [ngpMapViewport]="presenter.fitBounds() ? presenter.region().bounds : null"
+                    (viewportChanged)="presenter.reportViewportCommand.execute($event)"
+                />
+            </ng-template>
+        </ngp-map>
+        <mosaik-text [text]="presenter.viewportSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

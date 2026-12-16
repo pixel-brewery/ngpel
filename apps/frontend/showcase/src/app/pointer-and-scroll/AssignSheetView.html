@@ -1,0 +1,11 @@
+<ng-template mosaikSheetHeader>
+    <mosaik-sheet-header slot="header" text="Assign the review" />
+</ng-template>
+<ng-template mosaikSheetContent>
+    @let wheelReport = presenter.wheelReport();
+    <div class="flex min-w-0 flex-col gap-4 p-4">
+        <mosaik-text text="The sheet locks scrolling of the page behind it. Scroll both menu lists here." [wrap]="true" />
+        <app-assign-menus [people]="presenter.people" (assigned)="presenter.assignCommand.execute($event)" />
+        <mosaik-text [text]="wheelReport" [wrap]="true" />
+    </div>
+</ng-template>

@@ -1,0 +1,87 @@
+<app-demo-page
+    heading="Pointer and scroll"
+    description="Two directives for pointer-driven surfaces: one reports when the pointer has rested on a surface for a while, the other keeps the wheel and touch scrolling of a list inside an overlay from being cancelled by a document scroll lock."
+>
+    <app-demo-section
+        heading="1. Pointer idle"
+        description="Move the pointer over the stage, then keep it still. After the timeout the stage is reported idle and hides its toolbar; any pointer, wheel, keyboard or focus activity on the stage makes it active again. With the hold region, a pointer resting on the toolbar keeps the stage active. Touch devices without hover are never reported idle."
+    >
+        <mosaik-segment appDemoControls aria-label="Timeout">
+            @for (option of presenter.timeouts; track option.milliseconds) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.label"
+                    [isChecked]="presenter.timeout() === option.milliseconds"
+                    (checked)="presenter.selectTimeoutCommand.execute(option.milliseconds)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Disabled"
+            [isChecked]="presenter.idleDisabled()"
+            (checked)="presenter.setIdleDisabledCommand.execute(true)"
+            (unchecked)="presenter.setIdleDisabledCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Hold on the toolbar"
+            [isChecked]="presenter.holdToolbar()"
+            (checked)="presenter.setHoldToolbarCommand.execute(true)"
+            (unchecked)="presenter.setHoldToolbarCommand.execute(false)"
+        />
+        <div
+            class="min-w-0"
+            ngpPointerIdle
+            #idle="ngpPointerIdle"
+            appIdleTransitions
+            (idleChange)="presenter.logIdleCommand.execute($event)"
+            [ngpPointerIdleTimeout]="presenter.timeout()"
+            [ngpPointerIdleDisabled]="presenter.idleDisabled()"
+            [ngpPointerIdleHold]="presenter.holdToolbar() ? presenter.holdSelector : null"
+        >
+            <mosaik-card header="Spring release review" subHeader="Slide 3 of 12">
+                <div class="flex min-h-48 min-w-0 flex-col justify-between gap-6">
+                    <div class="flex min-w-0 flex-wrap items-center justify-between gap-3">
+                        <mosaik-text text="Rest the pointer here and watch the toolbar." [wrap]="true" />
+                        <mosaik-chip
+                            size="small"
+                            appearance="soft"
+                            [label]="idle.isIdle() ? 'Idle' : 'Active'"
+                            [variant]="idle.isIdle() ? 'neutral' : 'success'"
+                        />
+                    </div>
+                    @if (!idle.isIdle()) {
+                        <div class="flex min-w-0 flex-wrap items-center gap-2" data-hold>
+                            <mosaik-button label="Previous" icon="chevron-left" appearance="soft" />
+                            <mosaik-button label="Pause" icon="pause" appearance="soft" />
+                            <mosaik-button label="Next" icon="chevron-right" appearance="soft" />
+                        </div>
+                    } @else {
+                        <mosaik-text text="Toolbar hidden while the pointer rests." [readonly]="true" />
+                    }
+                </div>
+            </mosaik-card>
+        </div>
+        <div class="flex min-w-0 flex-col gap-1">
+            @for (entry of presenter.idleLog(); track entry) {
+                <mosaik-text [text]="entry" [readonly]="true" [truncate]="true" />
+            } @empty {
+                <mosaik-text text="isIdle has not changed yet." [readonly]="true" />
+            }
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        appDocumentScrollLists
+        (listScrolled)="presenter.countScrollCommand.execute($event)"
+        heading="2. Overlay scroll boundary"
+        description="Open both assignment menus and scroll their lists with the mouse wheel or a touch gesture. A wheel listener on the document stands in for an overlay scroll lock, which listens there and cancels the scrolling it receives: it still sees the events of the plain list, while ngpOverlayScrollBoundary stops those of the bounded list before they reach the document. Open the modal sheet to try the same menus while a real Mosaik scroll lock is active."
+    >
+        <mosaik-button appDemoControls label="Open in a modal sheet" icon="panel-right" [presenterCommand]="{ click: presenter.openSheetCommand }" />
+        <mosaik-button appDemoControls label="Reset counters" icon="redo" appearance="plain" [presenterCommand]="{ click: presenter.resetCountersCommand }" />
+        <app-assign-menus [people]="presenter.people" (assigned)="presenter.assignCommand.execute($event)" />
+        <mosaik-text [text]="presenter.wheelReport()" [wrap]="true" />
+        <mosaik-text [text]="presenter.assignmentReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

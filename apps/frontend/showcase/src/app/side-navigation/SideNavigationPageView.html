@@ -1,0 +1,272 @@
+<app-demo-page
+    heading="Side navigation"
+    description="The building blocks of an application navigation: a navigation surface with brand, groups, items and footer, its collapse toggle and a collapsible page-level panel. Every item is an INavItem; route entries navigate, cmd entries are answered by a command handler of this page."
+>
+    <app-demo-section
+        heading="1. Navigation surface and collapse toggle"
+        description="Collapse the navigation with the round toggle on its edge, the switch below or the keyboard shortcut. Overview is the route of this page and therefore active; the other showcase pages really navigate away. Shorten the frame to see the overflow, with native or Mosaik scroll controls."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Compact"
+            [isChecked]="presenter.compact()"
+            (checked)="presenter.setCompactCommand.execute(true)"
+            (unchecked)="presenter.setCompactCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Scroll controls"
+            [isChecked]="presenter.scrollControls()"
+            (checked)="presenter.setScrollControlsCommand.execute(true)"
+            (unchecked)="presenter.setScrollControlsCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Short frame"
+            [isChecked]="presenter.shortFrame()"
+            (checked)="presenter.setShortFrameCommand.execute(true)"
+            (unchecked)="presenter.setShortFrameCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Edge button"
+            [isChecked]="presenter.edgeButton()"
+            (checked)="presenter.setEdgeButtonCommand.execute(true)"
+            (unchecked)="presenter.setEdgeButtonCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Shortcut Ctrl/Cmd+B"
+            [isChecked]="presenter.shortcut()"
+            (checked)="presenter.setShortcutCommand.execute(true)"
+            (unchecked)="presenter.setShortcutCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Toggle disabled"
+            [isChecked]="presenter.toggleDisabled()"
+            (checked)="presenter.setToggleDisabledCommand.execute(true)"
+            (unchecked)="presenter.setToggleDisabledCommand.execute(false)"
+        />
+        <mosaik-card class="block min-w-0">
+            <div class="relative flex min-w-0 overflow-hidden" [style.height.px]="presenter.shortFrame() ? 300 : 560">
+                <div class="h-full shrink-0" [style.width.px]="presenter.navigationWidth()">
+                    <ngp-navigation
+                        #navigation
+                        id="side-navigation-demo"
+                        ariaLabel="Workspace"
+                        [compact]="presenter.compact()"
+                        [showScrollControls]="presenter.scrollControls()"
+                    >
+                        <div ngpNavigationBrand class="flex min-w-0 items-center gap-2">
+                            <mosaik-icon icon="sparkle" />
+                            @if (!presenter.compact()) {
+                                <mosaik-text text="Atlas workspace" [truncate]="true" />
+                            }
+                        </div>
+                        <ngp-navigation-menu ngpNavigationContent [compact]="presenter.compact()">
+                            @for (group of presenter.groups; track group.key) {
+                                <ngp-navigation-menu-group [label]="group.label" [testId]="group.key" [compact]="presenter.compact()">
+                                    @for (item of group.items; track item.key) {
+                                        <ngp-navigation-menu-item
+                                            [item]="item"
+                                            [label]="item.label"
+                                            [badge]="item.badge ?? null"
+                                            [compact]="presenter.compact()"
+                                        />
+                                    }
+                                </ngp-navigation-menu-group>
+                            }
+                        </ngp-navigation-menu>
+                        <ngp-navigation-menu ngpNavigationFooter [compact]="presenter.compact()">
+                            <ngp-navigation-menu-item [item]="presenter.settingsItem" [label]="presenter.settingsItem.label" [compact]="presenter.compact()" />
+                        </ngp-navigation-menu>
+                    </ngp-navigation>
+                </div>
+                <ngp-navigation-collapse-toggle
+                    testId="side-navigation-toggle"
+                    [navigation]="navigation"
+                    [collapsed]="presenter.compact()"
+                    [label]="presenter.compact() ? 'Expand navigation' : 'Collapse navigation'"
+                    [shortcutKey]="presenter.shortcut() ? 'b' : ''"
+                    [edgeButton]="presenter.edgeButton()"
+                    [disabled]="presenter.toggleDisabled()"
+                    [style.--ngp-navigation-collapse-toggle-x]="`${presenter.navigationWidth()}px`"
+                    [style.--ngp-navigation-collapse-toggle-y]="'32px'"
+                    (collapsedChange)="presenter.collapseCommand.execute($event)"
+                />
+                <div class="flex min-w-0 flex-1 flex-col gap-2 p-6">
+                    <mosaik-text [text]="presenter.collapseReport()" [wrap]="true" />
+                    <mosaik-text [text]="presenter.commandReport()" [readonly]="true" [wrap]="true" />
+                </div>
+            </div>
+        </mosaik-card>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Menu items"
+        description="Add messages to see the badge count change with the chosen motion, pick a badge color, fill the upload item with progress and open the inline submenu of Reports."
+    >
+        <mosaik-button appDemoControls label="Add message" icon="add" [presenterCommand]="{ click: presenter.addMessageCommand }" />
+        <mosaik-button appDemoControls label="Mark all read" appearance="plain" icon="checkmark" [presenterCommand]="{ click: presenter.markAllReadCommand }" />
+        <mosaik-segment appDemoControls aria-label="Badge color">
+            @for (option of presenter.badgeVariants; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.badgeVariant() === option.value"
+                    (checked)="presenter.selectBadgeVariantCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Badge motion">
+            @for (option of presenter.badgeEffects; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.badgeEffect() === option.value"
+                    (checked)="presenter.selectBadgeEffectCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Upload progress">
+            @for (option of presenter.progressSteps; track option.label) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.label"
+                    [isChecked]="presenter.progress() === option.value"
+                    (checked)="presenter.selectProgressCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Inline submenu"
+            [isChecked]="presenter.inlineSubmenu()"
+            (checked)="presenter.setInlineSubmenuCommand.execute(true)"
+            (unchecked)="presenter.setInlineSubmenuCommand.execute(false)"
+        />
+        <div class="flex min-w-0 flex-wrap items-start gap-6">
+            <mosaik-card class="block w-[280px] max-w-full">
+                <ngp-navigation-menu>
+                    <ngp-navigation-menu-group label="Mail" testId="mail">
+                        <ngp-navigation-menu-item
+                            [item]="presenter.inboxItem"
+                            [label]="presenter.inboxItem.label"
+                            [badge]="presenter.unread() || null"
+                            [badgeVariant]="presenter.badgeVariant()"
+                            [badgeEffect]="presenter.badgeEffect()"
+                        />
+                        <ngp-navigation-menu-item [item]="presenter.uploadItem" [label]="presenter.uploadItem.label" [progress]="presenter.progress()" />
+                        <ngp-navigation-menu-item
+                            [item]="presenter.reportsItem"
+                            [label]="presenter.reportsItem.label"
+                            [menuMode]="presenter.inlineSubmenu() ? 'inline' : undefined"
+                        >
+                            @if (presenter.inlineSubmenu()) {
+                                @for (child of presenter.reportChildren; track child.key) {
+                                    <ngp-navigation-menu-item slot="submenu" [item]="child" [label]="child.label" />
+                                }
+                            }
+                        </ngp-navigation-menu-item>
+                    </ngp-navigation-menu-group>
+                </ngp-navigation-menu>
+            </mosaik-card>
+            <div class="flex min-w-0 flex-1 flex-col gap-2">
+                <mosaik-text [text]="`${presenter.unread()} unread messages; the badge disappears at zero.`" [wrap]="true" />
+                <mosaik-text [text]="presenter.commandReport()" [readonly]="true" [wrap]="true" />
+            </div>
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Collapsible navigation panel"
+        description="A page-level panel with its own scrolling, an action in its header and a compact rail when collapsed. In overlay mode the expanded panel lies over the content beside it, which becomes inert; a click on the scrim or Escape collapses it. Automatic follows the application breakpoint."
+    >
+        <mosaik-segment appDemoControls aria-label="Panel layout">
+            @for (option of presenter.panelLayouts; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.panelLayout() === option.value"
+                    (checked)="presenter.selectPanelLayoutCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Expanded"
+            [isChecked]="presenter.panelExpanded()"
+            (checked)="presenter.setPanelExpandedCommand.execute(true)"
+            (unchecked)="presenter.setPanelExpandedCommand.execute(false)"
+        />
+        <mosaik-card class="block min-w-0">
+            <div class="relative flex h-[420px] min-w-0 overflow-hidden">
+                <div
+                    class="h-full shrink-0"
+                    [style.width.px]="presenter.panelExpanded() && !panel.isOverlayOpen() ? presenter.expandedWidth : presenter.compactWidth"
+                >
+                    <ngp-collapsible-navigation-panel
+                        #panel
+                        title="Projects"
+                        contentId="side-navigation-panel-content"
+                        expandLabel="Expand projects"
+                        collapseLabel="Collapse projects"
+                        [overlay]="presenter.panelOverlay()"
+                        [expanded]="presenter.panelExpanded()"
+                        (expandedChange)="presenter.setPanelExpandedCommand.execute($event)"
+                    >
+                        <mosaik-button
+                            ngpCollapsibleNavigationPanelAction
+                            appearance="plain"
+                            size="small"
+                            icon="add"
+                            aria-label="New project"
+                            [presenterCommand]="{ click: presenter.reportPanelCommand }"
+                            [presenterCommandParameter]="'The header action asked for a new project.'"
+                        />
+                        <mosaik-menu label="Projects">
+                            @for (project of presenter.projects; track project) {
+                                <mosaik-menu-item
+                                    [label]="project"
+                                    icon="folder"
+                                    (activated)="presenter.reportPanelCommand.execute(`Opened ${project} from the expanded panel.`)"
+                                />
+                            }
+                        </mosaik-menu>
+                        <mosaik-button
+                            ngpCollapsibleNavigationPanelCollapsedAction
+                            appearance="plain"
+                            size="small"
+                            icon="add"
+                            aria-label="New project"
+                            [presenterCommand]="{ click: presenter.reportPanelCommand }"
+                            [presenterCommandParameter]="'The collapsed action asked for a new project.'"
+                        />
+                        <div ngpCollapsibleNavigationPanelCollapsed class="flex flex-col items-center gap-2 py-2">
+                            @for (project of presenter.projects; track project) {
+                                <mosaik-button
+                                    appearance="plain"
+                                    icon="folder"
+                                    [attr.aria-label]="project"
+                                    [presenterCommand]="{ click: presenter.reportPanelCommand }"
+                                    [presenterCommandParameter]="`Opened ${project} from the compact rail.`"
+                                />
+                            }
+                        </div>
+                    </ngp-collapsible-navigation-panel>
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col gap-2 p-6" [attr.inert]="panel.isOverlayOpen() ? '' : null">
+                    <mosaik-text [text]="presenter.panelState()" [wrap]="true" />
+                    <mosaik-text [text]="presenter.panelReport()" [readonly]="true" [wrap]="true" />
+                    <mosaik-button
+                        label="Content action"
+                        appearance="outline"
+                        [presenterCommand]="{ click: presenter.reportPanelCommand }"
+                        [presenterCommandParameter]="'The content beside the panel was clicked.'"
+                    />
+                </div>
+            </div>
+        </mosaik-card>
+    </app-demo-section>
+</app-demo-page>

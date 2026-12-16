@@ -1,0 +1,93 @@
+<app-demo-page
+    heading="Pickers"
+    description="Building blocks of entity pickers: the placeholder shown while results load and a select that reports only what the person chose."
+>
+    <app-demo-section heading="1. Loading placeholder" description="Loading replaces the results with the placeholder.">
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Loading"
+            [isChecked]="presenter.projectsLoading()"
+            (checked)="presenter.setProjectsLoadingCommand.execute(true)"
+            (unchecked)="presenter.setProjectsLoadingCommand.execute(false)"
+        />
+        <mosaik-card class="max-w-md" header="Move to project">
+            <div class="flex h-80 min-w-0 flex-col overflow-y-auto">
+                @if (presenter.projectsLoading()) {
+                    <ngp-picker-loading-skeleton />
+                } @else {
+                    <mosaik-list aria-label="Projects">
+                        @for (project of presenter.projects(); track project.id) {
+                            <mosaik-list-item
+                                [value]="project.id"
+                                [presenterCommand]="{ click: presenter.pickProjectCommand }"
+                                [presenterCommandParameter]="project"
+                                [presenterCommandPreventDefault]="false"
+                                [presenterCommandStopPropagation]="false"
+                            >
+                                <div class="flex min-w-0 flex-col py-1">
+                                    <mosaik-text [text]="project.name" [truncate]="true" />
+                                    <mosaik-text [text]="project.owner" [readonly]="true" [truncate]="true" />
+                                </div>
+                            </mosaik-list-item>
+                        } @empty {
+                            <mosaik-empty-state icon="folder" header="No projects" content="There are no projects to pick." />
+                        }
+                    </mosaik-list>
+                }
+            </div>
+        </mosaik-card>
+        <mosaik-text [text]="presenter.pickedReport()" [readonly]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Selections the person made"
+        description="Mosaik reports every selection change of a select, including those caused by the bound value. ngpUserSelect reports only the selections the person made. Choose people in both selects, then change the values from code and compare the counts. The reviewer select starts without a value."
+    >
+        <mosaik-button
+            appDemoControls
+            label="Owner to Grace Hopper from code"
+            appearance="outline"
+            [presenterCommand]="{ click: presenter.setOwnerFromCodeCommand }"
+        />
+        <mosaik-button
+            appDemoControls
+            label="Reviewer to Alan Turing from code"
+            appearance="outline"
+            [presenterCommand]="{ click: presenter.setReviewerFromCodeCommand }"
+        />
+        <mosaik-button appDemoControls label="Reset" appearance="plain" [presenterCommand]="{ click: presenter.resetCommand }" />
+        <div class="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2">
+            <div class="flex min-w-0 flex-col gap-2">
+                <mosaik-select
+                    ngpUserSelect
+                    label="Owner"
+                    [value]="presenter.owner()"
+                    (selectionChanged)="presenter.countOwnerEventCommand.execute()"
+                    (userSelected)="presenter.selectOwnerCommand.execute($event)"
+                >
+                    @for (person of presenter.people; track person.value) {
+                        <mosaik-select-item [value]="person.value" [label]="person.label" />
+                    }
+                </mosaik-select>
+                <mosaik-text [text]="`selectionChanged fired ${presenter.ownerEvents()} times.`" [readonly]="true" />
+                <mosaik-text [text]="presenter.ownerPicks() | appUserSelectReport: presenter.ownerLast()" [readonly]="true" [wrap]="true" />
+            </div>
+            <div class="flex min-w-0 flex-col gap-2">
+                <mosaik-select
+                    ngpUserSelect
+                    label="Reviewer"
+                    placeholder="Choose a reviewer"
+                    [value]="presenter.reviewer()"
+                    (selectionChanged)="presenter.countReviewerEventCommand.execute()"
+                    (userSelected)="presenter.selectReviewerCommand.execute($event)"
+                >
+                    @for (person of presenter.people; track person.value) {
+                        <mosaik-select-item [value]="person.value" [label]="person.label" />
+                    }
+                </mosaik-select>
+                <mosaik-text [text]="`selectionChanged fired ${presenter.reviewerEvents()} times.`" [readonly]="true" />
+                <mosaik-text [text]="presenter.reviewerPicks() | appUserSelectReport: presenter.reviewerLast()" [readonly]="true" [wrap]="true" />
+            </div>
+        </div>
+    </app-demo-section>
+</app-demo-page>

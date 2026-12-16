@@ -5,7 +5,7 @@ import { RouterOutlet } from '@angular/router';
 import { ButtonComponent } from '@pixel-brewery/mosaik-elements-angular/components/button';
 import { AppComponent, AppHeaderComponent } from '@pixel-brewery/mosaik-elements-angular/components/shell';
 import { CommandDirective, provideViewPresenter, View } from '@pixel-brewery/presenter-angular';
-import { DemoNavigationComponent } from './navigation/DemoNavigationComponent';
+import { DemoNavigationView } from './navigation/DemoNavigationView';
 import { ShellViewPresenter } from './ShellViewPresenter';
 
 // #endregion
@@ -18,7 +18,7 @@ import { ShellViewPresenter } from './ShellViewPresenter';
     templateUrl: './ShellView.html',
     styleUrl: './ShellView.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [AppComponent, AppHeaderComponent, ButtonComponent, CommandDirective, DemoNavigationComponent, RouterOutlet],
+    imports: [AppComponent, AppHeaderComponent, ButtonComponent, CommandDirective, DemoNavigationView, RouterOutlet],
     providers: [provideViewPresenter(ShellViewPresenter)],
 })
 export class ShellView extends View<ShellViewPresenter> {}

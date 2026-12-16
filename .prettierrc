@@ -8,6 +8,12 @@
             "options": {
                 "tabWidth": 2
             }
+        },
+        {
+            "files": ["apps/frontend/**/*.html"],
+            "options": {
+                "parser": "angular"
+            }
         }
     ]
 }
