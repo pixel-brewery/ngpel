@@ -1,0 +1,113 @@
+<app-demo-page
+    heading="Content navigation"
+    description="Headings of a long text register as destinations; a table of contents and a compact position indicator list them and mark the one at the top of the scrolled area. The page provides one ContentNavigationContext that all of them share."
+>
+    <app-demo-section
+        heading="1. Outline and position indicator"
+        description="Scroll the article: the table of contents and the indicator follow the heading at the top. Click an entry of either to jump to it; hover a mark of the indicator for its label. Adding the appendix registers one more destination at runtime."
+    >
+        <mosaik-segment appDemoControls aria-label="Table of contents orientation">
+            @for (option of presenter.orientations; track option.value) {
+                <mosaik-segment-item
+                    [label]="`Contents ${option.label}`"
+                    [value]="option.value"
+                    [isChecked]="presenter.tocOrientation() === option.value"
+                    (checked)="presenter.selectTocOrientationCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Indicator orientation">
+            @for (option of presenter.orientations; track option.value) {
+                <mosaik-segment-item
+                    [label]="`Indicator ${option.label}`"
+                    [value]="option.value"
+                    [isChecked]="presenter.indicatorOrientation() === option.value"
+                    (checked)="presenter.selectIndicatorOrientationCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Appendix"
+            [isChecked]="presenter.appendix()"
+            (checked)="presenter.setAppendixCommand.execute(true)"
+            (unchecked)="presenter.setAppendixCommand.execute(false)"
+        />
+        <mosaik-card class="block min-w-0">
+            <div class="flex min-w-0 gap-6 p-2" [class.flex-col]="presenter.tocOrientation() === 'horizontal'">
+                <ngp-content-table-of-contents
+                    class="min-w-0 shrink-0"
+                    [class.w-[220px]]="presenter.tocOrientation() === 'vertical'"
+                    label="On this page"
+                    [orientation]="presenter.tocOrientation()"
+                />
+                <div class="flex min-w-0 flex-1 gap-4" [class.flex-col]="presenter.indicatorOrientation() === 'horizontal'">
+                    <div class="flex h-[460px] min-w-0 flex-1 flex-col gap-8 overflow-y-auto pr-2">
+                        @for (section of presenter.sections; track section.anchor.id) {
+                            <section class="flex min-w-0 flex-col gap-3" [ngpContentAnchor]="section.anchor">
+                                <mosaik-text
+                                    [mosaikTypography]="section.anchor.level === 1 ? 'headline6' : 'subtitle1'"
+                                    [text]="section.anchor.label"
+                                    [wrap]="true"
+                                />
+                                @for (paragraph of section.paragraphs; track $index) {
+                                    <mosaik-text [text]="paragraph" [wrap]="true" />
+                                }
+                                @if (section.seeAlso; as target) {
+                                    <a [ngpContentFragmentLink]="target">See also: {{ target | appArticleSectionLabel }}</a>
+                                }
+                            </section>
+                        }
+                        @if (presenter.appendix()) {
+                            <section class="flex min-w-0 flex-col gap-3" [ngpContentAnchor]="presenter.appendixAnchor">
+                                <mosaik-text mosaikTypography="headline6" [text]="presenter.appendixAnchor.label" [wrap]="true" />
+                                <mosaik-text text="Schedule: Katherine Johnson. Export review: Margaret Hamilton." [wrap]="true" />
+                                <mosaik-text text="Testing: Grace Hopper. Measurements: Alan Turing. Announcement: Ada Lovelace." [wrap]="true" />
+                            </section>
+                        }
+                    </div>
+                    <ngp-content-indicator-navigation
+                        class="shrink-0 self-center"
+                        [class.order-first]="presenter.indicatorOrientation() === 'horizontal'"
+                        label="Article sections"
+                        itemTestIdPrefix="article-section"
+                        [orientation]="presenter.indicatorOrientation()"
+                    />
+                </div>
+            </div>
+        </mosaik-card>
+        <mosaik-text [text]="presenter.activeReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Fragment links and the shared context"
+        description="These links keep the current route and only replace the fragment, so the browser scrolls the article while the outline marks the destination at once. The buttons call the context directly: navigate scrolls through the anchor, activate only marks the entry."
+    >
+        <div class="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
+            @for (section of presenter.sections; track section.anchor.id) {
+                <a [ngpContentFragmentLink]="section.anchor.id">{{ section.anchor.label }}</a>
+            }
+        </div>
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
+            <mosaik-button
+                label="navigate('testing')"
+                appearance="outline"
+                [presenterCommand]="{ click: presenter.navigateCommand }"
+                [presenterCommandParameter]="'testing'"
+            />
+            <mosaik-button
+                label="activate('rollout')"
+                appearance="outline"
+                [presenterCommand]="{ click: presenter.activateCommand }"
+                [presenterCommandParameter]="'rollout'"
+            />
+            <mosaik-button
+                label="navigate('unknown')"
+                appearance="plain"
+                [presenterCommand]="{ click: presenter.navigateCommand }"
+                [presenterCommandParameter]="'unknown'"
+            />
+        </div>
+        <mosaik-text [text]="presenter.activeReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

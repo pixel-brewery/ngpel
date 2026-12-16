@@ -1,0 +1,124 @@
+<app-demo-page
+    heading="Multi-line fields and matched widths"
+    description="Letting a multi-line field take over its surrounding panel while someone writes a longer text, and keeping centered content centered between slots of different widths."
+>
+    <app-demo-section
+        heading="1. Expand inside a boundary"
+        description="Hover or focus a field to reveal its expand action in the top corner. The expanded field fills the boundary panel; Escape or the action collapses it, and expanding another field collapses the first one."
+    >
+        <mosaik-segment appDemoControls aria-label="Boundary height">
+            @for (option of presenter.heights; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.height() === option.value"
+                    (checked)="presenter.selectHeightCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-card header="Bug report">
+            <div
+                ngpMultilineExpansionBoundary
+                class="flex min-w-0 flex-col gap-4 p-1"
+                [class.h-96]="presenter.height() === 'compact'"
+                [class.h-[36rem]]="presenter.height() === 'tall'"
+            >
+                <mosaik-textbox
+                    #summaryField="ngpExpandableMultiline"
+                    label="Summary"
+                    [ngpExpandableMultiline]="presenter.summaryLabels"
+                    [multiline]="true"
+                    [multilineRows]="2"
+                    value="Cards jump back after a reload."
+                />
+                <mosaik-textbox
+                    #stepsField="ngpExpandableMultiline"
+                    label="Steps to reproduce"
+                    [ngpExpandableMultiline]="presenter.stepsLabels"
+                    [multiline]="true"
+                    [multilineRows]="4"
+                    [value]="presenter.sampleSteps"
+                />
+                <mosaik-textbox
+                    #expectedField="ngpExpandableMultiline"
+                    label="Expected result"
+                    [ngpExpandableMultiline]="presenter.expectedLabels"
+                    [multiline]="true"
+                    [multilineRows]="2"
+                />
+            </div>
+        </mosaik-card>
+        <mosaik-text
+            [text]="
+                summaryField.isExpanded()
+                    ? 'The summary is expanded.'
+                    : stepsField.isExpanded()
+                      ? 'The steps to reproduce are expanded.'
+                      : expectedField.isExpanded()
+                        ? 'The expected result is expanded.'
+                        : 'No field is expanded.'
+            "
+            [readonly]="true"
+        />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Without a boundary"
+        description="Outside an ngpMultilineExpansionBoundary the directive adds no expand action: the field stays an ordinary multi-line text box."
+    >
+        <mosaik-textbox
+            class="max-w-lg"
+            label="Comment"
+            placeholder="No expand action appears here"
+            [ngpExpandableMultiline]="presenter.commentLabels"
+            [multiline]="true"
+            [multilineRows]="3"
+        />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Matched width"
+        description="The trailing slot matches the width of the leading slot, so the view switcher stays in the middle of the toolbar. Lengthen the leading slot and the trailing slot follows; choose how the source is passed, or none to drop the match."
+    >
+        <mosaik-segment appDemoControls aria-label="Source">
+            @for (option of presenter.sourceShapes; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.sourceShape() === option.value"
+                    (checked)="presenter.selectSourceShapeCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Long project title"
+            [isChecked]="presenter.longTitle()"
+            (checked)="presenter.setLongTitleCommand.execute(true)"
+            (unchecked)="presenter.setLongTitleCommand.execute(false)"
+        />
+        <mosaik-card>
+            <div class="flex min-w-0 items-center gap-3 p-2">
+                <div #leading class="flex min-w-0 shrink-0 items-center gap-2">
+                    <mosaik-button icon="arrow-left" appearance="plain" aria-label="Back" />
+                    <mosaik-text [text]="presenter.longTitle() ? 'Spring release · Design review board' : 'Spring release'" />
+                </div>
+                <div class="flex min-w-0 flex-1 justify-center">
+                    <mosaik-segment aria-label="View">
+                        @for (view of presenter.views; track view) {
+                            <mosaik-segment-item
+                                [label]="view"
+                                [value]="view"
+                                [isChecked]="presenter.activeView() === view"
+                                (checked)="presenter.selectViewCommand.execute(view)"
+                            />
+                        }
+                    </mosaik-segment>
+                </div>
+                <div class="flex min-w-0 shrink-0 justify-end" [ngpMatchWidth]="leading | appWidthSource: presenter.sourceShape()">
+                    <mosaik-button icon="settings" appearance="plain" aria-label="Settings" />
+                </div>
+            </div>
+        </mosaik-card>
+    </app-demo-section>
+</app-demo-page>

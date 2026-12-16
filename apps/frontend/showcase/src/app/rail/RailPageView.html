@@ -1,0 +1,176 @@
+<app-demo-page
+    heading="Rail"
+    description="A compact column of actions beside a surface. An action opens the content registered under its target key in place of the actions; the back action returns to them. Content is declared independently of the actions and found by its key."
+>
+    <app-demo-section
+        heading="1. Docked rail"
+        description="Open a panel with Notes, Comments or History. Attachments has no registered content and stays disabled; Share has no target, so the page handles its click. Removing the History content while it is open returns the rail to its actions. Floating presents the content in a sheet instead."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Floating"
+            [isChecked]="presenter.floating()"
+            (checked)="presenter.setFloatingCommand.execute(true)"
+            (unchecked)="presenter.setFloatingCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Notes visible"
+            [isChecked]="presenter.notesVisible()"
+            (checked)="presenter.setNotesVisibleCommand.execute(true)"
+            (unchecked)="presenter.setNotesVisibleCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Comments loading"
+            [isChecked]="presenter.commentsLoading()"
+            (checked)="presenter.setCommentsLoadingCommand.execute(true)"
+            (unchecked)="presenter.setCommentsLoadingCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="History disabled"
+            [isChecked]="presenter.historyDisabled()"
+            (checked)="presenter.setHistoryDisabledCommand.execute(true)"
+            (unchecked)="presenter.setHistoryDisabledCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="History content registered"
+            [isChecked]="presenter.historyRegistered()"
+            (checked)="presenter.setHistoryRegisteredCommand.execute(true)"
+            (unchecked)="presenter.setHistoryRegisteredCommand.execute(false)"
+        />
+        <mosaik-segment appDemoControls aria-label="Action appearance">
+            @for (option of presenter.appearances; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.appearance() === option.value"
+                    (checked)="presenter.selectAppearanceCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Action color">
+            @for (option of presenter.variants; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.variant() === option.value"
+                    (checked)="presenter.selectVariantCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-button appDemoControls label="Open comments from the page" appearance="outline" [presenterCommand]="{ click: presenter.openCommentsCommand }" />
+        <mosaik-card class="block min-w-0">
+            <div class="flex h-[420px] min-w-0 gap-4 p-2">
+                <div class="flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto p-2">
+                    <mosaik-text text="Spring release plan" [wrap]="true" />
+                    <mosaik-text
+                        text="The spring release bundles the new reporting module, the redesigned settings and the faster export. Katherine Johnson owns the schedule; Margaret Hamilton reviews every change that touches the export."
+                        [readonly]="true"
+                        [wrap]="true"
+                    />
+                    <mosaik-text
+                        text="Feature freeze is two weeks before the release. After that only fixes for confirmed defects are merged, each with a note in the release log."
+                        [readonly]="true"
+                        [wrap]="true"
+                    />
+                    <mosaik-text [text]="presenter.railReport()" [wrap]="true" />
+                    <mosaik-text
+                        [text]="`activeContentKey is ${rail.activeContentKey() ?? 'null'}; isFloating is ${rail.isFloating()}.`"
+                        [readonly]="true"
+                        [wrap]="true"
+                    />
+                </div>
+                <div
+                    class="h-full shrink-0"
+                    [style.width.px]="rail.activeContentKey() !== null && !rail.isFloating() ? presenter.openWidth : presenter.actionsWidth"
+                >
+                    <ngp-rail
+                        #rail
+                        backLabel="Back to actions"
+                        closeLabel="Close panel"
+                        backTestId="rail-back"
+                        closeTestId="rail-close"
+                        [floating]="presenter.floating()"
+                        [appRailContentRequest]="presenter.contentRequest()"
+                    >
+                        <ngp-rail-actions>
+                            <ngp-rail-action
+                                target="notes"
+                                label="Notes"
+                                floatingLabel="Notes"
+                                icon="pen"
+                                testId="rail-notes"
+                                [visible]="presenter.notesVisible()"
+                                [appearance]="presenter.appearance()"
+                                [variant]="presenter.variant()"
+                            />
+                            <ngp-rail-action
+                                target="comments"
+                                label="Comments"
+                                floatingLabel="Comments"
+                                icon="chat"
+                                skeletonTestId="rail-comments-loading"
+                                [loading]="presenter.commentsLoading()"
+                                [appearance]="presenter.appearance()"
+                                [variant]="presenter.variant()"
+                            />
+                            <ngp-rail-action
+                                target="history"
+                                label="History"
+                                floatingLabel="History"
+                                icon="clock"
+                                [disabled]="presenter.historyDisabled()"
+                                [appearance]="presenter.appearance()"
+                                [variant]="presenter.variant()"
+                            />
+                            <ngp-rail-action
+                                target="attachments"
+                                label="Attachments"
+                                icon="attach"
+                                [appearance]="presenter.appearance()"
+                                [variant]="presenter.variant()"
+                            />
+                            <ngp-rail-action
+                                label="Share"
+                                icon="share"
+                                [appearance]="presenter.appearance()"
+                                [variant]="presenter.variant()"
+                                [presenterCommand]="{ click: presenter.shareCommand }"
+                                [presenterCommandPreventDefault]="false"
+                                [presenterCommandStopPropagation]="false"
+                            />
+                        </ngp-rail-actions>
+                        <div ngpRailContent="notes" class="flex min-w-0 flex-col gap-2">
+                            <mosaik-text text="Notes" [wrap]="true" />
+                            <mosaik-text text="Confirm the export limits with the reporting team." [readonly]="true" [wrap]="true" />
+                            <mosaik-text text="Draft the release announcement by Friday." [readonly]="true" [wrap]="true" />
+                        </div>
+                        <div ngpRailContent="comments" class="flex min-w-0 flex-col gap-2">
+                            <mosaik-text text="Comments" [wrap]="true" />
+                            <mosaik-text text="Ada Lovelace: The settings redesign is ready for review." [readonly]="true" [wrap]="true" />
+                            <mosaik-text text="Alan Turing: Export is twice as fast on the sample data." [readonly]="true" [wrap]="true" />
+                        </div>
+                        @if (presenter.historyRegistered()) {
+                            <div ngpRailContent="history" class="flex min-w-0 flex-col gap-2">
+                                <mosaik-text text="History" [wrap]="true" />
+                                <mosaik-text text="Grace Hopper moved the freeze date." [readonly]="true" [wrap]="true" />
+                                <mosaik-text text="Katherine Johnson created the plan." [readonly]="true" [wrap]="true" />
+                            </div>
+                        }
+                    </ngp-rail>
+                </div>
+            </div>
+        </mosaik-card>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Rail in a drawer"
+        description="The rail sits in the rail column of a drawer and uses the adaptive drawer layout: opening a panel widens the drawer by the panel width and going back restores it. Below the medium breakpoint the actions float above the drawer footer and panels open in a sheet."
+    >
+        <mosaik-button appDemoControls label="Open ticket drawer" icon="panel-right" [presenterCommand]="{ click: presenter.openDrawerCommand }" />
+        <mosaik-text [text]="presenter.drawerReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

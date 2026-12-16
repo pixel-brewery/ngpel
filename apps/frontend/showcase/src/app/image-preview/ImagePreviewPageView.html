@@ -1,0 +1,162 @@
+<app-demo-page
+    heading="Image preview"
+    description="A full-screen viewer for pictures: zoom, rotate, drag, step through a collection and close with Escape or the backdrop. All pictures on this page are generated SVG images, so the page works offline."
+>
+    <app-demo-section
+        heading="1. Single picture"
+        description="Click the picture, or use Open from code, to open ngp-image-preview. The switches and segments form the config of the directive; Preview disabled keeps the picture from opening."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Preview disabled"
+            [isChecked]="presenter.previewDisabled()"
+            (checked)="presenter.setPreviewDisabledCommand.execute(true)"
+            (unchecked)="presenter.setPreviewDisabledCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Keyboard"
+            [isChecked]="presenter.keyboard()"
+            (checked)="presenter.setKeyboardCommand.execute(true)"
+            (unchecked)="presenter.setKeyboardCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Close on backdrop"
+            [isChecked]="presenter.backdropClosable()"
+            (checked)="presenter.setBackdropClosableCommand.execute(true)"
+            (unchecked)="presenter.setBackdropClosableCommand.execute(false)"
+        />
+        <mosaik-segment appDemoControls aria-label="Initial zoom">
+            @for (option of presenter.zoomOptions; track option) {
+                <mosaik-segment-item
+                    [label]="`${option}×`"
+                    [value]="`${option}`"
+                    [isChecked]="presenter.zoom() === option"
+                    (checked)="presenter.selectZoomCommand.execute(option)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Initial rotation">
+            @for (option of presenter.rotationOptions; track option) {
+                <mosaik-segment-item
+                    [label]="`${option}°`"
+                    [value]="`${option}`"
+                    [isChecked]="presenter.rotation() === option"
+                    (checked)="presenter.selectRotationCommand.execute(option)"
+                />
+            }
+        </mosaik-segment>
+        <div class="flex min-w-0 flex-wrap items-end gap-4">
+            <mosaik-image
+                #single="ngpImagePreview"
+                ngpImagePreview
+                class="w-80 max-w-full"
+                [src]="presenter.featured.src"
+                [alt]="presenter.featured.alt"
+                [legend]="presenter.featured.title"
+                ratio="3/2"
+                fit="cover"
+                [config]="presenter.config()"
+                [previewDisabled]="presenter.previewDisabled()"
+            />
+            <mosaik-button label="Open from code" icon="zoom-in" appearance="soft" (click)="single.open()" />
+        </div>
+        <mosaik-text [text]="presenter.configSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Avatars"
+        description="An avatar with a picture opens that picture. An avatar with initials opens the picture given through the preview input (built with the ngpImagePreviewImage pipe). An avatar without either has nothing to open."
+    >
+        <mosaik-segment appDemoControls aria-label="Avatar size">
+            @for (option of presenter.avatarSizes; track option) {
+                <mosaik-segment-item
+                    [label]="option"
+                    [value]="option"
+                    [isChecked]="presenter.avatarSize() === option"
+                    (checked)="presenter.selectAvatarSizeCommand.execute(option)"
+                />
+            }
+        </mosaik-segment>
+        <div class="flex min-w-0 flex-wrap items-center gap-6">
+            @for (portrait of presenter.portraits; track portrait.id) {
+                <div class="flex flex-col items-center gap-2">
+                    <mosaik-avatar ngpImagePreview [src]="portrait.src" [size]="presenter.avatarSize()" [attr.aria-label]="portrait.alt" />
+                    <mosaik-text [text]="portrait.title" [readonly]="true" />
+                </div>
+            }
+            <div class="flex flex-col items-center gap-2">
+                <mosaik-avatar ngpImagePreview text="KJ" [size]="presenter.avatarSize()" [preview]="presenter.replacement.src | ngpImagePreviewImage" />
+                <mosaik-text text="Initials, preview input" [readonly]="true" />
+            </div>
+            <div class="flex flex-col items-center gap-2">
+                <mosaik-avatar ngpImagePreview text="MH" [size]="presenter.avatarSize()" />
+                <mosaik-text text="Initials, no picture" [readonly]="true" />
+            </div>
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Gallery"
+        description="ngpImagePreviewGroup opens the clicked picture together with its siblings; use the arrows or the arrow keys to step. With Replace the collection the group opens the collection it is given instead of the descendant pictures."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Replace the collection"
+            [isChecked]="presenter.replaceCollection()"
+            (checked)="presenter.setReplaceCollectionCommand.execute(true)"
+            (unchecked)="presenter.setReplaceCollectionCommand.execute(false)"
+        />
+        <div
+            class="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5"
+            [ngpImagePreviewGroup]="presenter.replaceCollection() ? (presenter.reversedSources | ngpImagePreviewImage) : undefined"
+            [config]="presenter.config()"
+        >
+            @for (image of presenter.gallery; track image.id) {
+                <mosaik-image [src]="image.src" [alt]="image.alt" [legend]="image.title" ratio="1/1" fit="cover" />
+            }
+        </div>
+        <mosaik-text [text]="presenter.groupSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="4. Service and reference"
+        description="ImagePreviewService opens any collection at any index and returns an ImagePreviewRef. These buttons drive the open viewer through the reference: stepping with next, jumping with select and closing after three seconds."
+    >
+        <div class="flex min-w-0 flex-wrap gap-3">
+            <mosaik-button
+                label="Open the third picture"
+                icon="image"
+                appearance="soft"
+                [presenterCommand]="{ click: presenter.openAtCommand }"
+                [presenterCommandParameter]="2"
+            />
+            <mosaik-button label="Step through" icon="arrow-right" appearance="soft" [presenterCommand]="{ click: presenter.openAndStepCommand }" />
+            <mosaik-button label="Jump to the last" icon="chevron-right" appearance="soft" [presenterCommand]="{ click: presenter.openAndSelectLastCommand }" />
+            <mosaik-button label="Close after three seconds" icon="clock" appearance="soft" [presenterCommand]="{ click: presenter.openAndCloseCommand }" />
+            <mosaik-button label="Previous from the end" icon="arrow-left" appearance="soft" [presenterCommand]="{ click: presenter.openAndStepBackCommand }" />
+        </div>
+        <mosaik-text [text]="presenter.referenceSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="5. Dialog surface"
+        description="ngp-image-preview applies ngpImagePreviewDialogSurface to the Mosaik dialog it opens in. The same directive inside any dialog content turns that dialog into an invisible host; compare it with a regular dialog."
+    >
+        <div class="flex min-w-0 flex-wrap gap-3">
+            <mosaik-button
+                label="Regular dialog"
+                appearance="soft"
+                [presenterCommand]="{ click: presenter.openDialogCommand }"
+                [presenterCommandParameter]="false"
+            />
+            <mosaik-button
+                label="Dialog with the preview surface"
+                variant="primary"
+                [presenterCommand]="{ click: presenter.openDialogCommand }"
+                [presenterCommandParameter]="true"
+            />
+        </div>
+    </app-demo-section>
+</app-demo-page>

@@ -1,0 +1,83 @@
+<app-demo-page
+    heading="Activity log"
+    description="A paged timeline of recorded changes. The host supplies the data source and the entry template; the log owns paging, the load and error states and the marker for new changes."
+>
+    <app-demo-section
+        heading="1. Load states"
+        description="Choose how the simulated source answers. Load more requests the next page of five entries; Try again reloads after an error."
+    >
+        <mosaik-segment appDemoControls aria-label="Source behaviour">
+            @for (option of presenter.scenarios; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.scenario() === option.value"
+                    (checked)="presenter.selectScenarioCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Fail the next page"
+            [isChecked]="presenter.failNextPage()"
+            (checked)="presenter.setFailNextPageCommand.execute(true)"
+            (unchecked)="presenter.setFailNextPageCommand.execute(false)"
+        />
+        <ngp-activity-log [controller]="presenter.statesController" [detailed]="true">
+            <ng-template #statesActor let-record>
+                <mosaik-avatar [text]="record.actor | ngpInitials" size="small" appearance="soft" />
+            </ng-template>
+            <ng-template [ngpActivityLogEntry]="presenter.statesController.entries()" [marker]="statesActor" let-record>
+                <div class="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-4">
+                    <mosaik-text [text]="`${record.actor} ${record.action}`" [wrap]="true" />
+                    <mosaik-text [text]="record.occurredAt" [readonly]="true" />
+                </div>
+            </ng-template>
+        </ngp-activity-log>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Presentation and read position"
+        description="Switch to the compact presentation, mark the three newest entries as unseen or render only the changes of one person. The log reports the newest visible entry so the host can store it as read."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Detailed"
+            [isChecked]="presenter.detailed()"
+            (checked)="presenter.setDetailedCommand.execute(true)"
+            (unchecked)="presenter.setDetailedCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Mark new changes"
+            [isChecked]="presenter.markUnread()"
+            (checked)="presenter.setMarkUnreadCommand.execute(true)"
+            (unchecked)="presenter.setMarkUnreadCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            [label]="`Only ${presenter.filteredActor}`"
+            [isChecked]="presenter.filtered()"
+            (checked)="presenter.setFilteredCommand.execute(true)"
+            (unchecked)="presenter.setFilteredCommand.execute(false)"
+        />
+        <ngp-activity-log
+            [controller]="presenter.presentationController"
+            [detailed]="presenter.detailed()"
+            [isVisible]="presenter.visibility()"
+            [unreadBoundary]="presenter.unreadBoundary()"
+            (readRequested)="presenter.readCommand.execute($event)"
+        >
+            <ng-template #presentationActor let-record>
+                <mosaik-avatar [text]="record.actor | ngpInitials" size="small" appearance="soft" />
+            </ng-template>
+            <ng-template [ngpActivityLogEntry]="presenter.presentationController.entries()" [marker]="presentationActor" let-record>
+                <div class="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-4">
+                    <mosaik-text [text]="`${record.actor} ${record.action}`" [wrap]="true" />
+                    <mosaik-text [text]="record.occurredAt" [readonly]="true" />
+                </div>
+            </ng-template>
+        </ngp-activity-log>
+        <mosaik-text [text]="presenter.readPosition()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

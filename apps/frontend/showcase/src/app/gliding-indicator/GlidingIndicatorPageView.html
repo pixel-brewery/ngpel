@@ -1,0 +1,111 @@
+<app-demo-page
+    heading="Gliding indicator"
+    description="One shared indicator per group glides from the previous to the next active item. The directive measures the active item and publishes its box; the indicator itself is a Mosaik box the page positions with that box."
+>
+    <app-demo-section
+        heading="1. Segment-like buttons"
+        description="Choose a range. Long labels change the width of every button and the indicator follows the new size. Clear selection hides the indicator; the next choice places it without gliding in from nowhere."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Long labels"
+            [isChecked]="presenter.longLabels()"
+            (checked)="presenter.setLongLabelsCommand.execute(true)"
+            (unchecked)="presenter.setLongLabelsCommand.execute(false)"
+        />
+        <mosaik-button appDemoControls label="Clear selection" icon="close" appearance="plain" [presenterCommand]="{ click: presenter.clearRangeCommand }" />
+        <div
+            class="indicator-host flex w-fit max-w-full min-w-0 flex-wrap gap-1 p-1"
+            role="group"
+            aria-label="Range"
+            [ngpGlidingIndicator]="presenter.range()"
+            ngpGlidingIndicatorTarget="[data-active]"
+        >
+            <mosaik-box class="indicator" aria-hidden="true" [highlighted]="true" [cornered]="true" />
+            @for (option of presenter.ranges; track option.value) {
+                <mosaik-button
+                    appearance="plain"
+                    [label]="presenter.longLabels() ? option.longLabel : option.label"
+                    [attr.data-active]="presenter.range() === option.value ? '' : null"
+                    [attr.aria-pressed]="presenter.range() === option.value"
+                    [presenterCommand]="{ click: presenter.selectRangeCommand }"
+                    [presenterCommandParameter]="option.value"
+                />
+            }
+        </div>
+        <mosaik-text [text]="presenter.rangeReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Vertical list"
+        description="Move through the sections of a project with Previous and Next or click a section. The target selector of this group is [aria-current]. Roomy spacing changes the distance between the items."
+    >
+        <mosaik-button appDemoControls label="Previous" icon="chevron-up" [presenterCommand]="{ click: presenter.previousSectionCommand }" />
+        <mosaik-button appDemoControls label="Next" icon="chevron-down" [presenterCommand]="{ click: presenter.nextSectionCommand }" />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Roomy spacing"
+            [isChecked]="presenter.roomy()"
+            (checked)="presenter.setRoomyCommand.execute(true)"
+            (unchecked)="presenter.setRoomyCommand.execute(false)"
+        />
+        <nav
+            class="indicator-host flex w-64 max-w-full min-w-0 flex-col p-1"
+            aria-label="Project sections"
+            [class.gap-1]="!presenter.roomy()"
+            [class.gap-4]="presenter.roomy()"
+            [ngpGlidingIndicator]="presenter.sectionIndex()"
+            ngpGlidingIndicatorTarget="[aria-current]"
+        >
+            <mosaik-box class="indicator" aria-hidden="true" [highlighted]="true" [cornered]="true" />
+            @for (section of presenter.sections; track section.label; let index = $index) {
+                <mosaik-button
+                    appearance="plain"
+                    horizontalContentAlignment="left"
+                    fit="width"
+                    [label]="section.label"
+                    [icon]="section.icon"
+                    [attr.aria-current]="presenter.sectionIndex() === index ? 'page' : null"
+                    [presenterCommand]="{ click: presenter.selectSectionCommand }"
+                    [presenterCommandParameter]="index"
+                />
+            }
+        </nav>
+        <mosaik-text [text]="`Active section: ${presenter.activeSection()}`" [readonly]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Wrapping grid"
+        description="Pick a month: the indicator moves across rows and columns at once. Six columns re-flows the grid, and the indicator follows the active month to its new place."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Six columns"
+            [isChecked]="presenter.sixColumns()"
+            (checked)="presenter.setSixColumnsCommand.execute(true)"
+            (unchecked)="presenter.setSixColumnsCommand.execute(false)"
+        />
+        <div
+            class="indicator-host grid max-w-xl min-w-0 gap-1 p-1"
+            role="group"
+            aria-label="Month"
+            [class.grid-cols-4]="!presenter.sixColumns()"
+            [class.grid-cols-6]="presenter.sixColumns()"
+            [ngpGlidingIndicator]="presenter.month()"
+            ngpGlidingIndicatorTarget="[aria-pressed='true']"
+        >
+            <mosaik-box class="indicator" aria-hidden="true" [highlighted]="true" [cornered]="true" />
+            @for (name of presenter.months; track name) {
+                <mosaik-button
+                    appearance="plain"
+                    fit="width"
+                    [label]="name"
+                    [attr.aria-pressed]="presenter.month() === name"
+                    [presenterCommand]="{ click: presenter.selectMonthCommand }"
+                    [presenterCommandParameter]="name"
+                />
+            }
+        </div>
+        <mosaik-text [text]="`Active month: ${presenter.month()}`" [readonly]="true" />
+    </app-demo-section>
+</app-demo-page>

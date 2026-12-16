@@ -1,0 +1,35 @@
+.indicator-host {
+    position: relative;
+    isolation: isolate;
+}
+
+/* The directive only measures; the page places one Mosaik box on the published box of the active item. */
+.indicator {
+    --box-width: var(--ngp-indicator-width, 0px);
+    --box-height: var(--ngp-indicator-height, 0px);
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    translate: var(--ngp-indicator-x, 0px) var(--ngp-indicator-y, 0px);
+    opacity: 0;
+    pointer-events: none;
+    transition-duration: var(--mosaik-duration-medium, 250ms);
+    transition-property: translate, width, min-width, height, min-height, opacity;
+    transition-timing-function: var(--mosaik-motion-spring-snap, ease);
+}
+
+[data-ngp-indicator] > .indicator {
+    opacity: 1;
+}
+
+[data-ngp-indicator-instant] > .indicator {
+    transition-property: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .indicator {
+        transition-property: none;
+    }
+}

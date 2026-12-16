@@ -1,0 +1,181 @@
+<app-demo-page
+    heading="Input assistance"
+    description="Directives that help while typing: whole-field suggestions from an application source, recalling submitted prompts with the arrow keys and submitting a form with Enter."
+>
+    <app-demo-section
+        heading="1. Suggestions on a text box"
+        description="Type a city. The directive waits for the minimum length and the debounce, asks the source and lists the answer grouped by country. Arrow keys move the highlight, Enter or a click selects, Escape closes; the page writes the selection into the field."
+    >
+        <mosaik-segment appDemoControls aria-label="Source behavior">
+            @for (option of presenter.scenarios; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.scenario() === option.value"
+                    (checked)="presenter.selectScenarioCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Minimum length">
+            @for (length of presenter.minimumLengths; track length) {
+                <mosaik-segment-item
+                    [label]="`From ${length}${length === 1 ? ' letter' : ' letters'}`"
+                    [value]="`${length}`"
+                    [isChecked]="presenter.minimumLength() === length"
+                    (checked)="presenter.selectMinimumLengthCommand.execute(length)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Debounce">
+            @for (delay of presenter.delays; track delay) {
+                <mosaik-segment-item
+                    [label]="`${delay} ms`"
+                    [value]="`${delay}`"
+                    [isChecked]="presenter.debounce() === delay"
+                    (checked)="presenter.selectDebounceCommand.execute(delay)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Attribution"
+            [isChecked]="presenter.attributed()"
+            (checked)="presenter.setAttributedCommand.execute(true)"
+            (unchecked)="presenter.setAttributedCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Disabled"
+            [isChecked]="presenter.cityDisabled()"
+            (checked)="presenter.setCityDisabledCommand.execute(true)"
+            (unchecked)="presenter.setCityDisabledCommand.execute(false)"
+        />
+        <mosaik-textbox
+            #citySuggestions="ngpInputSuggestions"
+            #cityValue="appHostValue"
+            appHostValue
+            class="w-full max-w-md"
+            label="City"
+            [placeholder]="`Type at least ${presenter.minimumLength()}${presenter.minimumLength() === 1 ? ' letter' : ' letters'}`"
+            [value]="presenter.city()"
+            [disabled]="presenter.cityDisabled()"
+            [ngpInputSuggestions]="presenter.citySource()"
+            [ngpInputSuggestionMessages]="presenter.cityMessages"
+            [ngpInputSuggestionMinimumLength]="presenter.minimumLength()"
+            [ngpInputSuggestionDelay]="presenter.debounce()"
+            [ngpInputSuggestionAttribution]="presenter.attributed() ? 'Sample places, not a real lookup' : null"
+            (input)="presenter.changeCityCommand.execute(cityValue.read())"
+            (ngpInputSuggestionSelected)="presenter.selectCityCommand.execute($event)"
+        />
+        <mosaik-text [text]="citySuggestions.isOpen() ? 'The suggestion list is open.' : 'The suggestion list is closed.'" [readonly]="true" />
+        <mosaik-text [text]="presenter.citySelection()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Suggestions on a search box"
+        description="The same directive on a search box. Members of your team are emphasized; the search starts with the first letter."
+    >
+        <mosaik-button appDemoControls label="Clear the assignee" appearance="plain" [presenterCommand]="{ click: presenter.clearAssigneeCommand }" />
+        <mosaik-searchbox
+            class="w-full max-w-md"
+            placeholder="Find a person"
+            [value]="presenter.assigneeQuery()"
+            [ngpInputSuggestions]="presenter.peopleSource"
+            [ngpInputSuggestionMessages]="presenter.peopleMessages"
+            [ngpInputSuggestionMinimumLength]="1"
+            [ngpInputSuggestionDelay]="150"
+            (ngpInputSuggestionSelected)="presenter.selectAssigneeCommand.execute($event)"
+        />
+        @if (presenter.assignee(); as person) {
+            <div class="flex min-w-0 flex-wrap items-center gap-2">
+                <mosaik-text text="Assignee:" [readonly]="true" />
+                <mosaik-chip [label]="person.label" icon="person" appearance="soft" [variant]="person.tone === 'primary' ? 'primary' : 'neutral'" />
+                <mosaik-text [text]="person.description ?? ''" [readonly]="true" />
+            </div>
+        } @else {
+            <mosaik-text text="ngpInputSuggestionSelected has not reported a person yet." [readonly]="true" />
+        }
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Prompt history"
+        description="Submit a few prompts, then press Arrow Up in the empty prompt box to recall older prompts and Arrow Down to go back to newer ones and finally to your draft."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Only when empty"
+            [isChecked]="presenter.onlyWhenEmpty()"
+            (checked)="presenter.setOnlyWhenEmptyCommand.execute(true)"
+            (unchecked)="presenter.setOnlyWhenEmptyCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Navigation disabled"
+            [isChecked]="presenter.historyDisabled()"
+            (checked)="presenter.setHistoryDisabledCommand.execute(true)"
+            (unchecked)="presenter.setHistoryDisabledCommand.execute(false)"
+        />
+        <mosaik-button appDemoControls label="Forget the history" appearance="plain" [presenterCommand]="{ click: presenter.forgetHistoryCommand }" />
+        <mosaik-chat-prompt-box
+            #historyNavigation="ngpInputHistoryNavigation"
+            class="w-full max-w-xl"
+            placeholder="Ask about the spring release"
+            [ngpInputHistoryNavigation]="presenter.history()"
+            [ngpInputHistoryNavigationDisabled]="presenter.historyDisabled()"
+            [ngpInputHistoryNavigationOnlyWhenEmpty]="presenter.onlyWhenEmpty()"
+            (ngpInputHistoryNavigated)="presenter.navigateHistoryCommand.execute($event)"
+            (promptSubmitted)="presenter.submitPromptCommand.execute($event.value); historyNavigation.reset()"
+        />
+        <mosaik-text [text]="presenter.navigationReport()" [readonly]="true" [wrap]="true" />
+        <div class="flex min-w-0 flex-wrap items-center gap-2">
+            <mosaik-text [text]="`${presenter.history().length} prompts in the history:`" [readonly]="true" />
+            @for (entry of presenter.history(); track $index) {
+                <mosaik-chip [label]="entry" size="small" appearance="soft" />
+            }
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="4. Submit on Enter"
+        description="Enter in the title or the notes submits the form; Shift+Enter still starts a new line in the notes. The reference field has no directive, so Enter there does not submit."
+    >
+        <form
+            class="flex w-full max-w-md min-w-0 flex-col gap-3"
+            [presenterCommand]="{ submit: presenter.submitQuickNoteCommand }"
+            [presenterCommandStopPropagation]="false"
+        >
+            <mosaik-textbox
+                #noteTitle="appHostValue"
+                appHostValue
+                ngpSubmitOnEnter
+                label="Title"
+                [value]="presenter.noteTitle()"
+                (input)="presenter.changeNoteTitleCommand.execute(noteTitle.read())"
+            />
+            <mosaik-textbox
+                #noteText="appHostValue"
+                appHostValue
+                ngpSubmitOnEnter
+                label="Notes"
+                [multiline]="true"
+                [multilineRows]="3"
+                [value]="presenter.noteText()"
+                (input)="presenter.changeNoteTextCommand.execute(noteText.read())"
+            />
+            <mosaik-textbox
+                #noteReference="appHostValue"
+                appHostValue
+                label="Reference (without the directive)"
+                [value]="presenter.noteReference()"
+                (input)="presenter.changeNoteReferenceCommand.execute(noteReference.read())"
+            />
+            <div class="flex min-w-0 items-center gap-3">
+                <mosaik-button type="submit" label="Add note" appearance="solid" variant="primary" />
+            </div>
+        </form>
+        <mosaik-text [text]="presenter.submitReport()" [readonly]="true" [wrap]="true" />
+        @for (note of presenter.notes(); track note.id) {
+            <mosaik-text [text]="note | appQuickNoteLine" [wrap]="true" />
+        }
+    </app-demo-section>
+</app-demo-page>

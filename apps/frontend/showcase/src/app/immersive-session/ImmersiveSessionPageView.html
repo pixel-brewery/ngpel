@@ -1,0 +1,226 @@
+<app-demo-page
+    heading="Immersive session"
+    description="A full-surface shell for voice and video sessions. The host controls the phase, the rail, the overlay and every projected action; the shell owns the layout, the phase transitions, the rail attachment and modal focus. It adapts to its container, not to the viewport: here it fills a frame of the page, and Narrow frame shows its narrow layout on a wide screen."
+>
+    <app-demo-section
+        heading="1. Session shell"
+        description="Start session moves from preparation through connecting to live; End session asks for confirmation in the overlay and completes the session; the phase segment sets a phase directly. In the orb layout the orb moves from its anchor in the preparation step to the center of the stage. Open and Removed drive the rail through railOpen; Closed, Preview and Pinned set railState, which keeps the rail content while closed; the rail shows only while live. Modal traps keyboard focus in the frame and registers it with the page's modal layer; idle fading dims the controls after a few seconds without pointer movement on devices with hover."
+    >
+        <mosaik-segment appDemoControls aria-label="Phase">
+            @for (option of presenter.phases; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.phase() === option.value"
+                    (checked)="presenter.selectPhaseCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Layout">
+            @for (option of presenter.layouts; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.layout() === option.value"
+                    (checked)="presenter.selectLayoutCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Rail">
+            @for (option of presenter.railModes; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.railMode() === option.value"
+                    (checked)="presenter.selectRailModeCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Rail width">
+            @for (option of presenter.railWidths; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.railWidth() === option.value"
+                    (checked)="presenter.selectRailWidthCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Notification"
+            [isChecked]="presenter.notification()"
+            (checked)="presenter.setNotificationCommand.execute(true)"
+            (unchecked)="presenter.setNotificationCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Modal"
+            [isChecked]="presenter.modal()"
+            (checked)="presenter.setModalCommand.execute(true)"
+            (unchecked)="presenter.setModalCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Fade idle controls"
+            [isChecked]="presenter.idle()"
+            (checked)="presenter.setIdleCommand.execute(true)"
+            (unchecked)="presenter.setIdleCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Overlay"
+            [isChecked]="presenter.overlayOpen()"
+            (checked)="presenter.setOverlayOpenCommand.execute(true)"
+            (unchecked)="presenter.setOverlayOpenCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Narrow frame"
+            [isChecked]="presenter.narrowFrame()"
+            (checked)="presenter.setNarrowFrameCommand.execute(true)"
+            (unchecked)="presenter.setNarrowFrameCommand.execute(false)"
+        />
+        <mosaik-text [text]="presenter.events()" [readonly]="true" [wrap]="true" />
+        <div class="h-[44rem] w-full min-w-0 overflow-hidden" [class.max-w-120]="presenter.narrowFrame()">
+            <ngp-immersive-session-shell
+                ariaLabel="Spring release review"
+                railAriaLabel="Session notes"
+                overlayAriaLabel="End the session"
+                [phase]="presenter.phase()"
+                [layout]="presenter.layout()"
+                [railOpen]="presenter.railMode() === 'open'"
+                [railState]="presenter.railState()"
+                [railWidth]="presenter.railWidth()"
+                [modal]="presenter.modal()"
+                [registerModalLayer]="presenter.registerModalLayer"
+                [idleEnabled]="presenter.idle()"
+                [overlayOpen]="presenter.overlayOpen()"
+                (overlayDismissed)="presenter.dismissOverlayCommand.execute()"
+            >
+                @if (presenter.notification()) {
+                    <mosaik-banner
+                        ngpImmersiveSessionNotification
+                        [isOpen]="true"
+                        appearance="soft"
+                        variant="warning"
+                        icon="warning"
+                        header="The connection is unstable; audio may lag behind."
+                    />
+                }
+                <div ngpImmersiveSessionHeader class="flex min-w-0 items-center gap-3">
+                    <mosaik-text text="Spring release review" [truncate]="true" />
+                    <mosaik-chip [label]="presenter.phaseLabel()" size="small" appearance="soft" [variant]="presenter.phaseVariant()" />
+                </div>
+                <ngp-audio-signal-quality-indicator ngpImmersiveSessionStatus quality="good" label="Good signal" [descriptionVisible]="false" />
+
+                <div ngpImmersiveSessionPreflight class="flex min-w-0 flex-col items-center gap-4">
+                    <mosaik-text text="Ready when you are" />
+                    <mosaik-text text="Katherine Johnson and the assistant will join. Check your microphone, then start." [wrap]="true" [readonly]="true" />
+                    <div ngpImmersiveSessionOrbAnchor class="h-32 w-32">
+                        @if (presenter.layout() === 'standard') {
+                            <ngp-audio-activity-orb ariaLabel="Microphone preview" state="idle" [size]="128" [waveformVisible]="false" />
+                        }
+                    </div>
+                    <mosaik-button
+                        label="Start session"
+                        icon="play"
+                        variant="primary"
+                        appearance="solid"
+                        [presenterCommand]="{ click: presenter.startCommand }"
+                    />
+                </div>
+
+                <div ngpImmersiveSessionOrb class="h-full w-full">
+                    <ngp-audio-activity-orb
+                        [ariaLabel]="`Session: ${presenter.orbState()}`"
+                        [state]="presenter.orbState()"
+                        [activityLevel]="presenter.orbLevel()"
+                        size="100%"
+                        [iconName]="presenter.orbIcon()"
+                    />
+                </div>
+
+                <div ngpImmersiveSessionStage class="flex min-w-0 flex-col items-center gap-4">
+                    @if (presenter.layout() === 'standard') {
+                        <ngp-audio-activity-orb
+                            [ariaLabel]="`Session: ${presenter.orbState()}`"
+                            [state]="presenter.orbState()"
+                            [activityLevel]="presenter.orbLevel()"
+                            [size]="208"
+                            [iconName]="presenter.orbIcon()"
+                        />
+                    }
+                    @if (presenter.phase() === 'completed') {
+                        <mosaik-text text="The session is complete. The notes are saved to the project." [wrap]="true" />
+                        <mosaik-button
+                            label="Prepare a new session"
+                            icon="redo"
+                            appearance="soft"
+                            [presenterCommand]="{ click: presenter.selectPhaseCommand }"
+                            [presenterCommandParameter]="'preflight'"
+                        />
+                    } @else if (presenter.phase() === 'connecting') {
+                        <mosaik-text text="Connecting …" [readonly]="true" />
+                    } @else {
+                        <mosaik-text text="Katherine Johnson: let us walk through the launch checklist first." [wrap]="true" />
+                    }
+                </div>
+
+                <mosaik-card ngpImmersiveSessionAside header="Agenda" content="1. Launch checklist · 2. Search rollout · 3. Capacity estimate" />
+
+                <mosaik-button
+                    ngpImmersiveSessionRailHandle
+                    label="Notes"
+                    icon="panel-right"
+                    appearance="soft"
+                    [presenterCommand]="{ click: presenter.selectRailModeCommand }"
+                    [presenterCommandParameter]="'pinned'"
+                />
+
+                <div ngpImmersiveSessionRail class="flex min-w-0 flex-col gap-3">
+                    <div class="flex min-w-0 items-center justify-between gap-2">
+                        <mosaik-text text="Notes" />
+                        <mosaik-button
+                            label="Close notes"
+                            icon="close"
+                            appearance="plain"
+                            size="small"
+                            [presenterCommand]="{ click: presenter.selectRailModeCommand }"
+                            [presenterCommandParameter]="'closed'"
+                        />
+                    </div>
+                    @for (note of presenter.notes; track note) {
+                        <mosaik-text [text]="note" [wrap]="true" [readonly]="true" />
+                    }
+                </div>
+
+                <ngp-voice-session-controls
+                    ngpImmersiveSessionFooter
+                    layout="inline"
+                    endActivation="click"
+                    [labels]="presenter.labels"
+                    [microphoneMuted]="presenter.microphoneMuted()"
+                    [paused]="presenter.paused()"
+                    [assistantSpeaking]="presenter.assistantSpeaking()"
+                    [assistantMuteIconNames]="presenter.assistantIcons"
+                    assistantStopIconName="stop"
+                    [disabled]="presenter.phase() !== 'live'"
+                    (microphoneMutedChange)="presenter.setMicrophoneMutedCommand.execute($event)"
+                    (pausedChange)="presenter.setPausedCommand.execute($event)"
+                    (assistantStopRequested)="presenter.stopAssistantCommand.execute()"
+                    (endRequested)="presenter.setOverlayOpenCommand.execute(true)"
+                />
+
+                <mosaik-text ngpImmersiveSessionCaption text="Let us walk through the launch checklist first." [wrap]="true" />
+
+                <mosaik-card ngpImmersiveSessionOverlay header="End the session?" content="The notes stay in the project; the recording is discarded.">
+                    <div class="flex min-w-0 justify-end gap-2 p-4">
+                        <mosaik-button label="Keep talking" appearance="plain" [presenterCommand]="{ click: presenter.dismissOverlayCommand }" />
+                        <mosaik-button label="End session" variant="danger" appearance="solid" [presenterCommand]="{ click: presenter.completeCommand }" />
+                    </div>
+                </mosaik-card>
+            </ngp-immersive-session-shell>
+        </div>
+    </app-demo-section>
+</app-demo-page>

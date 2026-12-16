@@ -1,0 +1,12 @@
+<ng-template #body>
+    <div class="flex min-w-0 flex-col items-center gap-4 p-4">
+        <mosaik-image class="w-full max-w-md" [src]="presenter.image.src" [alt]="presenter.image.alt" ratio="3/2" fit="contain" />
+        <mosaik-text [text]="presenter.caption" [wrap]="true" alignment="center" />
+        <mosaik-button label="Close" variant="primary" [presenterCommand]="{ click: presenter.closeCommand }" />
+    </div>
+</ng-template>
+@if (presenter.transparent) {
+    <div ngpImagePreviewDialogSurface><ng-container [ngTemplateOutlet]="body" /></div>
+} @else {
+    <ng-container [ngTemplateOutlet]="body" />
+}

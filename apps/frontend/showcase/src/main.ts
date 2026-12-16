@@ -10,14 +10,14 @@ import { ReiconAliases } from '@pixel-brewery/mosaik-elements-foundation/icons/r
 import { IconRegistry } from '@pixel-brewery/mosaik-icons';
 import { JoyTheme } from '@pixel-brewery/mosaik-themes';
 import { provideUserPreferences, withLocalStorage } from '@pixel-brewery/ngpel-core/storage';
-import { ShellComponent } from './app/ShellComponent';
+import { ShellView } from './app/ShellView';
 import { SHOWCASE_ROUTES } from './app/SHOWCASE_ROUTES';
 
 // cspell:words reicon
 IconRegistry.instance.registerSet('reicon', ReiconAliases);
 IconRegistry.instance.setDefaultSet('reicon');
 
-bootstrapApplication(ShellComponent, {
+bootstrapApplication(ShellView, {
     providers: [
         provideZonelessChangeDetection(),
         provideRouter(SHOWCASE_ROUTES, withComponentInputBinding()),

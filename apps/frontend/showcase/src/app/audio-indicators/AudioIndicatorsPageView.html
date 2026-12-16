@@ -1,0 +1,163 @@
+<app-demo-page
+    heading="Audio indicators"
+    description="Visual feedback for voice features: an activity orb for listening and speaking, and an indicator for the technical quality of the microphone signal. Both only visualize what the host supplies; this page supplies levels from controls and from a simulated signal, so no microphone is needed."
+>
+    <app-demo-section
+        heading="1. Activity orb"
+        description="Choose the state and the level. The waveform analyses a media stream while listening; without a stream, as here, its bars stay at rest and speaking or thinking show the busy crest. A real stream would need the microphone, which this page never requests."
+    >
+        <mosaik-segment appDemoControls aria-label="Activity state">
+            @for (option of presenter.states; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.orbState() === option.value"
+                    (checked)="presenter.selectOrbStateCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-slider
+            appDemoControls
+            class="w-56"
+            label="Activity level"
+            [min]="0"
+            [max]="1"
+            [step]="0.05"
+            [value]="presenter.orbLevel()"
+            (rangeValueChanged)="presenter.setOrbLevelCommand.execute($event.newValue)"
+        />
+        <mosaik-segment appDemoControls aria-label="Size">
+            @for (option of presenter.sizes; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.orbSize() === option.value"
+                    (checked)="presenter.selectOrbSizeCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Icon">
+            @for (option of presenter.icons; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.orbIcon() === option.value"
+                    (checked)="presenter.selectOrbIconCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Compact"
+            [isChecked]="presenter.compact()"
+            (checked)="presenter.setCompactCommand.execute(true)"
+            (unchecked)="presenter.setCompactCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Waveform"
+            [isChecked]="presenter.waveform()"
+            (checked)="presenter.setWaveformCommand.execute(true)"
+            (unchecked)="presenter.setWaveformCommand.execute(false)"
+        />
+        <div class="flex min-w-0 justify-center p-4">
+            <ngp-audio-activity-orb
+                [ariaLabel]="presenter.orbAriaLabel()"
+                [state]="presenter.orbState()"
+                [activityLevel]="presenter.orbLevel()"
+                [size]="presenter.orbSize()"
+                [iconName]="presenter.orbIcon()"
+                [compact]="presenter.compact()"
+                [waveformVisible]="presenter.waveform()"
+                (audioError)="presenter.reportAudioErrorCommand.execute($event.message)"
+            />
+        </div>
+        <mosaik-text [text]="presenter.audioErrorFeedback()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Signal quality"
+        description="Choose the quality the host measured. The four-bar meter and the description are optional; a settle time samples the input and shows the quality that dominated the window, so a quick change appears only once it lasts."
+    >
+        <mosaik-segment appDemoControls aria-label="Signal quality">
+            @for (option of presenter.qualities; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.quality() === option.value"
+                    (checked)="presenter.selectQualityCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Settle time">
+            @for (option of presenter.settleTimes; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.qualitySettleTime() === option.value"
+                    (checked)="presenter.selectQualitySettleTimeCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Meter"
+            [isChecked]="presenter.meter()"
+            (checked)="presenter.setMeterCommand.execute(true)"
+            (unchecked)="presenter.setMeterCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Description"
+            [isChecked]="presenter.descriptionVisible()"
+            (checked)="presenter.setDescriptionVisibleCommand.execute(true)"
+            (unchecked)="presenter.setDescriptionVisibleCommand.execute(false)"
+        />
+        <ngp-audio-signal-quality-indicator
+            [quality]="presenter.quality()"
+            [label]="presenter.qualityLabels[presenter.quality()]"
+            [description]="presenter.qualityDescription()"
+            [showMeter]="presenter.meter()"
+            [descriptionVisible]="presenter.descriptionVisible()"
+            [settleTime]="presenter.qualitySettleTime()"
+        />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Simulated signal"
+        description="A deterministic signal replaces the microphone: a short silence, speech-like movement and a loud passage that clips, repeating every 13 seconds. The orb follows the level, the indicator classifies it; a settle time calms the indicator."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Run the signal"
+            [isChecked]="presenter.simulating()"
+            (checked)="presenter.setSimulatingCommand.execute(true)"
+            (unchecked)="presenter.setSimulatingCommand.execute(false)"
+        />
+        <mosaik-segment appDemoControls aria-label="Settle time of the simulated signal">
+            @for (option of presenter.settleTimes; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.simulatedSettleTime() === option.value"
+                    (checked)="presenter.selectSimulatedSettleTimeCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <div class="flex min-w-0 flex-col items-center gap-4 p-4">
+            <ngp-audio-activity-orb
+                ariaLabel="Simulated microphone input"
+                [state]="presenter.simulating() ? 'listening' : 'idle'"
+                [activityLevel]="presenter.simulatedLevel()"
+                [size]="224"
+            />
+            <ngp-audio-signal-quality-indicator
+                [quality]="presenter.simulatedQuality()"
+                [label]="presenter.qualityLabels[presenter.simulatedQuality()]"
+                [description]="presenter.simulatedDescription()"
+                [settleTime]="presenter.simulatedSettleTime()"
+            />
+        </div>
+        <mosaik-text [text]="presenter.simulationSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

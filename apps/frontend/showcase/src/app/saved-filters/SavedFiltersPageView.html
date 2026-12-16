@@ -1,0 +1,37 @@
+<app-demo-page
+    heading="Saved filters"
+    description="The overlay in which a person names the current filter and reviews what it contains before saving it. The filter bar opens it for its current values; here it opens for sample saved filters."
+>
+    <app-demo-section
+        heading="1. Name and review a filter"
+        description="Choose Save a copy on a filter. The overlay lists the conditions and requires a name; Save closes it with the name and the values, Cancel without a result. While a name is typed, Escape or a click outside does not close it."
+    >
+        <mosaik-segment appDemoControls aria-label="Presentation">
+            @for (option of presenter.presentations; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.presentation() === option.value"
+                    (checked)="presenter.selectPresentationCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-button appDemoControls label="Remove saved copies" appearance="plain" [presenterCommand]="{ click: presenter.removeCopiesCommand }" />
+        <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+            @for (filter of presenter.filters(); track filter.id) {
+                <mosaik-card [header]="filter.name" [subHeader]="filter | appSavedFilterSummary">
+                    <div slot="actions" class="flex min-w-0 justify-end">
+                        <mosaik-button
+                            label="Save a copy"
+                            icon="save"
+                            appearance="outline"
+                            [presenterCommand]="{ click: presenter.saveCopyCommand }"
+                            [presenterCommandParameter]="filter"
+                        />
+                    </div>
+                </mosaik-card>
+            }
+        </div>
+        <mosaik-text [text]="presenter.closeReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

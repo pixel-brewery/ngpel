@@ -1,0 +1,25 @@
+<ng-template mosaikDrawerHeader>
+    <mosaik-drawer-header text="Release notes" subText="Spring release" />
+</ng-template>
+<ng-template mosaikDrawerContent>
+    <div class="flex min-w-0 flex-col gap-3 p-2">
+        <mosaik-text text="The preview of the attached screenshot sits outside the drawer, centered beside its leading edge." [wrap]="true" />
+        <mosaik-text
+            text="Narrow the window until the drawer and the preview no longer fit side by side: the preview hides. Widen it again and it comes back."
+            [readonly]="true"
+            [wrap]="true"
+        />
+    </div>
+    <mosaik-portal>
+        <div ngpDrawerExteriorPlacement class="w-[280px]">
+            <mosaik-card
+                header="Screenshot preview"
+                subHeader="settings-redesign.png"
+                content="The redesigned settings page with the new navigation on the left."
+            />
+        </div>
+    </mosaik-portal>
+</ng-template>
+<ng-template mosaikDrawerFooter>
+    <mosaik-button label="Close" appearance="outline" [presenterCommand]="{ click: presenter.closeCommand }" />
+</ng-template>

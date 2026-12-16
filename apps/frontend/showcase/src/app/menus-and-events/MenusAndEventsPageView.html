@@ -1,0 +1,135 @@
+<app-demo-page
+    heading="Menus and events"
+    description="Two directives that keep nested controls of a clickable row from interfering with the row: one stops events at a nested control, the other closes the row's menus before the row runs its own action."
+>
+    <app-demo-section
+        heading="1. Stop event propagation"
+        description="Both rows listen to click, dblclick, mousedown, mouseup, pointerdown, pointerup, keydown and keyup. Click the Delete buttons, or focus them with Tab and press Enter, Space or another key, and compare what reached each row."
+    >
+        <mosaik-segment appDemoControls aria-label="Stopped events">
+            @for (option of presenter.stopModes; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.stopMode() === option.value"
+                    (checked)="presenter.selectStopModeCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Only Enter and Space keys"
+            [isChecked]="presenter.keyFilter()"
+            (checked)="presenter.setKeyFilterCommand.execute(true)"
+            (unchecked)="presenter.setKeyFilterCommand.execute(false)"
+        />
+        <mosaik-button appDemoControls label="Clear log" icon="delete" appearance="plain" [presenterCommand]="{ click: presenter.clearLogCommand }" />
+        <div class="grid min-w-0 gap-4 md:grid-cols-2">
+            <div class="min-w-0" [appRowEvents]="presenter.plainRow" (rowEvent)="presenter.logRowEventCommand.execute($event)">
+                <mosaik-card header="Release notes" subHeader="Without the directive">
+                    <div class="flex min-w-0 items-center justify-between gap-3">
+                        <mosaik-text text="Assigned to Ada Lovelace" [readonly]="true" [truncate]="true" />
+                        <mosaik-button label="Delete" icon="trash" variant="danger" appearance="soft" />
+                    </div>
+                </mosaik-card>
+            </div>
+            <div class="min-w-0" [appRowEvents]="presenter.guardedRow" (rowEvent)="presenter.logRowEventCommand.execute($event)">
+                <mosaik-card header="Search ranking" [subHeader]="presenter.guardedDescription()">
+                    <div class="flex min-w-0 items-center justify-between gap-3">
+                        <mosaik-text text="Assigned to Grace Hopper" [readonly]="true" [truncate]="true" />
+                        @if (presenter.stopMode() === presenter.allEvents && !presenter.keyFilter()) {
+                            <mosaik-button ngpStopEventPropagation label="Delete" icon="trash" variant="danger" appearance="soft" />
+                        } @else {
+                            <mosaik-button
+                                label="Delete"
+                                icon="trash"
+                                variant="danger"
+                                appearance="soft"
+                                [ngpStopEventPropagation]="presenter.stoppedEvents()"
+                                [ngpStopEventPropagationKeys]="presenter.stoppedKeys()"
+                            />
+                        }
+                    </div>
+                </mosaik-card>
+            </div>
+        </div>
+        <mosaik-text [text]="presenter.eventSummary()" [wrap]="true" />
+        @if (presenter.eventLog().length === 0) {
+            <mosaik-empty-state icon="list-bullet" header="Nothing reached a row yet" content="Interact with a row or its Delete button." />
+        } @else {
+            <div class="flex min-w-0 flex-col gap-1">
+                @for (entry of presenter.eventLog(); track entry) {
+                    <mosaik-text [text]="entry" [readonly]="true" [truncate]="true" />
+                }
+            </div>
+        }
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Close descendant menus"
+        description="Start the countdown, then open a menu in each row. When the countdown ends, both rows run their primary action; only the guarded row calls close() on its directive first, so its open menus close while the menus of the plain row stay open over the changed row."
+    >
+        <mosaik-button appDemoControls icon="clock" [label]="presenter.countdownLabel()" [presenterCommand]="{ click: presenter.startCountdownCommand }" />
+        <div class="grid min-w-0 gap-4 md:grid-cols-2">
+            <mosaik-card header="Onboarding tour" [subHeader]="`Without the directive · ${presenter.plainRowState()}`">
+                <div class="flex min-w-0 flex-wrap items-center gap-2">
+                    <mosaik-dropdown-button label="Move to" icon="folder" appearance="soft">
+                        <mosaik-menu>
+                            @for (column of presenter.columns; track column) {
+                                <mosaik-menu-item
+                                    [label]="column"
+                                    (activated)="presenter.chooseMenuItemCommand.execute({ row: presenter.plainRow, item: `Move to ${column}` })"
+                                />
+                            }
+                        </mosaik-menu>
+                    </mosaik-dropdown-button>
+                    <mosaik-dropdown-button label="More" icon="more" appearance="plain">
+                        <mosaik-menu>
+                            <mosaik-menu-item
+                                label="Rename"
+                                icon="edit"
+                                (activated)="presenter.chooseMenuItemCommand.execute({ row: presenter.plainRow, item: 'Rename' })"
+                            />
+                            <mosaik-menu-item
+                                label="Copy link"
+                                icon="link"
+                                (activated)="presenter.chooseMenuItemCommand.execute({ row: presenter.plainRow, item: 'Copy link' })"
+                            />
+                        </mosaik-menu>
+                    </mosaik-dropdown-button>
+                </div>
+            </mosaik-card>
+            <div class="min-w-0" ngpCloseDescendantMenus [appCloseMenusOnChange]="presenter.guardedOpenings()">
+                <mosaik-card header="Export to CSV" [subHeader]="`With ngpCloseDescendantMenus · ${presenter.guardedRowState()}`">
+                    <div class="flex min-w-0 flex-wrap items-center gap-2">
+                        <mosaik-dropdown-button label="Move to" icon="folder" appearance="soft">
+                            <mosaik-menu>
+                                @for (column of presenter.columns; track column) {
+                                    <mosaik-menu-item
+                                        [label]="column"
+                                        (activated)="presenter.chooseMenuItemCommand.execute({ row: presenter.guardedRow, item: `Move to ${column}` })"
+                                    />
+                                }
+                            </mosaik-menu>
+                        </mosaik-dropdown-button>
+                        <mosaik-dropdown-button label="More" icon="more" appearance="plain">
+                            <mosaik-menu>
+                                <mosaik-menu-item
+                                    label="Rename"
+                                    icon="edit"
+                                    (activated)="presenter.chooseMenuItemCommand.execute({ row: presenter.guardedRow, item: 'Rename' })"
+                                />
+                                <mosaik-menu-item
+                                    label="Copy link"
+                                    icon="link"
+                                    (activated)="presenter.chooseMenuItemCommand.execute({ row: presenter.guardedRow, item: 'Copy link' })"
+                                />
+                            </mosaik-menu>
+                        </mosaik-dropdown-button>
+                    </div>
+                </mosaik-card>
+            </div>
+        </div>
+        <mosaik-text [text]="presenter.menuReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

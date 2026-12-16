@@ -1,0 +1,215 @@
+<app-demo-page
+    heading="Commands"
+    description="WPF-style commands: an action paired with a reactive canExecute gate. [presenterCommand] binds them to the events of a host element and disables a click host whose command cannot run. Every execution lands in the log of the last section."
+>
+    <app-demo-section
+        heading="1. Synchronous commands"
+        description="Add comment always runs. Approve runs only while its gate is open; with the gate closed, the directive disables the button. The own [disabled] binding applies as well: the button is disabled while either is true."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Approval allowed"
+            [isChecked]="presenter.approvalAllowed()"
+            (checked)="presenter.setApprovalAllowedCommand.execute(true)"
+            (unchecked)="presenter.setApprovalAllowedCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Disabled by binding"
+            [isChecked]="presenter.approveDisabled()"
+            (checked)="presenter.setApproveDisabledCommand.execute(true)"
+            (unchecked)="presenter.setApproveDisabledCommand.execute(false)"
+        />
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
+            <mosaik-button label="Add comment" icon="chat" [presenterCommand]="{ click: presenter.addCommentCommand }" />
+            <mosaik-button
+                label="Approve"
+                icon="checkmark"
+                variant="success"
+                [presenterCommand]="{ click: presenter.approveCommand }"
+                [disabled]="presenter.approveDisabled()"
+            />
+            <mosaik-chip size="small" appearance="soft" [label]="`Comments: ${presenter.comments()}`" />
+            <mosaik-chip
+                size="small"
+                appearance="soft"
+                [label]="`approve.canExecute(): ${presenter.approveCommand.canExecute()}`"
+                [variant]="presenter.approveCommand.canExecute() ? 'success' : 'neutral'"
+            />
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Asynchronous commands"
+        description="Sync now takes 1.5 seconds and succeeds; Upload takes a second and fails. While a command runs it cannot run again, so the directive disables its button and the button shows its busy state. Both commands report to one loading ref. A fire-and-forget command consumes its failure silently."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Syncing allowed"
+            [isChecked]="presenter.syncAllowed()"
+            (checked)="presenter.setSyncAllowedCommand.execute(true)"
+            (unchecked)="presenter.setSyncAllowedCommand.execute(false)"
+        />
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
+            <mosaik-button
+                label="Sync now"
+                icon="redo"
+                variant="primary"
+                [presenterCommand]="{ click: presenter.syncCommand }"
+                [isBusy]="presenter.syncCommand.isExecuting()"
+            />
+            <mosaik-button
+                label="Upload"
+                icon="upload"
+                [presenterCommand]="{ click: presenter.uploadCommand }"
+                [isBusy]="presenter.uploadCommand.isExecuting()"
+            />
+            <mosaik-chip
+                size="small"
+                appearance="soft"
+                [label]="presenter.runningOperations() === 0 ? 'Loading ref: idle' : `Loading ref: ${presenter.runningOperations()} running`"
+                [variant]="presenter.runningOperations() === 0 ? 'neutral' : 'info'"
+            />
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Result and error"
+        description="Generate report keeps the outcome of its last run: a result, or an error when the run fails. onAsyncAwaitResult reports every new result to the log."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Fail the next run"
+            [isChecked]="presenter.failReport()"
+            (checked)="presenter.setFailReportCommand.execute(true)"
+            (unchecked)="presenter.setFailReportCommand.execute(false)"
+        />
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
+            <mosaik-button
+                label="Generate report"
+                icon="file-text"
+                variant="primary"
+                [presenterCommand]="{ click: presenter.generateReportCommand }"
+                [isBusy]="presenter.generateReportCommand.isExecuting()"
+            />
+        </div>
+        <mosaik-text [text]="presenter.reportOutcome()" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="4. Events, parameters and propagation"
+        description="The switch binds two custom events to two commands. The priority buttons share one command with a fixed presenterCommandParameter each. Archive derives its parameter from the click: hold Shift to delete permanently. The last button lets you switch preventDefault and stopPropagation and shows what reached the surrounding container."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Stop propagation"
+            [isChecked]="presenter.stopPropagation()"
+            (checked)="presenter.setStopPropagationCommand.execute(true)"
+            (unchecked)="presenter.setStopPropagationCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Prevent default"
+            [isChecked]="presenter.preventDefault()"
+            (checked)="presenter.setPreventDefaultCommand.execute(true)"
+            (unchecked)="presenter.setPreventDefaultCommand.execute(false)"
+        />
+        <div class="flex min-w-0 flex-col gap-4">
+            <mosaik-toggle-switch
+                label="Notify me about changes"
+                [isChecked]="presenter.notifications()"
+                [presenterCommand]="{ checked: presenter.enableNotificationsCommand, unchecked: presenter.disableNotificationsCommand }"
+                [presenterCommandPreventDefault]="false"
+            />
+            <div class="flex min-w-0 flex-wrap items-center gap-3">
+                @for (level of presenter.priorities; track level) {
+                    <mosaik-button
+                        [label]="level"
+                        [appearance]="presenter.priority() === level ? 'solid' : 'outline'"
+                        [presenterCommand]="{ click: presenter.setPriorityCommand }"
+                        [presenterCommandParameter]="level"
+                    />
+                }
+                <mosaik-button
+                    label="Archive"
+                    icon="folder"
+                    variant="warning"
+                    [presenterCommand]="{ click: presenter.archiveCommand }"
+                    appShiftKeyOfEvent
+                    #shiftKeyOfEvent="appShiftKeyOfEvent"
+                    [presenterCommandParameterFromEvent]="shiftKeyOfEvent.read"
+                />
+            </div>
+            <div class="min-w-0" appContainerClicks (containerClick)="presenter.logContainerClickCommand.execute($event)">
+                <mosaik-card header="Surrounding container" subHeader="Listens to click">
+                    <mosaik-button
+                        label="Ping"
+                        icon="send"
+                        [presenterCommand]="{ click: presenter.pingCommand }"
+                        [presenterCommandStopPropagation]="presenter.stopPropagation()"
+                        [presenterCommandPreventDefault]="presenter.preventDefault()"
+                    />
+                </mosaik-card>
+            </div>
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="5. Composite command"
+        description="Save all runs every registered child in order. It can run only while the form is valid, at least one child is registered and every registered child can run: while Save attachments is busy or Notify team is not allowed, Save all is disabled too."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Form valid"
+            [isChecked]="presenter.formValid()"
+            (checked)="presenter.setFormValidCommand.execute(true)"
+            (unchecked)="presenter.setFormValidCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Notify team allowed"
+            [isChecked]="presenter.notifyAllowed()"
+            (checked)="presenter.setNotifyAllowedCommand.execute(true)"
+            (unchecked)="presenter.setNotifyAllowedCommand.execute(false)"
+        />
+        @for (child of presenter.children; track child.label) {
+            <mosaik-toggle-switch
+                appDemoControls
+                [label]="`Register ${child.label}`"
+                [isChecked]="presenter.registered().includes(child.label)"
+                (checked)="presenter.registerChildCommand.execute(child)"
+                (unchecked)="presenter.unregisterChildCommand.execute(child)"
+            />
+        }
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
+            <mosaik-button label="Save all" icon="save" variant="primary" [presenterCommand]="{ click: presenter.saveAllCommand }" />
+            <mosaik-button
+                label="Save attachments"
+                icon="attach"
+                appearance="outline"
+                [presenterCommand]="{ click: presenter.saveAttachmentsCommand }"
+                [isBusy]="presenter.saveAttachmentsCommand.isExecuting()"
+            />
+            <mosaik-chip size="small" appearance="soft" [label]="`Registered: ${presenter.saveAllCommand.count()}`" />
+            <mosaik-chip
+                size="small"
+                appearance="soft"
+                [label]="`saveAll.canExecute(): ${presenter.saveAllCommand.canExecute()}`"
+                [variant]="presenter.saveAllCommand.canExecute() ? 'success' : 'neutral'"
+            />
+        </div>
+    </app-demo-section>
+
+    <app-demo-section heading="6. Execution log" description="The newest execution first.">
+        <mosaik-button appDemoControls label="Clear log" icon="delete" appearance="plain" [presenterCommand]="{ click: presenter.clearLogCommand }" />
+        @if (presenter.log().length === 0) {
+            <mosaik-empty-state icon="list-task" header="Nothing executed yet" content="Run a command above." />
+        } @else {
+            <div class="flex min-w-0 flex-col gap-1">
+                @for (entry of presenter.log(); track entry) {
+                    <mosaik-text [text]="entry" [readonly]="true" [wrap]="true" />
+                }
+            </div>
+        }
+    </app-demo-section>
+</app-demo-page>

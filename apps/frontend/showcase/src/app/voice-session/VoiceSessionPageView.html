@@ -1,0 +1,239 @@
+<app-demo-page
+    heading="Voice session"
+    description="Controls for a long-running voice conversation and the bridge that dictates into a prompt box. The controls never change audio themselves: they request a transition and wait for the host to update their inputs."
+>
+    <app-demo-section
+        heading="1. Session states"
+        description="Each toggle sets one input. Pressing a control requests the opposite state; this page grants every request, so the toggles follow. Hold the end action to end the session: the page answers after 1.5 seconds."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Microphone muted"
+            [isChecked]="presenter.microphoneMuted()"
+            (checked)="presenter.setMicrophoneMutedCommand.execute(true)"
+            (unchecked)="presenter.setMicrophoneMutedCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Paused"
+            [isChecked]="presenter.paused()"
+            (checked)="presenter.setPausedCommand.execute(true)"
+            (unchecked)="presenter.setPausedCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Assistant speaking"
+            [isChecked]="presenter.assistantSpeaking()"
+            (checked)="presenter.setAssistantSpeakingCommand.execute(true)"
+            (unchecked)="presenter.setAssistantSpeakingCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Assistant muted"
+            [isChecked]="presenter.assistantMuted()"
+            (checked)="presenter.setAssistantMutedCommand.execute(true)"
+            (unchecked)="presenter.setAssistantMutedCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Disabled"
+            [isChecked]="presenter.disabled()"
+            (checked)="presenter.setDisabledCommand.execute(true)"
+            (unchecked)="presenter.setDisabledCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="End busy"
+            [isChecked]="presenter.endBusy()"
+            (checked)="presenter.setEndBusyCommand.execute(true)"
+            (unchecked)="presenter.setEndBusyCommand.execute(false)"
+        />
+        <mosaik-card class="w-full max-w-xl">
+            <div class="flex min-w-0 flex-col items-center gap-4 p-6">
+                <ngp-audio-activity-orb
+                    [ariaLabel]="`Voice session: ${presenter.orbState()}`"
+                    [state]="presenter.orbState()"
+                    [activityLevel]="presenter.orbLevel()"
+                    [size]="176"
+                    [iconName]="presenter.orbIcon()"
+                />
+                @if (presenter.ended()) {
+                    <mosaik-text text="The session has ended." [readonly]="true" />
+                    <mosaik-button label="Start a new session" icon="play" appearance="soft" [presenterCommand]="{ click: presenter.restartCommand }" />
+                } @else {
+                    <ngp-voice-session-controls
+                        [labels]="presenter.labels"
+                        [microphoneMuted]="presenter.microphoneMuted()"
+                        [paused]="presenter.paused()"
+                        [assistantSpeaking]="presenter.assistantSpeaking()"
+                        [assistantMuted]="presenter.assistantMuted()"
+                        [disabled]="presenter.disabled()"
+                        [endBusy]="presenter.endBusy()"
+                        [assistantMuteIconNames]="presenter.assistantIcons"
+                        assistantStopIconName="stop"
+                        (microphoneMutedChange)="presenter.requestMicrophoneMutedCommand.execute($event)"
+                        (pausedChange)="presenter.requestPausedCommand.execute($event)"
+                        (assistantMutedChange)="presenter.requestAssistantMutedCommand.execute($event)"
+                        (assistantStopRequested)="presenter.stopAssistantCommand.execute()"
+                        (endRequested)="presenter.endCommand.execute()"
+                    />
+                }
+            </div>
+        </mosaik-card>
+        <mosaik-text [text]="presenter.lastRequest()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Presentation"
+        description="The same session in another presentation: a self-contained panel or inline controls for an existing toolbar, compact sizes, a click instead of a hold to end, optional pause, end and assistant actions, and a slot for the host's own secondary actions. Assistant audio availability keeps the stop action mounted between answers."
+    >
+        <mosaik-segment appDemoControls aria-label="Layout">
+            @for (option of presenter.layouts; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.layout() === option.value"
+                    (checked)="presenter.selectLayoutCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="End activation">
+            @for (option of presenter.endActivations; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.endActivation() === option.value"
+                    (checked)="presenter.selectEndActivationCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Assistant audio">
+            @for (option of presenter.availabilities; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.availability() === option.value"
+                    (checked)="presenter.selectAvailabilityCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Inactive variant">
+            @for (option of presenter.inactiveVariants; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.inactiveVariant() === option.value"
+                    (checked)="presenter.selectInactiveVariantCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Compact"
+            [isChecked]="presenter.compact()"
+            (checked)="presenter.setCompactCommand.execute(true)"
+            (unchecked)="presenter.setCompactCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Can pause"
+            [isChecked]="presenter.canPause()"
+            (checked)="presenter.setCanPauseCommand.execute(true)"
+            (unchecked)="presenter.setCanPauseCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Can end"
+            [isChecked]="presenter.canEnd()"
+            (checked)="presenter.setCanEndCommand.execute(true)"
+            (unchecked)="presenter.setCanEndCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Assistant actions"
+            [isChecked]="presenter.showAssistantControl()"
+            (checked)="presenter.setShowAssistantControlCommand.execute(true)"
+            (unchecked)="presenter.setShowAssistantControlCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Secondary action"
+            [isChecked]="presenter.secondaryAction()"
+            (checked)="presenter.setSecondaryActionCommand.execute(true)"
+            (unchecked)="presenter.setSecondaryActionCommand.execute(false)"
+        />
+        <div class="flex min-w-0 justify-center p-4">
+            <ngp-voice-session-controls
+                [labels]="presenter.labels"
+                [layout]="presenter.layout()"
+                [compact]="presenter.compact()"
+                [endActivation]="presenter.endActivation()"
+                [canPause]="presenter.canPause()"
+                [canEnd]="presenter.canEnd()"
+                [showAssistantControl]="presenter.showAssistantControl()"
+                [assistantAudioAvailable]="presenter.assistantAudioAvailable()"
+                [inactiveVariant]="presenter.inactiveVariant()"
+                [microphoneMuted]="presenter.microphoneMuted()"
+                [paused]="presenter.paused()"
+                [assistantSpeaking]="presenter.assistantSpeaking()"
+                [assistantMuted]="presenter.assistantMuted()"
+                [disabled]="presenter.disabled() || presenter.ended()"
+                [endBusy]="presenter.endBusy()"
+                [assistantMuteIconNames]="presenter.assistantIcons"
+                assistantStopIconName="stop"
+                (microphoneMutedChange)="presenter.requestMicrophoneMutedCommand.execute($event)"
+                (pausedChange)="presenter.requestPausedCommand.execute($event)"
+                (assistantMutedChange)="presenter.requestAssistantMutedCommand.execute($event)"
+                (assistantStopRequested)="presenter.stopAssistantCommand.execute()"
+                (endRequested)="presenter.endCommand.execute()"
+            >
+                @if (presenter.secondaryAction()) {
+                    <mosaik-button
+                        ngpVoiceSessionControlsSecondary
+                        label="Captions"
+                        icon="text"
+                        appearance="plain"
+                        [presenterCommand]="{ click: presenter.runSecondaryActionCommand }"
+                        [presenterCommandStopPropagation]="false"
+                    />
+                }
+            </ngp-voice-session-controls>
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Dictation into a prompt box"
+        description="The recorder tool of the prompt box records through the audio recorder of ngpel-core and appends the transcript to the prompt. This needs a real microphone: the browser asks for permission only when you press record, never when the page loads. Transcription uses the browser's speech recognition. The chips show the recorder state the directive exposes."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Recording enabled"
+            [isChecked]="presenter.recorderEnabled()"
+            (checked)="presenter.setRecorderEnabledCommand.execute(true)"
+            (unchecked)="presenter.setRecorderEnabledCommand.execute(false)"
+        />
+        <mosaik-prompt-box
+            class="w-full max-w-xl"
+            placeholder="Dictate or type a note about the Spring release"
+            [minRows]="3"
+            [maxRows]="8"
+            [showSubmitButton]="true"
+            (promptSubmitted)="presenter.reportPromptCommand.execute($event)"
+        >
+            <mosaik-prompt-box-voice-recorder-tool
+                ngpVoiceRecorder
+                #recorder="ngpVoiceRecorder"
+                [ngpVoiceRecorderEnabled]="presenter.recorderEnabled()"
+                (ngpVoiceRecorderTranscribed)="presenter.reportTranscriptCommand.execute($event)"
+                (ngpVoiceRecorderFailed)="presenter.reportRecorderFailureCommand.execute($event)"
+            />
+        </mosaik-prompt-box>
+        <div class="flex min-w-0 flex-wrap gap-2">
+            <mosaik-chip label="Acquiring" size="small" appearance="soft" [variant]="recorder.isAcquiring() ? 'info' : 'neutral'" />
+            <mosaik-chip label="Recording" size="small" appearance="soft" [variant]="recorder.isRecording() ? 'danger' : 'neutral'" />
+            <mosaik-chip label="Transcribing" size="small" appearance="soft" [variant]="recorder.isTranscribing() ? 'highlight' : 'neutral'" />
+            <mosaik-chip label="Active" size="small" appearance="soft" [variant]="recorder.isActive() ? 'success' : 'neutral'" />
+        </div>
+        <mosaik-text [text]="presenter.recorderFeedback()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

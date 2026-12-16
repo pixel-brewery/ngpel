@@ -1,0 +1,138 @@
+<app-demo-page
+    heading="Floating and placement"
+    description="Building blocks that position surfaces above the page: a movable floating panel, the space reservations a floating surface keeps clear of, and content placed outside an open drawer. This page keeps its own reservation registry."
+>
+    <app-demo-section
+        heading="1. Floating host"
+        description="Show the panel, drag it by its header and resize it from its lower right corner. The page owns the position and applies every positionChange; the minimum size limits resizing."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Show panel"
+            [isChecked]="presenter.hostVisible()"
+            (checked)="presenter.setHostVisibleCommand.execute(true)"
+            (unchecked)="presenter.setHostVisibleCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Resizable"
+            [isChecked]="presenter.resizable()"
+            (checked)="presenter.setResizableCommand.execute(true)"
+            (unchecked)="presenter.setResizableCommand.execute(false)"
+        />
+        <mosaik-segment appDemoControls aria-label="Minimum size">
+            @for (option of presenter.minimumSizes; track option.label) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.label"
+                    [isChecked]="presenter.minimumSize() === option"
+                    (checked)="presenter.selectMinimumSizeCommand.execute(option)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-button appDemoControls label="Reset position" appearance="outline" icon="undo" [presenterCommand]="{ click: presenter.resetPositionCommand }" />
+        @if (presenter.hostVisible()) {
+            <ngp-floating-host
+                [position]="presenter.position()"
+                [minWidth]="presenter.minimumSize().width"
+                [minHeight]="presenter.minimumSize().height"
+                [resizable]="presenter.resizable()"
+                (positionChange)="presenter.changePositionCommand.execute($event)"
+            >
+                <div floatingHostHeader class="flex min-w-0 flex-1 items-center justify-between gap-2">
+                    <mosaik-text text="Meeting notes" [truncate]="true" />
+                    <mosaik-button
+                        appearance="plain"
+                        size="small"
+                        icon="close"
+                        aria-label="Close panel"
+                        [presenterCommand]="{ click: presenter.closePanelCommand }"
+                        [presenterCommandPreventDefault]="false"
+                        [presenterCommandStopPropagation]="false"
+                    />
+                </div>
+                <div class="flex min-w-0 flex-col gap-3 p-4">
+                    <mosaik-text text="Spring release sync" [wrap]="true" />
+                    <mosaik-text text="Katherine Johnson confirmed the freeze date." [readonly]="true" [wrap]="true" />
+                    <mosaik-text text="Alan Turing shares the export measurements on Thursday." [readonly]="true" [wrap]="true" />
+                    <mosaik-text [text]="presenter.positionText()" [readonly]="true" [wrap]="true" />
+                </div>
+            </ngp-floating-host>
+        }
+        <mosaik-text [text]="presenter.positionReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Viewport clearance"
+        description="The floating badge in the lower right corner keeps clear of every reservation. Open the side panel or the dock: each reserves the distance from its leading edge to its viewport edge. Collapsing the panel keeps it mounted but releases its space; dense content hides the floating badge altogether."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Floating badge"
+            [isChecked]="presenter.surfaceVisible()"
+            (checked)="presenter.setSurfaceVisibleCommand.execute(true)"
+            (unchecked)="presenter.setSurfaceVisibleCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Side panel"
+            [isChecked]="presenter.panelVisible()"
+            (checked)="presenter.setPanelVisibleCommand.execute(true)"
+            (unchecked)="presenter.setPanelVisibleCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Panel collapsed"
+            [isChecked]="presenter.panelCollapsed()"
+            (checked)="presenter.setPanelCollapsedCommand.execute(true)"
+            (unchecked)="presenter.setPanelCollapsedCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Dock"
+            [isChecked]="presenter.dockVisible()"
+            (checked)="presenter.setDockVisibleCommand.execute(true)"
+            (unchecked)="presenter.setDockVisibleCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Dense content"
+            [isChecked]="presenter.denseContent()"
+            (checked)="presenter.setDenseContentCommand.execute(true)"
+            (unchecked)="presenter.setDenseContentCommand.execute(false)"
+        />
+        <mosaik-text [text]="presenter.clearanceReport()" [readonly]="true" [wrap]="true" />
+        @if (presenter.panelVisible()) {
+            <div class="fixed top-24 right-4 bottom-24 z-10 w-[280px]" ngpViewportClearance="right" [ngpViewportClearanceDisabled]="presenter.panelCollapsed()">
+                <mosaik-card
+                    class="block h-full"
+                    header="Side panel"
+                    subHeader="Reserves the right edge"
+                    [content]="
+                        presenter.panelCollapsed()
+                            ? 'Collapsed: the space is released while the panel stays mounted.'
+                            : 'Open: the floating badge moves to its left.'
+                    "
+                />
+            </div>
+        }
+        @if (presenter.dockVisible()) {
+            <div class="fixed inset-x-0 bottom-4 z-10 mx-auto w-[min(480px,90vw)]" ngpViewportClearance="bottom">
+                <mosaik-card header="Session dock" content="Reserves the bottom edge: the floating badge moves above it." />
+            </div>
+        }
+        @if (presenter.surfaceVisible() && !presenter.clearanceBlocked()) {
+            <div class="fixed z-20" [style.right.px]="presenter.surfaceRight()" [style.bottom.px]="presenter.surfaceBottom()">
+                <mosaik-button variant="primary" icon="sparkle" label="Assistant" [presenterCommand]="{ click: presenter.clickAssistantCommand }" />
+            </div>
+        }
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Drawer exterior placement"
+        description="Open the drawer: a preview card appears outside it, vertically centered beside the drawer's leading edge, and follows the drawer while it slides in. When the drawer and the preview do not fit side by side, the preview hides."
+    >
+        <mosaik-button appDemoControls label="Open drawer" icon="panel-right" [presenterCommand]="{ click: presenter.openDrawerCommand }" />
+        <mosaik-text [text]="presenter.drawerReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

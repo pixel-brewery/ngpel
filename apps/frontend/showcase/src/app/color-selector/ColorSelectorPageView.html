@@ -1,0 +1,166 @@
+<app-demo-page
+    heading="Color selector"
+    description="Choosing a color from a palette, from Mosaik's color editor or from anywhere on the screen. Picking from the screen needs the EyeDropper API, which only some desktop browsers offer."
+>
+    <app-demo-section
+        heading="1. Palette, eye dropper and states"
+        description="Click a swatch to select it. A value outside the palette is marked below the eye dropper action; Set a custom color shows that marker."
+    >
+        <mosaik-segment appDemoControls aria-label="Palette">
+            @for (option of presenter.palettes; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.paletteKind() === option.value"
+                    (checked)="presenter.selectPaletteCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Disabled"
+            [isChecked]="presenter.disabled()"
+            (checked)="presenter.setDisabledCommand.execute(true)"
+            (unchecked)="presenter.setDisabledCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Read-only"
+            [isChecked]="presenter.readonly()"
+            (checked)="presenter.setReadonlyCommand.execute(true)"
+            (unchecked)="presenter.setReadonlyCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Eye dropper"
+            [isChecked]="presenter.showEyeDropper()"
+            (checked)="presenter.setShowEyeDropperCommand.execute(true)"
+            (unchecked)="presenter.setShowEyeDropperCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Hue wheel icon"
+            [isChecked]="presenter.hueWheel()"
+            (checked)="presenter.setHueWheelCommand.execute(true)"
+            (unchecked)="presenter.setHueWheelCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Label and hint"
+            [isChecked]="presenter.labelled()"
+            (checked)="presenter.setLabelledCommand.execute(true)"
+            (unchecked)="presenter.setLabelledCommand.execute(false)"
+        />
+        <mosaik-button appDemoControls label="Set a custom color" appearance="outline" [presenterCommand]="{ click: presenter.setCustomColorCommand }" />
+        <mosaik-button appDemoControls label="Clear" appearance="plain" [presenterCommand]="{ click: presenter.clearSelectedColorCommand }" />
+        <ngp-color-selector
+            class="max-w-md"
+            eyeDropperLabel="Pick a color from the screen"
+            [value]="presenter.selectedColor()"
+            (valueChange)="presenter.changeSelectedColorCommand.execute($event)"
+            [colorPalette]="presenter.palette()"
+            [disabled]="presenter.disabled()"
+            [readonly]="presenter.readonly()"
+            [showEyeDropper]="presenter.showEyeDropper()"
+            [eyeDropperIcon]="presenter.hueWheel() ? 'hue-wheel' : 'eye-dropper'"
+            [label]="presenter.labelled() ? 'Label color' : ''"
+            [hint]="presenter.labelled() ? 'The color marks every issue with this label.' : ''"
+            (colorSelected)="presenter.reportSelectedColorCommand.execute($event.color)"
+        />
+        <div class="flex min-w-0 items-center gap-3">
+            <mosaik-color-swatch [value]="presenter.selectedColor() ?? ''" />
+            <mosaik-text [text]="presenter.selectionReport()" [readonly]="true" [wrap]="true" />
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Signal Forms field"
+        description="Bound through formField, the selector writes the chosen color into the field and follows a value the form sets."
+    >
+        <mosaik-button appDemoControls label="Reset the field" appearance="outline" [presenterCommand]="{ click: presenter.resetAccentCommand }" />
+        <ngp-color-selector class="max-w-md" label="Accent color" [showEyeDropper]="false" [formField]="presenter.themeForm.accent" />
+        <mosaik-text [text]="`Field value: ${presenter.themeForm.accent().value()}`" [readonly]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="3. Color picker button"
+        description="Opens Mosaik's color editor and reports an opaque six-digit color. The theme spectrum uses the theme colors on the trigger, the hue wheel the full spectrum."
+    >
+        <mosaik-segment appDemoControls aria-label="Trigger spectrum">
+            @for (option of presenter.spectra; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.spectrum() === option.value"
+                    (checked)="presenter.selectSpectrumCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Show inputs"
+            [isChecked]="presenter.showInputs()"
+            (checked)="presenter.setShowInputsCommand.execute(true)"
+            (unchecked)="presenter.setShowInputsCommand.execute(false)"
+        />
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Disabled"
+            [isChecked]="presenter.pickerDisabled()"
+            (checked)="presenter.setPickerDisabledCommand.execute(true)"
+            (unchecked)="presenter.setPickerDisabledCommand.execute(false)"
+        />
+        <mosaik-button appDemoControls label="Clear" appearance="plain" [presenterCommand]="{ click: presenter.clearPickedColorCommand }" />
+        <div class="flex min-w-0 items-center gap-3">
+            <ngp-color-picker-button
+                label="Choose custom color"
+                [value]="presenter.pickedColor()"
+                [fallbackColor]="presenter.fallbackColor"
+                [spectrum]="presenter.spectrum()"
+                [showInputs]="presenter.showInputs()"
+                [disabled]="presenter.pickerDisabled()"
+                (colorChange)="presenter.changePickedColorCommand.execute($event)"
+            />
+            <mosaik-color-swatch [value]="presenter.pickedColor() ?? ''" />
+            <mosaik-text [text]="presenter.pickerReport()" [readonly]="true" [wrap]="true" />
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="4. Eye dropper on any button"
+        description="ngpEyeDropper opens the browser's color picker for the screen. It reports the color, a cancel, a missing browser capability or a refusal."
+    >
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Disabled"
+            [isChecked]="presenter.dropperDisabled()"
+            (checked)="presenter.setDropperDisabledCommand.execute(true)"
+            (unchecked)="presenter.setDropperDisabledCommand.execute(false)"
+        />
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
+            <mosaik-button
+                #dropper="eyeDropper"
+                ngpEyeDropper
+                label="Pick from the screen"
+                icon="eye-dropper"
+                [disabled]="presenter.dropperDisabled()"
+                (colorChange)="presenter.dropColorCommand.execute($event.color)"
+                (canceled)="presenter.cancelDropperCommand.execute()"
+                (unsupported)="presenter.reportUnsupportedCommand.execute()"
+                (failed)="presenter.reportDropperFailureCommand.execute($event)"
+            />
+            <mosaik-color-swatch [value]="presenter.droppedColor() ?? ''" />
+        </div>
+        <mosaik-text
+            [text]="
+                dropper.isSupported()
+                    ? 'This browser supports the EyeDropper API.'
+                    : 'This browser has no EyeDropper API: a click reports unsupported and failed.'
+            "
+            [readonly]="true"
+            [wrap]="true"
+        />
+        <mosaik-text [text]="dropper.isOpen() ? 'The picker is open.' : presenter.dropperReport()" [readonly]="true" [wrap]="true" />
+        <mosaik-text [text]="`unsupported reported ${presenter.unsupportedCount()} times.`" [readonly]="true" />
+    </app-demo-section>
+</app-demo-page>

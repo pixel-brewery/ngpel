@@ -1,0 +1,115 @@
+<app-demo-page
+    heading="Form errors"
+    description="Taking people to the field that needs them: the first invalid control of a Signal Forms form after a submit, or any field a host names by key, for example after the server rejected a value."
+>
+    <app-demo-section
+        heading="1. Reveal the first invalid field"
+        description="The shipping form scrolls inside its own region. Submit the form, or save from the toolbar outside it: the invalid fields show their errors and the first one scrolls into view and receives focus. Fill in everything but the postcode to see it jump to the middle."
+    >
+        <mosaik-button
+            appDemoControls
+            label="Fill in all but the postcode"
+            appearance="outline"
+            [presenterCommand]="{ click: presenter.fillShippingCommand }"
+            [presenterCommandParameter]="false"
+        />
+        <mosaik-button
+            appDemoControls
+            label="Fill in everything"
+            appearance="outline"
+            [presenterCommand]="{ click: presenter.fillShippingCommand }"
+            [presenterCommandParameter]="true"
+        />
+        <mosaik-button appDemoControls label="Clear" appearance="plain" [presenterCommand]="{ click: presenter.clearShippingCommand }" />
+        <form class="flex min-w-0 flex-col gap-4" [formRoot]="presenter.shippingForm" [ngpScrollToError]="presenter.shippingForm()">
+            <div class="flex h-80 max-w-lg min-w-0 flex-col gap-4 overflow-y-auto p-1">
+                @for (field of presenter.shippingFields; track field.key) {
+                    <mosaik-form-field [fieldState]="presenter.shippingForm[field.key]()">
+                        <mosaik-textbox
+                            [formField]="presenter.shippingForm[field.key]"
+                            [label]="field.label"
+                            [required]="field.required"
+                            [multiline]="field.multiline"
+                            [multilineRows]="3"
+                        />
+                    </mosaik-form-field>
+                }
+            </div>
+            <div class="flex min-w-0 flex-wrap items-center gap-3">
+                <mosaik-button type="submit" label="Submit the form" appearance="solid" variant="primary" />
+            </div>
+        </form>
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
+            <mosaik-text text="Toolbar outside the form:" [readonly]="true" />
+            <mosaik-button
+                label="Save from the toolbar"
+                icon="save"
+                appearance="outline"
+                [ngpScrollToErrorTrigger]="presenter.shippingForm()"
+                [presenterCommand]="{ click: presenter.saveFromToolbarCommand }"
+            />
+        </div>
+        <mosaik-text [text]="presenter.saveReport()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Focus a field by key"
+        description="Pretend the server rejected a value: choose a field and press Focus. The field shows the message, scrolls into view and receives focus. The billing contact exists only while its switch is on; without it the request falls back to the summary line at the top."
+    >
+        <mosaik-segment appDemoControls aria-label="Field">
+            @for (option of presenter.focusOptions; track option.key) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.key"
+                    [isChecked]="presenter.selectedKey() === option.key"
+                    (checked)="presenter.selectKeyCommand.execute(option.key)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-segment appDemoControls aria-label="Scroll alignment">
+            @for (option of presenter.scrollOptions; track option.value) {
+                <mosaik-segment-item
+                    [label]="option.label"
+                    [value]="option.value"
+                    [isChecked]="presenter.scrollChoice() === option.value"
+                    (checked)="presenter.selectScrollCommand.execute(option.value)"
+                />
+            }
+        </mosaik-segment>
+        <mosaik-toggle-switch
+            appDemoControls
+            label="Billing contact field"
+            [isChecked]="presenter.showBilling()"
+            (checked)="presenter.setShowBillingCommand.execute(true)"
+            (unchecked)="presenter.setShowBillingCommand.execute(false)"
+        />
+        <mosaik-button
+            appDemoControls
+            label="Focus"
+            icon="arrow-right"
+            appearance="solid"
+            variant="primary"
+            [presenterCommand]="{ click: presenter.requestFocusCommand }"
+        />
+        <div
+            class="flex h-80 max-w-lg min-w-0 flex-col gap-4 overflow-y-auto p-1"
+            [ngpFocusTarget]="presenter.focusKey()"
+            [ngpFocusTargetRequest]="presenter.focusRequest()"
+            [ngpFocusTargetScroll]="presenter.scrollBlock()"
+            [ngpFocusTargetFallbacks]="presenter.fallbacks"
+            [ngpFocusTargetSelfFocusable]="presenter.selfFocusable"
+        >
+            <mosaik-text data-focus-target="summary" tabindex="-1" [text]="presenter.summary()" [wrap]="true" />
+            @for (field of presenter.focusFields; track field.key) {
+                <mosaik-form-field [error]="presenter.focusKey() === field.key ? field.serverMessage : ''">
+                    <mosaik-textbox [attr.data-focus-target]="field.key" [label]="field.label" [multiline]="field.key === 'description'" />
+                </mosaik-form-field>
+            }
+            @if (presenter.showBilling()) {
+                <mosaik-form-field [error]="presenter.focusKey() === presenter.billingKey ? 'The billing contact needs an e-mail address.' : ''">
+                    <mosaik-textbox [attr.data-focus-target]="presenter.billingKey" label="Billing contact" />
+                </mosaik-form-field>
+            }
+        </div>
+    </app-demo-section>
+</app-demo-page>

@@ -1,0 +1,42 @@
+<app-demo-page
+    heading="Filter bar"
+    description="Filters a collection by key/value fields or, in advanced mode, by nested rules. The host declares the filters and receives the values through filterChange."
+>
+    <app-demo-section
+        heading="1. Standard and expert filters"
+        description="Fill in some fields or switch to Expert and combine rules. The code view beside the bar shows the value of the last filterChange."
+    >
+        <div class="flex min-w-0 flex-wrap items-start gap-6">
+            <ngp-filter-bar [filters]="presenter.filters" (filterChange)="presenter.changeAdvancedValueCommand.execute($event)" />
+            <mosaik-code-editor
+                class="min-w-[16rem] flex-1"
+                label="Last filterChange value"
+                language="json"
+                [value]="presenter.advancedValue() | appFilterValuesJson"
+                [readonly]="true"
+                [lineNumbers]="false"
+                [foldGutter]="false"
+                [highlightActiveLine]="false"
+            />
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Standard filters only"
+        description="With advancedModeEnabled set to false the Standard/Expert selector disappears and the bar emits key/value pairs only."
+    >
+        <div class="flex min-w-0 flex-wrap items-start gap-6">
+            <ngp-filter-bar [filters]="presenter.filters" [advancedModeEnabled]="false" (filterChange)="presenter.changeStandardValueCommand.execute($event)" />
+            <mosaik-code-editor
+                class="min-w-[16rem] flex-1"
+                label="Last filterChange value"
+                language="json"
+                [value]="presenter.standardValue() | appFilterValuesJson"
+                [readonly]="true"
+                [lineNumbers]="false"
+                [foldGutter]="false"
+                [highlightActiveLine]="false"
+            />
+        </div>
+    </app-demo-section>
+</app-demo-page>
