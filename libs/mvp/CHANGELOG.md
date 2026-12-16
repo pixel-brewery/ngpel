@@ -1,3 +1,7 @@
+## 0.0.51 (2026-12-16)
+
+This was a version bump only for mvp to align it with other projects, there were no code changes.
+
 ## 0.0.50 (2026-12-16)
 
 This was a version bump only for mvp to align it with other projects, there were no code changes.
