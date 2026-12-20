@@ -42,5 +42,5 @@ The same instance, with its translated labels applied.
 ## Example
 
 ```typescript
-provideRailComponentIntl({ backLabel: 'navigation.back' });
+provideFilterBarComponentIntl({ cancelLabel: 'filter.cancel' });
 ```

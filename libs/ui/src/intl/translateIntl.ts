@@ -25,7 +25,7 @@ import type { IntlTranslationMap } from './IntlTranslationMap';
  *
  * @example
  * ```typescript
- * provideRailComponentIntl({ backLabel: 'navigation.back' });
+ * provideFilterBarComponentIntl({ cancelLabel: 'filter.cancel' });
  * ```
  */
 export function translateIntl<TIntl extends object>(intl: TIntl, translations: IntlTranslationMap<TIntl>): TIntl {

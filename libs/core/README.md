@@ -8,7 +8,7 @@ Application foundation: the composition kernel every other package builds on, th
 - **Result envelope** — `IApiResult` with RFC 9457 problem details, `isProblemDetail` detecting both the problem media type and a problem-shaped body, and `ApiResultError` for the throwing path.
 - **Event hub** — `provideEventHub` scopes typed events and their listeners to an Angular injector. A configured set of event keys can expose their latest payload through a read-only signal.
 - **RxJS collection and result helpers** — `loadCompleteOffsetCollection` reads all offset pages sequentially with cancellation and configurable page and item limits. `unwrapApiResultOrThrow` exposes successful data or raises `ApiResultError` with its problem details.
-- **State helpers** — `destroyBag` for teardown, `ENV` and `TOAST_VISIBILITY` as host-supplied contracts.
+- **State helpers** — `destroyBag` for teardown, `ENV` as a host-supplied contract.
 - **Cache registrar** — `ReactiveCacheRegistrar`, an RxJS-backed registry with change notifications.
 - **Calendar days** — `toCalendarDate`, `fromCalendarDate` and `normalizeCalendarDate` preserve date-only fields and read older ISO values.
 - **Image uploads** — `ImageUploadPreparationService` preserves files within the byte limit and resizes and encodes larger images in the browser.
@@ -21,7 +21,7 @@ Application foundation: the composition kernel every other package builds on, th
 ## Import Options
 
 ```typescript
-// @pixel-brewery/ngpel-core — 35 exports
+// @pixel-brewery/ngpel-core — 33 exports
 import { ApiResultError, composeProviders, composeWithBase, createFeature, destroyBag, DestroyBag /* … */ } from '@pixel-brewery/ngpel-core';
 
 // @pixel-brewery/ngpel-core/rx — 11 exports

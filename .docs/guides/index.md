@@ -22,7 +22,7 @@ description: Getting started with ngpel packages.
 
 ## Migration
 
-- [Migrate presentation and reactive helpers to ngpel](patterns-and-practices).
+- [Migrate presentation and reactive helpers](patterns-and-practices).
 
 ## Maintenance
 

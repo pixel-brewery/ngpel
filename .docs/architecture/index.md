@@ -16,7 +16,6 @@ consumer's own Angular linker finishes the compilation.
 flowchart BT
   subgraph L0["Layer 0"]
     core
-    mvp
   end
   subgraph L1["Layer 1"]
     ui
@@ -24,7 +23,7 @@ flowchart BT
   L1 --> L0
 ```
 
-**Rule:** a package may import only packages of a _strictly lower_ layer. `core` and `mvp` import nothing
+**Rule:** a package may import only packages of a _strictly lower_ layer. `core` imports nothing
 from ngpel. The rule is enforced by `@nx/enforce-module-boundaries` through the `layer:N` project tags.
 
 ## Entry points

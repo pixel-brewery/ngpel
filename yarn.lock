@@ -6097,18 +6097,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@pixel-brewery/ngpel-mvp@workspace:libs/mvp":
-  version: 0.0.0-use.local
-  resolution: "@pixel-brewery/ngpel-mvp@workspace:libs/mvp"
-  dependencies:
-    tslib: "npm:2.9.1"
-  peerDependencies:
-    "@angular/common": ">=22.0.0 <23.0.0"
-    "@angular/core": ">=22.0.0 <23.0.0"
-    rxjs: ">=7.8.0 <8.0.0"
-  languageName: unknown
-  linkType: soft
-
 "@pixel-brewery/ngpel-showcase@workspace:apps/frontend/showcase":
   version: 0.0.0-use.local
   resolution: "@pixel-brewery/ngpel-showcase@workspace:apps/frontend/showcase"

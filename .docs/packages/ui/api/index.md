@@ -11,11 +11,6 @@ editUrl: false
 | ------ | ------ |
 | [ActivityLogComponent](Class.ActivityLogComponent) | Renders caller-projected entries with paging, load feedback and an optional unread boundary. |
 | [ActivityLogEntryDirective](Class.ActivityLogEntryDirective) | Marks a projected entry template. Bind the controller's entries to infer the item type. |
-| [AiDirective](Class.AiDirective) | Marks an element as AI-enhanced and applies the configured presentation to it. |
-| [AiRailActionComponent](Class.AiRailActionComponent) | Consistent compact action that opens the dialog AI rail. |
-| [AiRailChoiceComponent](Class.AiRailChoiceComponent) | Declares one headless interaction choice consumed and rendered by an AI rail. |
-| [AiRailComponent](Class.AiRailComponent) | Renders a declaratively configured, inline AI interaction inside a drawer rail. |
-| [AiRailComponentIntl](Class.AiRailComponentIntl) | Internationalization labels for the AI rail component. |
 | [AudioActivityOrbComponent](Class.AudioActivityOrbComponent) | Renders the central audio activity surface for listening and speaking experiences. |
 | [AudioSignalQualityIndicatorComponent](Class.AudioSignalQualityIndicatorComponent) | Displays an accessible, business-agnostic audio signal quality state. |
 | [BytesPipe](Class.BytesPipe) | Renders a byte count as a human readable size: <code v-pre>{{ file.size \&#124; ngpBytes }}</code>. |
@@ -76,21 +71,9 @@ editUrl: false
 | [NavigationMenuItemComponent](Class.NavigationMenuItemComponent) | Application navigation item backed by a Mosaik menu item. |
 | [NotAvailablePipe](Class.NotAvailablePipe) | Renders a placeholder instead of an absent value, so a table cell reads as "not filled in" rather than as an empty gap: <code v-pre>{{ contact.phone \&#124; ngpNotAvailable }}</code>. |
 | [OverlayScrollBoundaryDirective](Class.OverlayScrollBoundaryDirective) | Keeps wheel and touch scrolling inside an overflow region before an overlay's document-level scroll lock can cancel the event. |
-| [PagePathComponent](Class.PagePathComponent) | Declares the path of the enclosing page for the shell's path outlet. |
-| [PagePathOutletComponent](Class.PagePathOutletComponent) | Renders the current page path as a breadcrumb or a compact parent and title. |
-| [PagePathRegistry](Class.PagePathRegistry) | Resolves the latest mounted page path while retaining previous mounted declarations. |
-| [PageToolbarComponent](Class.PageToolbarComponent) | Hosts a Mosaik page toolbar. In compact mode secondary start actions and end actions that overflow appear in a menu. A menu choice activates the original projected control. |
-| [PaperSurfaceComponent](Class.PaperSurfaceComponent) | Responsive paper-like content surface that grows with its projected content. |
-| [PaperSurfaceComponentIntl](Class.PaperSurfaceComponentIntl) | Internationalization labels for the paper surface component. |
 | [PickerLoadingSkeletonComponent](Class.PickerLoadingSkeletonComponent) | Shared layout-preserving loading state for picker result lists. |
 | [PointerIdleDirective](Class.PointerIdleDirective) | Reports pointer inactivity on its host. |
 | [PseudoLinkDirective](Class.PseudoLinkDirective) | Removes the user-agent link styling from an anchor element while preserving every link capability: routing, `href`, context menu, middle-click and keyboard activation. Use it when an anchor wraps composed content such as cards, brand marks or table cells; text-only hyperlinks keep the regular anchor styling. |
-| [RailActionComponent](Class.RailActionComponent) | Renders one compact action that either activates independently declared rail content or hosts another action directive when no target is supplied. |
-| [RailActionsComponent](Class.RailActionsComponent) | Groups the compact actions displayed in a rail's initial state. |
-| [RailComponent](Class.RailComponent) | Coordinates a compact action list with one independently declared drawer rail at a time. |
-| [RailComponentIntl](Class.RailComponentIntl) | Internationalization labels for the rail component. |
-| [RailContentDirective](Class.RailContentDirective) | Registers independently declared content with its nearest generic rail coordinator. |
-| [RailDrawerController](Class.RailDrawerController) | Coordinates a generic rail with its host drawer: the docked rail expands the drawer for its content, the floating rail gives its column back to the drawer body and anchors the floating actions above the drawer footer. |
 | [SavedFilterDrawerComponent](Class.SavedFilterDrawerComponent) | Drawer used to name and review a saved filter. |
 | [ScrollToErrorDirective](Class.ScrollToErrorDirective) | Defines a generic validation scope and reveals its first visible invalid control. |
 | [ScrollToErrorTriggerDirective](Class.ScrollToErrorTriggerDirective) | Triggers error navigation for a validation scope associated through the same Signal Forms state. |
@@ -119,7 +102,6 @@ editUrl: false
 | [IAdvancedFilterRow](Interface.IAdvancedFilterRow) | Flattened advanced filter node with display metadata. |
 | [IAdvancedFilterRule](Interface.IAdvancedFilterRule) | A single advanced filter rule. |
 | [IAdvancedFilterValues](Interface.IAdvancedFilterValues) | Emitted values for advanced filter mode. |
-| [IAiRailChoiceConfigurationField](Interface.IAiRailChoiceConfigurationField) | One reusable select field shown before a configurable AI rail action executes. |
 | [ICollectionCalendarView](Interface.ICollectionCalendarView) | Runtime calendar projection for a collection view. |
 | [ICollectionCalendarViewConfig](Interface.ICollectionCalendarViewConfig) | Configuration for the calendar projection of a collection view. |
 | [ICollectionExportColumn](Interface.ICollectionExportColumn) | Export column metadata derived from a collection field. |
@@ -171,9 +153,6 @@ editUrl: false
 | [IMapConfiguration](Interface.IMapConfiguration) | Application-owned browser credentials and localization for Google Maps. |
 | [IMapsAddress](Interface.IMapsAddress) | A postal address as [MapsPipe](Class.MapsPipe) reads it. Every part is optional, because the shape mirrors what an API actually returns rather than what a complete address would hold. |
 | [IMarkdownRendererOptions](Interface.IMarkdownRendererOptions) | Options for the markdown renderer. |
-| [IPagePathLevel](Interface.IPagePathLevel) | One level of a page path. The last level names the current page. |
-| [IPageToolbarDefaults](Interface.IPageToolbarDefaults) | Application defaults for the page toolbar. Label getters can read translation signals. |
-| [IRailHost](Interface.IRailHost) | Coordinates declarative rail actions with independently declared rail content. |
 | [ISavedFilter](Interface.ISavedFilter) | Named filter definition persisted for one list view. |
 | [ISavedFilterController](Interface.ISavedFilterController) | Controller for persisted named filters. |
 | [ISavedFilterControllerConfig](Interface.ISavedFilterControllerConfig) | Configuration for [createSavedFilterController](Function.createSavedFilterController). |
@@ -196,10 +175,6 @@ editUrl: false
 | ------ | ------ |
 | [ActivityLogState](TypeAlias.ActivityLogState) | Lifecycle of a paged activity request. |
 | [AdvancedFilterNode](TypeAlias.AdvancedFilterNode) | Advanced filter tree node. |
-| [AiAttention](TypeAlias.AiAttention) | Optional visual attention treatment for an AI-enhanced element. |
-| [AiRailBadgeVariant](TypeAlias.AiRailBadgeVariant) | Defines the supported badge variants for an AI rail result. |
-| [AiRailChoiceType](TypeAlias.AiRailChoiceType) | Represents a supported AI rail choice type. |
-| [AiRailSection](TypeAlias.AiRailSection) | Represents an internally rendered AI rail section. |
 | [AudioActivityState](TypeAlias.AudioActivityState) | Visual activity states supported by the audio activity orb. |
 | [AudioSignalQuality](TypeAlias.AudioSignalQuality) | Technical input-signal quality visualized by the signal indicator. |
 | [CollectionExportFormat](TypeAlias.CollectionExportFormat) | Document formats a collection export offers by default. An application may offer formats of its own. |
@@ -233,8 +208,6 @@ editUrl: false
 
 | Variable | Description |
 | ------ | ------ |
-| [AiRailChoiceType](Variable.AiRailChoiceType) | Defines how an AI rail choice continues the inline interaction. |
-| [AiRailSection](Variable.AiRailSection) | Defines the internally rendered section of an AI rail. |
 | [BYTES\_FALLBACK\_TEXT](Variable.BYTES_FALLBACK_TEXT) | The text [BytesPipe](Class.BytesPipe) renders for an unknown size, that is `null`, `undefined` or a non-finite number. Defaults to `0 B`; provide a translated string such as "measuring…" where a size is still being determined. |
 | [CollectionViewKind](Variable.CollectionViewKind) | Internal projection kinds supported by the collection-view factory. |
 | [CollectionViewType](Variable.CollectionViewType) | Built-in collection view types supported by ngpel. |
@@ -246,7 +219,6 @@ editUrl: false
 | [MAP\_CONFIGURATION](Variable.MAP_CONFIGURATION) | - |
 | [MAPS\_SEARCH\_URL\_FACTORY](Variable.MAPS_SEARCH_URL_FACTORY) | The map service [MapsPipe](Class.MapsPipe) links to. Defaults to the Google Maps search URL; provide a different factory to link to another map provider or to an in-house map view. |
 | [NOT\_AVAILABLE\_TEXT](Variable.NOT_AVAILABLE_TEXT) | The text [NotAvailablePipe](Class.NotAvailablePipe) renders for a missing value. Defaults to the locale-neutral `n/a`; provide a translated string once the application knows its locale. |
-| [RAIL\_HOST](Variable.RAIL_HOST) | Resolves the generic coordinator shared by rail actions and rail content. |
 | [TourFeatureKinds](Variable.TourFeatureKinds) | Branded feature kinds supported by the root tour composition. |
 
 ## Functions
@@ -287,16 +259,11 @@ editUrl: false
 | [getTextFilterValue](Function.getTextFilterValue) | Resolves a trimmed string filter value. |
 | [isAdvancedFilterGroup](Function.isAdvancedFilterGroup) | Returns whether a node is a group. |
 | [isAdvancedFilterRule](Function.isAdvancedFilterRule) | Returns whether a node is a rule. |
-| [mapAiRailPromptSubmittedEvent](Function.mapAiRailPromptSubmittedEvent) | Maps an AI rail's Mosaik Prompt Box submission to its submitted text. |
-| [provideAiRailComponentIntl](Function.provideAiRailComponentIntl) | Provides application-specific internationalization labels for the AI rail component. |
 | [provideCollectionExport](Function.provideCollectionExport) | Tells collection exports where to open. |
 | [provideColorSelectorComponentIntl](Function.provideColorSelectorComponentIntl) | Provides application-specific internationalization labels for the color selector component. |
 | [provideContentTableOfContentsComponentIntl](Function.provideContentTableOfContentsComponentIntl) | Provides application-specific internationalization labels for the content table of contents component. |
 | [provideFilterBarComponentIntl](Function.provideFilterBarComponentIntl) | Provides application-specific internationalization labels for the filter bar component. |
 | [provideMap](Function.provideMap) | Registers application-owned Maps configuration without loading Google's SDK. |
-| [providePageToolbarDefaults](Function.providePageToolbarDefaults) | Supplies application defaults for page toolbars. Individual toolbar inputs take precedence. |
-| [providePaperSurfaceComponentIntl](Function.providePaperSurfaceComponentIntl) | Provides application-specific internationalization labels for the paper surface component. |
-| [provideRailComponentIntl](Function.provideRailComponentIntl) | Provides application-specific internationalization labels for the rail component. |
 | [provideTour](Function.provideTour) | Provides the native tour runtime and composes feature-owned tour definitions. |
 | [removeAdvancedFilterNode](Function.removeAdvancedFilterNode) | Removes a node from a tree. The root group is kept intact. |
 | [renderMarkdown](Function.renderMarkdown) | Renders untrusted GitHub-flavored Markdown into Mosaik element markup without raw HTML pass-through: embedded HTML degrades to literal text, every interpolated value is escaped for the attribute it lands in and only http(s) targets become links. |

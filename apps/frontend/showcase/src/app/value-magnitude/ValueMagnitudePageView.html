@@ -1,0 +1,35 @@
+<app-demo-page heading="Value magnitude" description="A directive that sizes a figure by the magnitude of its value.">
+    <app-demo-section
+        heading="1. Key figures"
+        description="ngpValueMagnitude scales a mosaik-text logarithmically by the absolute value: 0 renders at 0.875 rem, 999 and beyond at 1.5 rem. Negative values size like their positive counterparts."
+    >
+        <div class="grid min-w-0 grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+            @for (metric of presenter.metrics; track metric.id) {
+                <div class="flex min-w-0 items-baseline justify-between gap-3">
+                    <mosaik-text [text]="metric.label" [readonly]="true" [truncate]="true" />
+                    <mosaik-text [text]="metric.value | appGroupedNumber" [ngpValueMagnitude]="metric.value" />
+                </div>
+            }
+        </div>
+    </app-demo-section>
+
+    <app-demo-section
+        heading="2. Try a value"
+        description="Change the value step by step and watch the size: it grows fast among small numbers and settles once the value reaches the thousands."
+    >
+        <div appDemoControls class="flex min-w-0 flex-wrap gap-2">
+            @for (step of presenter.steps; track step) {
+                <mosaik-button
+                    [label]="step | appGroupedNumber: true"
+                    appearance="soft"
+                    [presenterCommand]="{ click: presenter.addCommand }"
+                    [presenterCommandParameter]="step"
+                />
+            }
+            <mosaik-button label="Times ten" appearance="soft" [presenterCommand]="{ click: presenter.multiplyCommand }" [presenterCommandParameter]="10" />
+            <mosaik-button label="Reset" icon="undo" appearance="plain" [presenterCommand]="{ click: presenter.resetCommand }" />
+        </div>
+        <mosaik-text [text]="presenter.value() | appGroupedNumber" [ngpValueMagnitude]="presenter.value()" />
+        <mosaik-text [text]="presenter.valueSummary()" [readonly]="true" [wrap]="true" />
+    </app-demo-section>
+</app-demo-page>

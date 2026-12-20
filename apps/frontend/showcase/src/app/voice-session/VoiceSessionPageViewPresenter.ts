@@ -1,8 +1,8 @@
 // #region Imports
 
 import { computed, DestroyRef, inject, Injectable, signal, type Signal } from '@angular/core';
-import type { Variant } from '@pixel-brewery/mosaik-elements-foundation/controls';
-import { mapAiRailPromptSubmittedEvent, type AudioActivityState, type IVoiceSessionControlLabels } from '@pixel-brewery/ngpel-ui';
+import type { IPromptBoxSubmittedEventDetail, Variant } from '@pixel-brewery/mosaik-elements-foundation/controls';
+import type { AudioActivityState, IVoiceSessionControlLabels } from '@pixel-brewery/ngpel-ui';
 import { command, ViewPresenter, type Command } from '@pixel-brewery/presenter-angular';
 import { timer, type Subscription } from 'rxjs';
 import type { AudioAvailability } from './AudioAvailability';
@@ -106,8 +106,8 @@ export class VoiceSessionPageViewPresenter extends ViewPresenter {
     private readonly _endCommand = command<void>(() => this.onExecuteEndCommand());
     private readonly _restartCommand = command<void>(() => this.onExecuteRestartCommand());
     private readonly _runSecondaryActionCommand = command<void>(() => this._lastRequest.set('The secondary Captions action belongs to the host.'));
-    private readonly _reportPromptCommand = command<unknown>((event) =>
-        this._recorderFeedback.set(`promptSubmitted reported "${mapAiRailPromptSubmittedEvent(event)}".`),
+    private readonly _reportPromptCommand = command<IPromptBoxSubmittedEventDetail>(({ value }) =>
+        this._recorderFeedback.set(`promptSubmitted reported "${value}".`),
     );
     private readonly _reportTranscriptCommand = command<string>((transcript) =>
         this._recorderFeedback.set(`ngpVoiceRecorderTranscribed reported: ${transcript}`),

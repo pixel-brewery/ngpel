@@ -9,7 +9,6 @@
         "libraries",
         "angular-signals",
         "rxjs",
-        "model-view-presenter",
         "signal-forms",
         "routing",
         "ui-components",

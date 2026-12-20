@@ -8,7 +8,7 @@
  *
  * Usage:
  *   node tools/scaffold-packages.mjs            # all packages
- *   node tools/scaffold-packages.mjs core mvp   # selected packages
+ *   node tools/scaffold-packages.mjs core ui    # selected packages
  *   node tools/scaffold-packages.mjs --force    # overwrite generated config files (never src/)
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

@@ -30,7 +30,6 @@ import {
     type IDialogRef,
     type IDrawerRef,
 } from '@pixel-brewery/mosaik-elements-angular';
-import { type IToastVisibility, TOAST_VISIBILITY } from '@pixel-brewery/ngpel-core';
 import { guardImplicitCloseAttempts } from '@pixel-brewery/ngpel-core/rx';
 import { ScrollToErrorDirective } from '../../../directives/scroll-to-error/ScrollToErrorDirective';
 import { ScrollToErrorTriggerDirective } from '../../../directives/scroll-to-error/ScrollToErrorTriggerDirective';
@@ -289,7 +288,6 @@ export class SavedFilterDrawerComponent {
     private readonly _locale = inject(LOCALE_ID);
     private readonly _translate = inject(TranslateService, { optional: true });
     private readonly _toastService: ToastService = inject(ToastService);
-    private readonly _toastVisibility: IToastVisibility = inject(TOAST_VISIBILITY);
     private readonly _formValidator: SignalFormValidator = inject(SignalFormValidator);
     private readonly _destroyRef: DestroyRef = inject(DestroyRef);
     private readonly _formModel = signal<ISavedFilterDrawerFormData>({ name: '' });
@@ -311,10 +309,6 @@ export class SavedFilterDrawerComponent {
             this._overlayRef,
             () => this._form().dirty(),
             () => {
-                if (!this._toastVisibility.canShow()) {
-                    return;
-                }
-
                 this._toastService.show({
                     content: this._intl.saveFilterClosePreventedMessage,
                     iconName: 'warning',
@@ -380,10 +374,6 @@ export class SavedFilterDrawerComponent {
         this._formValidator
             .build(this._form)
             .onErrors(() => {
-                if (!this._toastVisibility.canShow()) {
-                    return;
-                }
-
                 this._toastService.show({
                     content: this._intl.saveFilterNameRequiredMessage,
                     iconName: 'warning',

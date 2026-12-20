@@ -7,9 +7,6 @@
             "path": "./libs/core"
         },
         {
-            "path": "./libs/mvp"
-        },
-        {
             "path": "./libs/ui"
         }
     ],

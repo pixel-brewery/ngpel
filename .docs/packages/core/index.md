@@ -14,7 +14,7 @@ Application foundation: the composition kernel every other package builds on, th
 
 | Entry point                                 | Public symbols | Peer dependencies       |
 | ------------------------------------------- | -------------- | ----------------------- |
-| `@pixel-brewery/ngpel-core`                 | 35             | `@angular/core`         |
+| `@pixel-brewery/ngpel-core`                 | 33             | `@angular/core`         |
 | `@pixel-brewery/ngpel-core/rx`              | 11             | `@angular/core`, `rxjs` |
 | `@pixel-brewery/ngpel-core/storage`         | 35             | `@angular/core`         |
 | `@pixel-brewery/ngpel-core/browser`         | 26             | `@angular/core`         |

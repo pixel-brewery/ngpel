@@ -5,13 +5,11 @@ import { isProblemDetail, normalizeCalendarDate } from '@pixel-brewery/ngpel-cor
 import { AudioLevelMonitor } from '@pixel-brewery/ngpel-core/audio';
 import { ImageUploadPreparationService } from '@pixel-brewery/ngpel-core/browser';
 import { OperationQueue } from '@pixel-brewery/ngpel-core/operation-queue';
-import { View, VIEW_PRESENTER } from '@pixel-brewery/ngpel-mvp';
 import { renderPlainMarkdown } from '@pixel-brewery/ngpel-ui/markdown';
 import { NG_STATUS_CLASSES, trimmedMaxLength } from '@pixel-brewery/mosaik-elements-angular';
 import { RoutePath } from '@pixel-brewery/mosaik-elements-angular/cdk/routing';
 import { filter, firstValueFrom, timeout } from 'rxjs';
 import { ContextMenuFixture } from './ContextMenuFixture';
-import { FixturePresenter } from './FixturePresenter';
 import { NavigationFixture } from './NavigationFixture';
 import { GREETING } from './provideFixture';
 import { SessionFixture } from './SessionFixture';
@@ -20,7 +18,7 @@ import { SessionFixture } from './SessionFixture';
     selector: 'app-root',
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [BytesPipe, ContextMenuFixture, FormField, InitialsPipe, NavigationFixture, SessionFixture],
-    providers: [{ provide: VIEW_PRESENTER, useClass: FixturePresenter }, AudioLevelMonitor],
+    providers: [AudioLevelMonitor],
     template: `
         <h1>ngpel fixture</h1>
         <p data-test="greeting">{{ greeting }}</p>
@@ -40,17 +38,12 @@ import { SessionFixture } from './SessionFixture';
         <p data-test="export">{{ exportStatus() }}</p>
         <button type="button" (click)="measureTone()">Measure sample audio</button>
         <p data-test="audio">{{ audioStatus() }}</p>
-        <button type="button" data-test="increment" (click)="presenter.increment.execute()">clicks: {{ presenter.clicks() }}</button>
-        <button type="button" (click)="presenter.refreshCommand.execute()">Refresh</button>
-        <button type="button" [disabled]="!presenter.canUndo()" (click)="presenter.undoCommand.execute()">Undo</button>
-        <button type="button" [disabled]="!presenter.canRedo()" (click)="presenter.redoCommand.execute()">Redo</button>
-        <p>{{ presenter.model.value().title }}</p>
         <app-context-menu-fixture />
         <app-navigation-fixture />
         <app-session-fixture />
     `,
 })
-export class AppComponent extends View<FixturePresenter> {
+export class AppComponent {
     protected readonly greeting = inject(GREETING);
     protected readonly problem = isProblemDetail({ title: 'Not Found', status: 404 });
     protected readonly markdown = renderPlainMarkdown('**bold** fixture');

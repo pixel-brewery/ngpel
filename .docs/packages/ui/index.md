@@ -1,6 +1,6 @@
 ---
 title: '@pixel-brewery/ngpel-ui'
-description: 'The presentation layer: every component, directive and pipe the products share — AI surfaces, media tools, the collection view and the guided tour — plus a safe markdown pipeline. Mosaik and CodeMirror are optional peers.'
+description: 'The presentation layer: every component, directive and pipe the products share — voice and media tools, the collection view and the guided tour — plus a safe markdown pipeline. Mosaik and CodeMirror are optional peers.'
 package: '@pixel-brewery/ngpel-ui'
 category: 'UI'
 order: 10
@@ -8,13 +8,13 @@ order: 10
 
 # @pixel-brewery/ngpel-ui
 
-The presentation layer: every component, directive and pipe the products share — the AI surfaces, the media tools, the collection view and the guided tour — plus a safe markdown pipeline.
+The presentation layer: every component, directive and pipe the products share — the voice and media tools, the collection view and the guided tour — plus a safe markdown pipeline.
 
 ## Entry points
 
 | Entry point                           | Public symbols | Peer dependencies                                                                                                                                                                                                                             |
 | ------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@pixel-brewery/ngpel-ui`             | 264            | `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/cdk`, `@angular/platform-browser`, `@pixel-brewery/mosaik-elements`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation` |
+| `@pixel-brewery/ngpel-ui`             | 233            | `@angular/core`, `@angular/common`, `@angular/forms`, `@angular/router`, `@angular/cdk`, `@angular/platform-browser`, `@pixel-brewery/mosaik-elements`, `@pixel-brewery/mosaik-elements-angular`, `@pixel-brewery/mosaik-elements-foundation` |
 | `@pixel-brewery/ngpel-ui/markdown`    | 9              | `marked`, `@pixel-brewery/markdowner-core`                                                                                                                                                                                                    |
 | `@pixel-brewery/ngpel-ui/google-maps` | 8              | `@angular/core`, `@angular/common`, `@angular/google-maps`, `@googlemaps/markerclusterer`, `@pixel-brewery/mosaik-elements-angular`, `rxjs`                                                                                                   |
 
@@ -46,8 +46,7 @@ Theme tokens, translation catalogues, product-specific layouts and domain views 
 
 Some building blocks rely on services the application registers once:
 
-- `ngp-rail-actions` animates through Mosaik's `mosaikAnimate`: add `provideAnimate()` from `@pixel-brewery/mosaik-elements-angular/cdk/animations`.
-- `ngp-ai-rail` and `ngpVoiceRecorder` dictate through the audio services of `ngpel-core`: add `provideAudioRecorder(...)` with a transcriber, and `provideAudioInputDevices()`.
+- `ngpVoiceRecorder` dictates through the audio services of `ngpel-core`: add `provideAudioRecorder(...)` with a transcriber, and `provideAudioInputDevices()`.
 - `ngpExpandableMultiline` translates its action labels when Mosaik's `TranslateService` is provided and shows English labels otherwise.
 
 ## Standard-only filtering
@@ -56,14 +55,13 @@ Bind `FilterBarComponent` with `[advancedModeEnabled]="false"` when a consumer s
 
 ## Migrating from ngpel-mvp commands
 
-ngpel-ui no longer depends on `@pixel-brewery/ngpel-mvp`. Its components take inputs and emit outputs, and its controllers expose methods; bind your presenter's commands in the view.
+`@pixel-brewery/ngpel-mvp` has been removed; import presenters and commands from `@pixel-brewery/presenter-angular`. ngpel-ui does not depend on either. Its components take inputs and emit outputs, and its controllers expose methods; bind your presenter's commands in the view.
 
 - `ngp-picker-create-action`: replace `[createCommand]="presenter.create"` with `[disabled]="!presenter.create.canExecute()" (create)="presenter.create.execute()"`.
-- `ngp-ai-rail-choice`: replace `[executeCommand]` with `(execute)` and `[configurationExecuteCommand]` with `(configurationExecute)`; both emit the value the command received. Bind `[disabled]` to the command's `canExecute()`. A choice without `disabled` is now enabled even when nothing listens to it.
-- `IPagePathLevel`: replace `command` with `navigate: () => command.execute()` and `disabled: !command.canExecute()`.
 - `createFilterController(config)` returns the `IFilterController` itself instead of a `usePresenterController` factory; create it in an injection context. `toggleFilterCommand`, `closeFilterCommand`, `applyFilterCommand`, `saveFilterCommand`, `applySavedFilterCommand` and `deleteSavedFilterCommand` are now the methods `toggleFilter()`, `closeFilter()`, `applyFilter(values)`, `saveFilter(request)`, `applySavedFilter(id)` and `deleteSavedFilter(id)`. The controller no longer has a `host`.
 - `IActivityLogController`: `reloadCommand.execute()` and `loadMoreCommand.execute()` are now `reload()` and `loadMore()`.
-- `ngp-page-toolbar` reads the disabled state of its actions from their reflected `disabled` attribute, so it works with any command directive or plain `[disabled]` binding.
+- `ngp-page-toolbar` is removed: `mosaik-toolbar` moves its actions into a menu itself. Replace `<ngp-page-toolbar ariaLabel="…">` with `<mosaik-toolbar overflowMode="menu" appearance="plain" fit="width" aria-label="…">`. `compact` is now `isCompact`, `compactPrimaryLabel` is `compactLabel`, `moreActionsIconName` is `overflowIcon`, `moreActionsAppearance` is `overflowAppearance`, `moreActionsIconOnly` is the default and `showOverflowLabel` its opposite, `moreActionsLabel` is `overflowLabel` of `provideToolbarIntl`, `providePageToolbarDefaults` is `provideToolbarComponent`, and `data-ngp-toolbar-keep` is `data-toolbar-keep`. The toolbar measures its room instead of following a breakpoint; bind `isCompact` to a breakpoint to keep the compact layout there.
+- The page path has moved to `@pixel-brewery/mosaik-elements-angular/cdk/breadcrumb`. Replace `<ngp-page-path [levels]="…" />` with `<ng-container [mosaikBreadcrumbTrail]="…" />` (`BreadcrumbTrailDirective`) and `ngp-page-path-outlet` with `mosaik-breadcrumb-outlet` (`BreadcrumbOutletComponent`); the inputs of the outlet keep their names. `PagePathRegistry` is `BreadcrumbRegistry` and `IPagePathLevel` is `IBreadcrumbLevel`. Without `ariaLabel` the navigation is named "Breadcrumb"; translate it with `provideBreadcrumbIntl`.
 
 ## Migrating from ngpel-router
 
@@ -87,9 +85,11 @@ ngpel-ui no longer depends on `@pixel-brewery/ngpel-mvp`. Its components take in
 - The image preview pipe is now named `ngpImagePreviewImage` like every other ngpel pipe: replace `| imagePreviewImage` with `| ngpImagePreviewImage`. The bare attribute `<div ngpImagePreviewGroup>` previews the descendant images.
 - ngpel components name their icons with the kebab-case alias vocabulary of `@pixel-brewery/mosaik-icons` (`close`, `chevron-left`, `microphone`, `volume-off`, …). An application that registered camelCase names for them can drop those registrations.
 - `ngp-immersive-session-shell` fills its container and adapts to that container's size instead of the viewport. It no longer claims `100dvh` on its own: a full-screen session gives the shell a full-height container, and an embedded one gives it the frame it should fill. A transcript sheet that replaces the rail follows the shell's width (below 60rem in the orb layout).
-- `ngp-ai-rail` with an `emptyText` opens the result section with that message when a request ends without a result; without one, it returns to the section the request started from.
 - Condition Group reports `(removeGroupRequested)` for removal.
 - `ngp-ai-beam`, `ngp-action-strip`, `ngp-picker-create-action`, the dynamic-size virtual scroll directives, `resolveDynamicFormLayoutClasses` and the `Chunk`, `HashBrush*`, `FilePreview`, `Boolean`, `Lookup` and `Signal` pipes have left ngpel. Use Mosaik's beam, actionbar and popup, and the virtualization of `cdk/rendering`; keep a pipe or layout helper in the application that needs it.
+- The AI rail (`ngp-ai-rail`, `ngp-ai-rail-choice`, `ngp-ai-rail-action`, `provideAiRailComponentIntl`, `mapAiRailPromptSubmittedEvent` and their types) and `ngpAi` have left ngpel: the product that marks and presents AI content owns them. Compose dictation from `ngpVoiceRecorder`.
+- The drawer rail (`ngp-rail`, `ngp-rail-actions`, `ngp-rail-action`, `ngpRailContent`, `RAIL_HOST`, `IRailHost`, `provideRailComponentIntl` and `RailDrawerController`) has left ngpel: the product that lays out its drawers owns their rail.
+- `ngp-paper-surface` and `providePaperSurfaceComponentIntl` have left ngpel: the product that presents documents owns its paper.
 - `@pixel-brewery/ngpel-core/update`, the signal cache registrar, `BusyScope`, `BusyScopeService` and `matchResult` have left ngpel-core. An application that needs an update flow, a signal cache or a busy scope keeps its own; `LoadingRef` from Presenter covers busy states.
 
 ## API reference

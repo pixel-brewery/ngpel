@@ -38,18 +38,6 @@ export const SHOWCASE_ROUTES: Routes = [
         loadComponent: () => import('./side-navigation/SideNavigationPageView').then((module) => module.SideNavigationPageView),
     },
     {
-        path: 'rail',
-        title: 'Rail',
-        data: { navigation: { label: 'Rail', group: DemoGroup.Navigation, icon: 'panel-right' } },
-        loadComponent: () => import('./rail/RailPageView').then((module) => module.RailPageView),
-    },
-    {
-        path: 'page-path',
-        title: 'Page path and toolbar',
-        data: { navigation: { label: 'Page path and toolbar', group: DemoGroup.Navigation, icon: 'chevron-right' } },
-        loadComponent: () => import('./page-path/PagePathPageView').then((module) => module.PagePathPageView),
-    },
-    {
         path: 'content-navigation',
         title: 'Content navigation',
         data: { navigation: { label: 'Content navigation', group: DemoGroup.Navigation, icon: 'list-task' } },
@@ -117,23 +105,16 @@ export const SHOWCASE_ROUTES: Routes = [
         loadComponent: () => import('./image-preview/ImagePreviewPageView').then((module) => module.ImagePreviewPageView),
     },
     {
-        path: 'surfaces',
-        title: 'Surfaces and values',
-        data: { navigation: { label: 'Surfaces and values', group: DemoGroup.Media, icon: 'file-document' } },
-        loadComponent: () => import('./surfaces/SurfacesPageView').then((module) => module.SurfacesPageView),
+        path: 'value-magnitude',
+        title: 'Value magnitude',
+        data: { navigation: { label: 'Value magnitude', group: DemoGroup.Media, icon: 'file-document' } },
+        loadComponent: () => import('./value-magnitude/ValueMagnitudePageView').then((module) => module.ValueMagnitudePageView),
     },
     {
         path: 'map',
         title: 'Map',
         data: { navigation: { label: 'Map', group: DemoGroup.Media, icon: 'location' } },
         loadComponent: () => import('./map/MapPageView').then((module) => module.MapPageView),
-    },
-    {
-        path: 'ai-rail',
-        title: 'AI rail',
-        data: { navigation: { label: 'AI rail', group: DemoGroup.Ai, icon: 'sparkle' } },
-        providers: [provideAudioRecorder(withLocalTranscriber({ language: 'en-US' })), provideAudioInputDevices()],
-        loadComponent: () => import('./ai-rail/AiRailPageView').then((module) => module.AiRailPageView),
     },
     {
         path: 'audio-indicators',

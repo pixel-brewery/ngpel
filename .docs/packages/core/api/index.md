@@ -115,7 +115,6 @@ editUrl: false
 | [ISearchSection](Interface.ISearchSection) | A visual group of the search surface, produced by `SearchSession`. Sections are the rendering unit; flattening them in order yields the keyboard navigation order. |
 | [ISignalValidationIssueLike](Interface.ISignalValidationIssueLike) | Structural shape of a Signal Forms validation issue, for reporting without a dependency on Angular Forms. Each entry of [ISignalValidationIssueLike.errors](Interface.ISignalValidationIssueLike#errors) is inspected for a user-facing message — a string, a signal of a string, or an object carrying either under `message`. |
 | [ITextToSpeechOptions](Interface.ITextToSpeechOptions) | Options of one speech synthesis utterance. Every option is optional and falls back to the browser default of the selected voice. |
-| [IToastVisibility](Interface.IToastVisibility) | Decides whether the application may present toast notifications. Cross-package contract used by notification interceptors, update strategies and drawers alike; the product supplies the policy. |
 | [ITranscriptionInput](Interface.ITranscriptionInput) | The recorded audio handed to a [IVoiceTranscriber](Interface.IVoiceTranscriber). |
 | [IUserPreferenceStorage](Interface.IUserPreferenceStorage) | Storage port for user-scoped preferences. Adapters decide where preferences live (Web Storage, an Electron bridge, an in-memory map); consumers only see typed reads and writes. |
 | [IValueCodec](Interface.IValueCodec) | Converts between a serialized representation and a typed application value. |
@@ -207,7 +206,6 @@ editUrl: false
 | [SearchKinds](Variable.SearchKinds) | Branded feature kinds accepted by `provideSearch()`. |
 | [SHORT\_DURATION](Variable.SHORT_DURATION) | Lifetime of a `'short'` notification in milliseconds. It is also the lifetime of a message that states no duration at all. |
 | [stringCodec](Variable.stringCodec) | Preserves plain text values unchanged. |
-| [TOAST\_VISIBILITY](Variable.TOAST_VISIBILITY) | Application-level toast visibility policy. Defaults to a policy that always allows toasts; products override it to suppress toasts, for example while a modal surface is open. |
 | [USER\_PREFERENCE\_STORAGE](Variable.USER_PREFERENCE_STORAGE) | Injection token of the active user-preference storage adapter. It has no default factory on purpose: importing the token must not pull any adapter into the bundle. Bind it through `provideUserPreferences(withLocalStorage())`, `withSessionStorage()` or `withUserPreferenceStorage(() => adapter)`. |
 | [UserPreferenceFeatureKinds](Variable.UserPreferenceFeatureKinds) | Branded feature kinds of `provideUserPreferences()`. Co-located with the type because both describe the same vocabulary. |
 | [VOICE\_TRANSCRIBER](Variable.VOICE_TRANSCRIBER) | Injection token of the active [IVoiceTranscriber](Interface.IVoiceTranscriber). It has no default factory on purpose: importing the token must not pull a recognition strategy into the bundle. Bind it through `provideAudioRecorder(withLocalTranscriber())` or `withVoiceTranscriber(...)`; while it is unbound, transcription is simply unavailable and the recorder still records. |

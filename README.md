@@ -79,7 +79,6 @@ export const appConfig: ApplicationConfig = {
 | Package                             | Layer | Capabilities                                                                                              |
 | ----------------------------------- | ----- | --------------------------------------------------------------------------------------------------------- |
 | [`ngpel-core`](libs/core/README.md) | 0     | Feature composition, RxJS helpers, storage, browser, notifications, audio, search and the operation queue |
-| [`ngpel-mvp`](libs/mvp/README.md)   | 0     | Model–View–Presenter, commands, presenter behaviors and controllers                                       |
 | [`ngpel-ui`](libs/ui/README.md)     | 1     | Components, directives, pipes and Markdown                                                                |
 
 Each package README documents its import options and peer dependencies. See the
@@ -91,7 +90,7 @@ Browse the [documentation website](https://pixel-brewery.github.io/ngpel/) or re
 alongside the source:
 
 - [Getting started](.docs/guides/index.md) — package access and application setup
-- [Patterns](.docs/patterns/index.md) — presenters, commands and provider composition
+- [Patterns](.docs/patterns/index.md) — ports, adapters and provider composition
 - [API reference](.docs/api/index.md) — generated reference by package
 - [Architecture](.docs/architecture/index.md) — package layers and entry points
 - [Release guide](.docs/guides/releases.md) — fixed versions, publication and verification

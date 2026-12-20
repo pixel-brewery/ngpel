@@ -31,5 +31,3 @@ export { destroyBag } from './state/DestroyBag';
 export type { DestroyBag } from './state/DestroyBag';
 export type { DestroyBagTeardown } from './state/DestroyBagTeardown';
 export { isEmailAddress } from './text/isEmailAddress';
-export type { IToastVisibility } from './toast/IToastVisibility';
-export { TOAST_VISIBILITY } from './toast/TOAST_VISIBILITY';
