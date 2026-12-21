@@ -7566,14 +7566,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tiptap/suggestion@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/suggestion@npm:3.35.1"
+"@tiptap/suggestion@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/suggestion@npm:3.35.3"
   peerDependencies:
     "@floating-ui/dom": ^1.0.0
-    "@tiptap/core": 3.35.1
-    "@tiptap/pm": 3.35.1
-  checksum: 10c0/855ad5bcedcfaae116c3a8681080829585ebdd126ea76629f879948ca5b67e1573fff58922148f84b04f327f7318a208b8d58d7931e8cd5eaa5d6d349ffb4760
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/7df9627c97f76ada4536664867d6712f8b3f46d76c2d8dabab3e0bfaf57b7c7dd07169785c161dbbf8446ebf7ee3f84996d6167fe3b0298f235721674a6de630
   languageName: node
   linkType: hard
 
@@ -13777,7 +13777,7 @@ __metadata:
     "@tiptap/extension-underline": "npm:3.35.1"
     "@tiptap/extensions": "npm:3.35.1"
     "@tiptap/pm": "npm:3.35.1"
-    "@tiptap/suggestion": "npm:3.35.1"
+    "@tiptap/suggestion": "npm:3.35.3"
     "@types/chroma-js": "npm:^3.1.3"
     "@types/node": "npm:26.6.12"
     "@typescript-eslint/parser": "npm:8.74.0"
