@@ -7517,12 +7517,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tiptap/extension-text@npm:3.35.1":
-  version: 3.35.1
-  resolution: "@tiptap/extension-text@npm:3.35.1"
+"@tiptap/extension-text@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-text@npm:3.35.3"
   peerDependencies:
-    "@tiptap/core": 3.35.1
-  checksum: 10c0/1b2d23330b35111f49049b85c1485097a4a8387b6df9547df888b54e7596abb596b68609446e2e7a2acd0c65d2994c7428ce14bde0b070f11e9efdfffbd81f9f
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/fbf1aca16da745f009c4baaab971fe934d7e32b31408c75c33c4707295022ec382303855d0452d447857b06d08e2d83b94b3884847ef99fca990499aadeaf668
   languageName: node
   linkType: hard
 
@@ -13773,7 +13773,7 @@ __metadata:
     "@tiptap/extension-paragraph": "npm:3.35.1"
     "@tiptap/extension-placeholder": "npm:3.35.1"
     "@tiptap/extension-strike": "npm:3.35.1"
-    "@tiptap/extension-text": "npm:3.35.1"
+    "@tiptap/extension-text": "npm:3.35.3"
     "@tiptap/extension-underline": "npm:3.35.1"
     "@tiptap/extensions": "npm:3.35.1"
     "@tiptap/pm": "npm:3.35.1"
